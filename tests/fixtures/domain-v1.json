@@ -1,0 +1,166 @@
+[
+  {
+    "schema_version": "1.0",
+    "kind": "organization",
+    "id": "demo:1",
+    "name": "Example",
+    "timezone": "UTC"
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "project",
+    "id": "demo:2",
+    "name": "Example",
+    "organization_id": "demo:1",
+    "goal": null,
+    "owner_id": null,
+    "methodology": "scrum"
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "work_item",
+    "id": "demo:3",
+    "title": "Example",
+    "project_id": "demo:1",
+    "type": "task",
+    "parent_id": null,
+    "goal": null,
+    "scope": null,
+    "acceptance_criteria": [
+      "Check"
+    ],
+    "status": "ready",
+    "commitment": "not-committed",
+    "assignee_id": null,
+    "dependencies": []
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "actor",
+    "id": "demo:4",
+    "actor_type": "ai",
+    "roles": [],
+    "family": "codex",
+    "instance": null,
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "iteration",
+    "id": "demo:5",
+    "project_id": "demo:1",
+    "board_id": "demo:1",
+    "goal": null,
+    "state": "planned",
+    "start": null,
+    "end": null
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "evidence",
+    "id": "demo:6",
+    "source": "synthetic",
+    "locator": "example:record",
+    "scope": "demo:1",
+    "observed_at": "2026-12-17T10:00:00Z",
+    "verified_at": null,
+    "verification": "reported"
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "event",
+    "id": "demo:7",
+    "entity_id": "demo:1",
+    "type": "started",
+    "occurred_at": "2026-12-17T10:00:00Z",
+    "recorded_at": "2026-12-17T10:00:00Z",
+    "source": "synthetic",
+    "actor_id": null,
+    "payload": {},
+    "verification": "reported",
+    "correction_of": null
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "report",
+    "id": "demo:8",
+    "scope": "demo:1",
+    "period_start": "2026-12-17T10:00:00Z",
+    "period_end": "2026-12-17T11:00:00Z",
+    "timezone": "UTC",
+    "as_of": "2026-12-17T10:00:00Z",
+    "source_ids": [],
+    "revision": 1
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "assignment",
+    "id": "demo:9",
+    "item_id": "demo:1",
+    "actor_id": "demo:1",
+    "role": "primary",
+    "verification": "reported",
+    "session_id": null,
+    "started_at": null,
+    "ended_at": null
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "review",
+    "id": "demo:10",
+    "item_id": "demo:1",
+    "reviewer_id": "demo:1",
+    "verdict": "unknown",
+    "evidence_ids": []
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "team",
+    "id": "demo:11",
+    "organization_id": "demo:1",
+    "name": "Example",
+    "member_ids": []
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "portfolio",
+    "id": "demo:12",
+    "organization_id": "demo:1",
+    "name": "Example",
+    "goal": null,
+    "owner_id": null
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "run",
+    "id": "demo:13",
+    "item_id": "demo:1",
+    "actor_id": "demo:1",
+    "session_id": null,
+    "started_at": null,
+    "ended_at": null,
+    "evidence_ids": []
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "release",
+    "id": "demo:14",
+    "project_id": "demo:1",
+    "channel": "test",
+    "version": "1",
+    "released_at": null,
+    "approval_id": null,
+    "status": "planned"
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "incident",
+    "id": "demo:15",
+    "project_id": "demo:1",
+    "service": "example",
+    "started_at": null,
+    "resolved_at": null,
+    "release_id": null,
+    "status": "open"
+  }
+]
