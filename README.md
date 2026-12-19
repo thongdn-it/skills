@@ -1,3 +1,106 @@
 # TaskRudder
 
-A portable Agent Skill for evidence-based planning, delivery and operations.
+[English](#english) · [Tiếng Việt](#tiếng-việt) · [☕ Buy me a coffee](https://buymeacoffee.com/thongdn.it)
+
+## English
+
+TaskRudder is a portable Agent Skill for planning, delivery, handoffs, quality and
+operations. It helps an agent use evidence and scoped authorization when working
+with Jira and Confluence.
+
+### Install
+
+To install the default branch in a Codex project, run the skills CLI.
+
+```sh
+npx skills add thongdn-it/taskrudder --skill taskrudder -a codex
+```
+
+To pin the first release, use `thongdn-it/taskrudder@v0.1.0` as the source.
+The CLI can also target other supported hosts. Check the
+[host matrix](docs/host-matrix.md) for results and limitations.
+
+The skill includes optional Python 3.11+ tools. For a project installation, install
+their dependencies from the skill directory when using those tools.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r .agents/skills/taskrudder/scripts/requirements.txt
+```
+
+Try this prompt in Codex.
+
+> $taskrudder Draft a sprint report for 5 planned items, 3 accepted, 1 blocked
+> and 1 in progress. Use only these figures and suggest the next action.
+
+Store your private workspace policy in `.taskrudder/workspace.toml` and keep it out of Git.
+Jira and Confluence actions require a host
+connector and the appropriate permissions.
+
+### Develop locally
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e '.[dev]'
+python skills/taskrudder/scripts/check_skill.py skills/taskrudder
+python -m pytest
+ruff check .
+```
+
+The [verification guide](docs/how-to-verify.md) explains the checks.
+See the [workflow](skills/taskrudder/references/workflow.md),
+[contributing guide](CONTRIBUTING.md) and [security policy](SECURITY.md).
+License is [MIT](LICENSE). Release preparation is described in the
+[publishing guide](docs/publishing.md).
+
+## Tiếng Việt
+
+TaskRudder là Agent Skill portable hỗ trợ lập kế hoạch, delivery, bàn giao,
+chất lượng và vận hành. Skill giúp agent dùng bằng chứng và quyền có phạm vi khi
+làm việc với Jira và Confluence.
+
+### Cài đặt
+
+Cài từ nhánh mặc định vào project Codex bằng skills CLI.
+
+```sh
+npx skills add thongdn-it/taskrudder --skill taskrudder -a codex
+```
+
+Để cố định bản đầu tiên, dùng `thongdn-it/taskrudder@v0.1.0` làm nguồn.
+CLI cũng hỗ trợ các host khác. Xem [bảng host](docs/host-matrix.md) để biết kết quả
+và giới hạn đã ghi nhận.
+
+Skill có công cụ Python 3.11+ tùy chọn. Khi dùng công cụ trong project, cài dependency
+từ thư mục skill.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r .agents/skills/taskrudder/scripts/requirements.txt
+```
+
+Thử prompt sau trong Codex.
+
+> $taskrudder Soạn báo cáo sprint với 5 việc đã lên kế hoạch, 3 đã nghiệm thu,
+> 1 bị chặn và 1 đang làm. Chỉ dùng số liệu này và đề xuất bước tiếp theo.
+
+Lưu chính sách workspace riêng trong `.taskrudder/workspace.toml` và giữ ngoài Git.
+Thao tác Jira và Confluence cần connector và quyền phù hợp.
+
+### Phát triển local
+
+Chạy các lệnh ở phần English từ thư mục gốc. [Hướng dẫn kiểm tra](docs/how-to-verify.md)
+giải thích từng bước. Xem [quy trình](skills/taskrudder/references/workflow.md),
+[hướng dẫn đóng góp](CONTRIBUTING.md) và [chính sách bảo mật](SECURITY.md).
+Giấy phép [MIT](LICENSE). Xem [hướng dẫn phát hành](docs/publishing.md).
+
+## Support TaskRudder / Ủng hộ TaskRudder
+
+[⭐ GitHub Sponsors](https://github.com/sponsors/thongdn-it)
+
+If TaskRudder saves you time, you can [buy me a coffee](https://buymeacoffee.com/thongdn.it).
+
+Nếu TaskRudder giúp bạn tiết kiệm thời gian, bạn có thể [mời tôi một ly cà phê](https://buymeacoffee.com/thongdn.it).
