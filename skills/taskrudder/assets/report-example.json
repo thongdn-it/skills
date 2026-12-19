@@ -1,0 +1,33 @@
+{
+  "start": "2026-01-01T00:00:00Z",
+  "end": "2026-01-08T00:00:00Z",
+  "as_of": "2026-01-09T00:00:00Z",
+  "timezone": "UTC",
+  "scope": "demo:project",
+  "sources": [
+    "demo:snapshot"
+  ],
+  "complete": true,
+  "items": [
+    {
+      "id": "demo:item",
+      "type": "task"
+    }
+  ],
+  "events": [
+    {
+      "id": "demo:event",
+      "item": "demo:item",
+      "type": "accepted",
+      "at": "2026-01-06T12:00:00Z",
+      "verification": "verified",
+      "evidence": "demo:review"
+    }
+  ],
+  "baseline": [
+    "demo:item"
+  ],
+  "current": [
+    "demo:item"
+  ]
+}

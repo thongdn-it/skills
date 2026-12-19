@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "candidate_ref": null,
+  "namespace": null,
+  "copyright_holder": null,
+  "owner_approval": null,
+  "published_ref": null,
+  "evidence": {
+    "p0_review": null,
+    "sandbox": null,
+    "host_matrix": null,
+    "ci": null,
+    "security": null,
+    "package": null,
+    "naming_rights": null,
+    "published_install": null
+  }
+}
