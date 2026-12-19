@@ -5,7 +5,7 @@
 Each row links a primary implementation and a representative local test or check.
 All 48 child tickets await human acceptance. A passing test supports review and
 does not close the ticket. The exceptions column identifies evidence still needed
-or the scope of the evidence. The commit column identifies the latest ticket-labelled change. See [verification](verification.md) for the full
+or the scope of the evidence. The commit column identifies changes in the original development history, preserved in the owner’s local backup after repository reinitialization. See [verification](verification.md) for the full
 run and [how to verify](how-to-verify.md) for commands.
 
 ## Tiếng Việt
@@ -13,7 +13,7 @@ run and [how to verify](how-to-verify.md) for commands.
 Mỗi dòng liên kết mã triển khai chính và một test hoặc phép kiểm tra local tiêu
 biểu. Cả 48 ticket con chờ con người nghiệm thu. Test đạt là bằng chứng hỗ trợ
 review và không đóng ticket. Cột ghi chú nêu phạm vi hoặc bằng chứng còn thiếu.
-Cột commit ghi thay đổi gần nhất có nhãn ticket. Xem [xác minh](verification.md) và [cách kiểm tra](how-to-verify.md).
+Cột commit ghi thay đổi trong lịch sử phát triển gốc, được chủ dự án lưu trong bản sao lưu local sau khi khởi tạo lại repo. Xem [xác minh](verification.md) và [cách kiểm tra](how-to-verify.md).
 
 | Ticket | Implementation / Triển khai | Evidence / Bằng chứng | Commit | Scope or pending / Phạm vi hoặc còn thiếu |
 | --- | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Cột commit ghi thay đổi gần nhất có nhãn ticket. Xem [xác minh](veri
 | DEV-462 | [host-matrix.md](../docs/host-matrix.md) | [eval_codex_discovery.py](../tools/eval_codex_discovery.py) | `8bdfcb9` | Codex sampled / Đã thử mẫu Codex |
 | DEV-463 | [security.py](../skills/taskrudder/scripts/taskrudder_core/security.py) | [test_adversarial.py](../tests/test_adversarial.py) | `297cd5a` | Local package scan passed / Quét gói local đạt |
 | DEV-464 | [sandbox-pilot.md](../docs/sandbox-pilot.md) | [test_pilot.py](../tests/test_pilot.py) | `91ed967` | Live sandbox pending / Chờ sandbox thật |
-| DEV-465 | [ci.yml](../.github/workflows/ci.yml) | [test_package.py](../tests/test_package.py), [test_smoke_package.py](../tests/test_smoke_package.py) | `158d8a7` | Remote CI pending / Chờ CI từ xa |
-| DEV-466 | [naming-review.md](../docs/naming-review.md) | [LICENSE](../LICENSE) | `68d6059` | Owner approval pending / Chờ chủ sở hữu duyệt |
-| DEV-467 | [check_release.py](../tools/check_release.py) | [test_release_gate.py](../tests/test_release_gate.py) | `87115d6` | Release approval pending / Chờ duyệt phát hành |
+| DEV-465 | [ci.yml](../.github/workflows/ci.yml) | [test_package.py](../tests/test_package.py), [test_smoke_package.py](../tests/test_smoke_package.py) | `158d8a7` | Remote CI and owner exceptions / CI từ xa và ngoại lệ của chủ dự án |
+| DEV-466 | [naming-review.md](../docs/naming-review.md) | [LICENSE](../LICENSE) | `68d6059` | Owner selected name and MIT notice / Chủ dự án đã chọn tên và bản quyền MIT |
+| DEV-467 | [check_release.py](../tools/check_release.py) | [test_release_gate.py](../tests/test_release_gate.py) | `87115d6` | Owner approved release with exceptions / Chủ dự án duyệt phát hành cùng ngoại lệ |
 | DEV-468 | [scheduling.py](../skills/taskrudder/scripts/taskrudder_core/scheduling.py) | [test_scheduling.py](../tests/test_scheduling.py) | `59f9db7` | Opt-in proposal / Đề xuất opt-in |

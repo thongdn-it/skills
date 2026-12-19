@@ -13,9 +13,7 @@ fixes back into `develop`. Start urgent fixes from `master` on
 `hotfix/X.Y.Z`. After approval, merge the fix into both branches and tag the
 released commit. Use `support/` for maintained older releases when needed.
 
-The initial integration combined dependent tickets in
-`feature/DEV-467-public-release-preparation`. Review the full scope and CI before
-integrating a feature or release.
+Review the full scope and CI before integrating a feature or release.
 
 The local Git configuration uses the standard Git Flow branch and prefix keys.
 Native Git commands work without the optional Git Flow extension. Release and
@@ -47,9 +45,7 @@ về `develop`. Bắt đầu bản sửa khẩn từ `master` trên `hotfix/X.Y.
 được duyệt, merge bản sửa vào hai nhánh và gắn tag cho commit phát hành.
 Dùng `support/` khi cần bảo trì bản cũ.
 
-Lượt tích hợp đầu tiên gom các ticket phụ thuộc trong
-`feature/DEV-467-public-release-preparation`. Review toàn bộ phạm vi và CI trước
-khi tích hợp tính năng hoặc bản phát hành.
+Review toàn bộ phạm vi và CI trước khi tích hợp tính năng hoặc bản phát hành.
 
 Cấu hình local dùng các khóa nhánh và tiền tố chuẩn của Git Flow. Có thể dùng
 lệnh Git thông thường. Merge bản phát hành và bản sửa khẩn cần duyệt rõ ràng.
