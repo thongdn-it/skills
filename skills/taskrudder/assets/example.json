@@ -1,0 +1,44 @@
+[
+  {
+    "schema_version": "1.0",
+    "kind": "actor",
+    "id": "demo:actor",
+    "actor_type": "ai",
+    "roles": [
+      "developer"
+    ],
+    "family": "example",
+    "instance": "example-laptop",
+    "model": null
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "work_item",
+    "id": "demo:item",
+    "title": "Prepare a sample plan",
+    "project_id": "demo:project",
+    "type": "task",
+    "parent_id": null,
+    "goal": "Produce a plan",
+    "scope": "Synthetic example",
+    "acceptance_criteria": [
+      "Plan reviewed"
+    ],
+    "status": "ready",
+    "commitment": "not-committed",
+    "assignee_id": null,
+    "dependencies": []
+  },
+  {
+    "schema_version": "1.0",
+    "kind": "assignment",
+    "id": "demo:assignment",
+    "item_id": "demo:item",
+    "actor_id": "demo:actor",
+    "role": "primary",
+    "verification": "reported",
+    "session_id": null,
+    "started_at": null,
+    "ended_at": null
+  }
+]

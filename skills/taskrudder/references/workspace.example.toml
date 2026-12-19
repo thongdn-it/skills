@@ -1,0 +1,20 @@
+# Synthetic example. Copy to .taskrudder/workspace.toml in your working directory.
+version = 1
+timezone = "UTC"
+methodology = "scrum"
+
+[roles]
+accountable = ["owner"]
+primary = ["developer"]
+reviewer = ["reviewer"]
+approver = ["approver"]
+assist = ["assistant"]
+
+[fields]
+title = "summary"
+status = "status"
+assignee = "assignee"
+description = "description"
+priority = "priority"
+labels = "labels"
+due_date = "duedate"
