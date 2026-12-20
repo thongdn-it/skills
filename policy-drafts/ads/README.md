@@ -41,3 +41,6 @@ and selected Vietnam advertising topics. They do not provide complete coverage o
 Vietnam, the US, UK, Switzerland, other networks, children or policy requirements. The Apple source has [EU-specific ATT changes](https://developer.apple.com/support/user-privacy-and-data-use/)
 that require separate applicability review. Do not report coverage or PASS for
 any jurisdiction, host, user or application on the basis of these drafts.
+
+See [store-review.md](store-review.md) for a source-linked Apple/Google Play
+review checklist and an explicitly unexecuted runtime test protocol.
