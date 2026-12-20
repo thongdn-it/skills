@@ -36,8 +36,8 @@ unknowns explicit.
    review, legal correctness or actual compliance. Integrate only after ADS-03 and
    its privacy review; retest when sources or behavior change.
 
-The three example records are a starting point for EU GDPR, Apple ATT and Google
-AdSense; they do not cover Vietnam, US, UK, Switzerland, other networks, children,
-or all policy requirements. The Apple source has [EU-specific ATT changes](https://developer.apple.com/support/user-privacy-and-data-use/)
+The example records are a starting point for EU GDPR, Apple ATT, Google AdSense
+and selected Vietnam advertising topics. They do not provide complete coverage of
+Vietnam, the US, UK, Switzerland, other networks, children or policy requirements. The Apple source has [EU-specific ATT changes](https://developer.apple.com/support/user-privacy-and-data-use/)
 that require separate applicability review. Do not report coverage or PASS for
 any jurisdiction, host, user or application on the basis of these drafts.
