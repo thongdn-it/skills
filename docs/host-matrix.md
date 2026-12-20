@@ -31,6 +31,30 @@ References include the [Claude skills guide](https://code.claude.com/docs/en/ski
 Host cần connector và quyền riêng khi dùng Jira và Confluence. Ghi phiên bản,
 ngày, prompt và công cụ đã thử cho từng host. Xem bảng trên để biết phạm vi.
 
+## Candidate discovery and installer evidence · 2026-12-21
+
+Candidate checkout `a97f29c`: `python tools/eval_codex_discovery.py` ran
+Codex CLI `0.179.0-alpha.5.1` app-server `skills/list` against isolated temporary
+positive and negative projects. The candidate TaskRudder was discovered in the
+positive project, absent from the negative project, and the host returned zero
+errors. This is discovery only: no model turn, automatic selection or sample task
+was executed. The original Ads Audit skill is not available in the checkout and
+was not tested.
+
+Separately, skills CLI `1.11.0` installed the public default-branch TaskRudder
+(not the candidate checkout) into a temporary project with Codex, Claude Code,
+Gemini CLI and Antigravity selected. Its list, current-version update check and
+removal completed; see [installation guide](install-and-troubleshoot.md). These are
+installer results, not evidence that those hosts loaded or activated the skill.
+Claude Code and Gemini CLI executables were not found on PATH in this session;
+Antigravity independent review is pending. No host is marked PASS for activation
+or sample execution without an actual run. Record host/version, exact candidate,
+prompt, expected/actual output and redacted evidence for every remaining test.
+
+Kết quả trên chỉ chứng minh discovery của TaskRudder trong Codex và thao tác cài
+file bằng CLI; chưa chứng minh host tự chọn hoặc chạy skill. Bản Ads Audit gốc và
+kiểm thử độc lập Antigravity vẫn đang chờ.
+
 ## Conditional UI fallback / Phương án UI có điều kiện
 
 For ChatGPT, Claude and Gemini web or desktop UI, skill installation and automatic
