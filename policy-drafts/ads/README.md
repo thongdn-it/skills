@@ -1,0 +1,43 @@
+# Draft advertising policy source records
+
+This directory is a research draft, outside the release skill catalog. It is not a
+complete legal or network-policy database and is not yet connected to Ads Audit.
+The current records are intentionally `UNVERIFIED`: reading an official source is
+not enough to prove its current scope, version, exceptions or applicability to a
+particular product. Do not turn a draft record into a compliance finding or an
+automatic code change.
+
+Each rule has a stable ID, status, subject, region, condition, exceptions, official
+URL, effective date, last-check date, detection method, remediation and limitations.
+Use `null` for an unknown source or date. An absent source or unknown effective date
+must remain `UNVERIFIED`; never invent a date. The GDPR date in the sample is the
+regulation's application date under Article 99, not proof that every provision or
+national requirement has remained unchanged. Platform policy pages may not publish
+an effective date. Capture their version or change record where available and keep
+unknowns explicit.
+
+## Update process
+
+1. Identify the product, countries, audience, data flows, ad network and current
+   configuration. Separate statutes from platform and contractual policies.
+2. Reopen the primary source; record the exact provision, official URL, current
+   effective/version date if known, review date, subject, condition and exceptions.
+   Follow links to amendments or national implementation where relevant. Do not
+   rely on a search snippet or one network's rules for a different network.
+3. Define how to collect static and runtime evidence using synthetic/test ads, and
+   identify uncertain facts. Keep data private. Propose remediation only within
+   the user's authorization; assess side effects before implementation.
+4. Keep a missing, inaccessible, stale, conflicting or insufficient source as
+   `UNVERIFIED`. A qualified reviewer must assess applicability and material changes
+   before a rule may be treated as verified. Record the reviewer, evidence and any
+   unresolved issue in the project issue or private review record.
+5. Run `python tools/validate_policy_rules.py` and the tests. This checks record
+   structure only: it cannot verify a URL's authority, source contents, dates,
+   review, legal correctness or actual compliance. Integrate only after ADS-03 and
+   its privacy review; retest when sources or behavior change.
+
+The three example records are a starting point for EU GDPR, Apple ATT and Google
+AdSense; they do not cover Vietnam, US, UK, Switzerland, other networks, children,
+or all policy requirements. The Apple source has [EU-specific ATT changes](https://developer.apple.com/support/user-privacy-and-data-use/)
+that require separate applicability review. Do not report coverage or PASS for
+any jurisdiction, host, user or application on the basis of these drafts.

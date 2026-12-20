@@ -1,0 +1,44 @@
+[
+  {
+    "id": "DRAFT-APPLE-ATT-001",
+    "status": "UNVERIFIED",
+    "subject": "App developer using data for tracking across other companies' apps and websites",
+    "region": "Apple platform policy; assess current regional variations",
+    "condition": "App collects and shares end-user data with other companies for cross-app or cross-site tracking as defined by Apple.",
+    "exceptions": "Review Apple's tracking definitions and listed exceptions, including applicable regional changes; do not assume an exception.",
+    "official_url": "https://developer.apple.com/documentation/apptrackingtransparency",
+    "effective_on": null,
+    "last_checked": "2026-12-21",
+    "detection": "Inspect purpose string and ATT calls, then observe data flows and tracking status on a device with consent both granted and denied. Static evidence alone cannot establish runtime behavior.",
+    "remediation": "When applicable, request authorization and respect its status; review data flows and platform rules before changing behavior.",
+    "limitations": "Source page was read; policy version/effective date, exceptions and regional variants need independent verification before marking verified."
+  },
+  {
+    "id": "DRAFT-ADSENSE-PLACEMENT-001",
+    "status": "UNVERIFIED",
+    "subject": "Publisher using Google AdSense advertising",
+    "region": "AdSense program policy; assess applicable product and account terms",
+    "condition": "A Google ad is implemented in a way that may be mistaken for site content or navigation or encourage accidental clicks.",
+    "exceptions": "Do not assume that accidental implementation or lack of intent exempts a placement; review product-specific rules and current examples.",
+    "official_url": "https://support.google.com/adsense/answer/1346295?hl=en",
+    "effective_on": null,
+    "last_checked": "2026-12-21",
+    "detection": "Inspect rendered placements and nearby controls across relevant screen sizes with test ads; a source-code match is a lead, not proof of a violation.",
+    "remediation": "Make advertisements distinguishable from content and adjust misleading or risky layouts; verify with test ads and current policy.",
+    "limitations": "Page read; policy effective date and account-specific applicability require verification. Do not generalize this AdSense rule to every ad network."
+  },
+  {
+    "id": "DRAFT-EU-GDPR-CONSENT-001",
+    "status": "UNVERIFIED",
+    "subject": "Controller processing personal data on the legal basis of consent",
+    "region": "EU GDPR, where the regulation applies",
+    "condition": "Processing relies on consent under GDPR; Article 7 sets conditions including demonstrability and withdrawal.",
+    "exceptions": "Consent is not the only possible legal basis; determine the actual basis and assess other applicable law, including national ePrivacy rules.",
+    "official_url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng/",
+    "effective_on": "2018-05-25",
+    "last_checked": "2026-12-21",
+    "detection": "Review consent records, notice, purpose and withdrawal flow; static repository code alone cannot establish lawful processing.",
+    "remediation": "Where consent is the applicable basis, provide demonstrable consent and an equally easy withdrawal mechanism; obtain jurisdiction-specific review.",
+    "limitations": "Original official journal text consulted; amendments, national implementation, factual applicability and legal interpretation need current verification."
+  }
+]
