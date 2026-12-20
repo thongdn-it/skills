@@ -28,7 +28,8 @@ npx skills add thongdn-it/taskrudder --skill taskrudder -a codex
 
 To pin the first release, use `thongdn-it/taskrudder@v0.1.0` as the source.
 The CLI can also target other supported hosts. Check the
-[host matrix](docs/host-matrix.md) for results and limitations.
+[host matrix](docs/host-matrix.md) for results and limitations and the
+[installation guide](docs/install-and-troubleshoot.md) for troubleshooting.
 
 The skill includes optional Python 3.11+ tools. For a project installation, install
 their dependencies from the skill directory when using those tools.
@@ -101,7 +102,8 @@ npx skills add thongdn-it/taskrudder --skill taskrudder -a codex
 
 Để cố định bản đầu tiên, dùng `thongdn-it/taskrudder@v0.1.0` làm nguồn.
 CLI cũng hỗ trợ các host khác. Xem [bảng host](docs/host-matrix.md) để biết kết quả
-và giới hạn đã ghi nhận.
+và giới hạn đã ghi nhận; xem thêm [hướng dẫn cài đặt](docs/install-and-troubleshoot.md)
+để xử lý lỗi.
 
 Skill có công cụ Python 3.11+ tùy chọn. Khi dùng công cụ trong project, cài dependency
 từ thư mục skill.
