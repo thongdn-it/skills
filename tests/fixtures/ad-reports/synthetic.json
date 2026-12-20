@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "report_id": "AUDIT-SYNTHETIC-1",
+  "created_at": "2026-12-21T01:00:00+07:00",
+  "mode": "quick-audit",
+  "summary": "Synthetic demonstration; runtime and compliance were not verified.",
+  "findings": [
+    {
+      "id": "FINDING-001",
+      "title": "Possible ad placement signal",
+      "severity": "UNKNOWN",
+      "status": "OPEN",
+      "sources": [{"kind": "SOURCE_CODE", "reference": "synthetic/AdSlot.tsx:3"}],
+      "evidence": ["Static placement hint only; actual display not verified."],
+      "remediation": "Review the synthetic placement and relevant current policy before proposing changes.",
+      "test": {"status": "NOT_RUN", "details": "No device or test-ad run performed."},
+      "rollback": "No changes made; document a rollback if a change is approved."
+    }
+  ]
+}
