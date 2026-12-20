@@ -1,0 +1,28 @@
+# US advertising and privacy review
+
+Source review: 2026-12-21. Research draft, not legal advice or a compliance
+decision. Confirm current law, jurisdiction, business role and facts with counsel.
+No product or live ad system was tested. Keep unknown facts UNKNOWN.
+
+| Topic | Source and applicability | Evidence to collect |
+| --- | --- | --- |
+| Deception | [FTC endorsements guidance](https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking) and FTC Act section 5. Review material connections and whether disclosures are clear in the actual context. Guides explain the FTC approach; they are not a universal safe harbor. | Capture the actual creative and landing page, claim substantiation, disclosure placement and connection. Evaluate each party's role. |
+| Children | [FTC COPPA final changes](https://www.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-changes-childrens-privacy-rule-limiting-companies-ability-monetize-kids-data) and [FTC compliance plan](https://www.ftc.gov/business-guidance/resources/childrens-online-privacy-protection-rule-six-step-compliance-plan-your-business). Assess child-directed services and actual knowledge of collection from children under 13. Separate verifiable parental consent can be required for third-party disclosures for targeted advertising; examine the rule's exceptions. | Record audience, collection and recipients, notices, parental verification, retention and deletion. Do not infer absence of COPPA from a declared general audience alone. |
+| California | [CCPA statute](https://cppa.ca.gov/regulations/pdf/ccpa_statute.pdf), section 1798.140(d), and [CPPA thresholds](https://www.cppa.ca.gov/regulations/cpi_adjustment.html). Assess covered for-profit business and California nexus; 2025–26 revenue threshold is over $26,625,000; alternative tests include buying, selling or sharing data of 100,000 or more consumers or households annually, or deriving at least 50% of annual revenue from selling or sharing personal information. The revenue threshold changes to $28,488,750 on 2027-01-01. Review other covered entities and exemptions separately. | Record prior-year revenue, data counts and sale/sharing definitions. Review notice at collection, rights requests, sale/sharing opt-out and minors' opt-in rules where applicable. Verify recognized signals and downstream behavior. |
+| California signals | [CPPA 2026 regulatory changes](https://cppa.ca.gov/pdf/things_to_know_before_2026_updates.pdf). Assess opt-out preference signals such as GPC and the status confirmation requirement under applicable regulations. | Test with signal absent and present, logged out and logged in where relevant; confirm sale/sharing behavior and status indication with test data. |
+| Colorado | [Colorado AG CPA guidance](https://coag.gov/resources/colorado-privacy-act/). Assess Colorado business or targeting and at least 100,000 consumers' data per year, or sale revenue/discount and at least 25,000 consumers. Review exclusions, controller obligations and rules for targeted advertising, sale and universal opt-out. | Record counts, roles, sale and targeting facts; test recognized opt-out signals and downstream processing. Review current rules and children's provisions separately. |
+
+States reviewed here: California and Colorado only. Other states and federal
+sector rules remain UNVERIFIED; identify actual audience and consult current
+state statutes and regulators before claiming US coverage. Review effective
+dates and amendments again before use. None of these sources establishes
+applicability to a specific product by itself.
+
+## Synthetic checks (not executed)
+
+For a fictional publisher above a California threshold, inspect collection
+notice and simulate a GPC signal; verify applicable opt-out and status behavior.
+For a child-directed service with an advertising SDK, review collection and
+separate parental permission before third-party disclosure; determine whether
+an exception actually applies. For unknown state counts, record UNKNOWN and
+request facts. Use test data and retain redacted evidence and reviewer decisions.

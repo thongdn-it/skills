@@ -53,3 +53,7 @@ program-source review and an unexecuted synthetic campaign test plan.
 
 See [eu-review.md](eu-review.md) for EU scope questions and unexecuted
 applicability cases; national implementation needs separate review.
+
+See [us-review.md](us-review.md) for US federal, California and Colorado
+scope questions, and [uk-ch-review.md](uk-ch-review.md) for separate UK and
+Swiss review and network CMP questions. Remaining jurisdictions are unverified.
