@@ -44,3 +44,6 @@ any jurisdiction, host, user or application on the basis of these drafts.
 
 See [store-review.md](store-review.md) for a source-linked Apple/Google Play
 review checklist and an explicitly unexecuted runtime test protocol.
+
+See [network-review.md](network-review.md) for a source-linked network-specific
+review and an unexecuted category and fallback test plan.
