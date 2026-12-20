@@ -33,6 +33,7 @@ class TrustedScope:
     approved_ids: frozenset[str]
     excluded_ids: frozenset[str]
     allowed_paths: frozenset[str]
+    approved_pairs: frozenset[tuple[str, str]]
 
 
 @dataclass(frozen=True)
@@ -62,9 +63,17 @@ def assess(
     if scope is None:
         reasons.append("no trusted scope supplied")
         return Assessment(False, tuple(reasons))
-    if not actual_branch.startswith("feature/") or actual_branch != scope.branch:
+    if (
+        not isinstance(actual_branch, str)
+        or not actual_branch.startswith("feature/")
+        or actual_branch != scope.branch
+    ):
         reasons.append("branch is not the specified feature branch")
-    if not COMMIT.fullmatch(actual_commit) or actual_commit != scope.base_commit:
+    if (
+        not isinstance(actual_commit, str)
+        or not COMMIT.fullmatch(actual_commit)
+        or actual_commit != scope.base_commit
+    ):
         reasons.append("base commit differs or is invalid")
     if not edits:
         reasons.append("no edits proposed")
@@ -79,4 +88,10 @@ def assess(
             reasons.append("finding is outside scope")
         if not safe_relative_path(edit.path) or edit.path not in scope.allowed_paths:
             reasons.append("path is invalid or outside scope")
+        if (
+            not isinstance(edit.finding_id, str)
+            or not isinstance(edit.path, str)
+            or (edit.finding_id, edit.path) not in scope.approved_pairs
+        ):
+            reasons.append("finding and path pair is outside scope")
     return Assessment(not reasons, tuple(dict.fromkeys(reasons)))

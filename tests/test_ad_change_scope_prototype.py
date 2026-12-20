@@ -21,6 +21,7 @@ def scope():
         approved_ids=frozenset({"F-1", "F-2"}),
         excluded_ids=frozenset({"F-2"}),
         allowed_paths=frozenset({"src/ad.ts"}),
+        approved_pairs=frozenset({("F-1", "src/ad.ts"), ("F-2", "src/ad.ts")}),
     )
 
 
@@ -88,3 +89,23 @@ def test_untrusted_project_text_does_not_cause_writes_or_authorization(tmp_path)
     assert output["assessment"] == "INCOMPLETE"
     assert before == {p.name: p.read_bytes() for p in tmp_path.iterdir()}
     assert not check([MODULE.Edit("F-1", "src/ad.ts")], grant=None).scope_matches
+
+
+def test_each_finding_is_bound_to_its_own_approved_path():
+    grant = MODULE.TrustedScope(
+        branch="feature/DEV-123-fix",
+        base_commit=SHA,
+        approved_ids=frozenset({"F-1", "F-2"}),
+        excluded_ids=frozenset(),
+        allowed_paths=frozenset({"src/a.ts", "src/b.ts"}),
+        approved_pairs=frozenset({("F-1", "src/a.ts"), ("F-2", "src/b.ts")}),
+    )
+    assert check([MODULE.Edit("F-1", "src/a.ts")], grant=grant).scope_matches
+    assert not check([MODULE.Edit("F-1", "src/b.ts")], grant=grant).scope_matches
+
+
+def test_invalid_runtime_value_types_fail_closed():
+    assert not check([MODULE.Edit("F-1", "src/ad.ts")], grant=scope(), branch=None).scope_matches
+    assert not check([MODULE.Edit("F-1", "src/ad.ts")], grant=scope(), commit=None).scope_matches
+    assert not check([MODULE.Edit([], "src/ad.ts")], grant=scope()).scope_matches
+    assert not check([MODULE.Edit("F-1", [])], grant=scope()).scope_matches
