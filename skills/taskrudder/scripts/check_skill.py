@@ -6,6 +6,7 @@ from pathlib import Path
 
 
 def check_skill(root: Path) -> list[str]:
+    root = root.resolve()
     errors = []
     file = root / "SKILL.md"
     if not file.is_file():
