@@ -47,3 +47,6 @@ review checklist and an explicitly unexecuted runtime test protocol.
 
 See [network-review.md](network-review.md) for a source-linked network-specific
 review and an unexecuted category and fallback test plan.
+
+See [affiliate-review.md](affiliate-review.md) for separate regulatory and
+program-source review and an unexecuted synthetic campaign test plan.
