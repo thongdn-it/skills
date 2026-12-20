@@ -3,6 +3,7 @@
 ## English
 
 The skill is distributed from `thongdn-it/taskrudder` under the name `taskrudder`.
+For future per-skill versions and tag planning, see [skill versioning](skill-versioning.md).
 
 1. Review naming, rights, P0 evidence and sandbox limitations. Record owner approval and any exceptions.
 2. Merge the feature into `develop` after CI passes. Create `release/X.Y.Z` from develop and open a PR into `master`.
@@ -19,6 +20,7 @@ Skills directory listings and ranking depend on the service and actual installs.
 ## Tiếng Việt
 
 Skill được phân phối từ `thongdn-it/taskrudder` với tên `taskrudder`.
+Xem [phiên bản theo skill](skill-versioning.md) cho phiên bản và tag tương lai.
 
 1. Rà soát tên, quyền, bằng chứng P0 và giới hạn sandbox. Ghi phê duyệt cùng ngoại lệ.
 2. Merge feature vào `develop` sau khi CI đạt. Tạo `release/X.Y.Z` từ develop và mở PR vào `master`.
