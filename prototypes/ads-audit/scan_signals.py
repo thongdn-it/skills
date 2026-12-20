@@ -94,11 +94,23 @@ def scan(root: Path) -> dict:
             except (OSError, UnicodeError):
                 warnings.append(f"Could not read file: {relative}")
                 continue
+            block_comment = False
             for number, line in enumerate(content.splitlines(), 1):
-                if line.lstrip().startswith(("//", "#", "/*", "*", "<!--")):
+                text = line.lstrip()
+                if block_comment:
+                    if "*/" not in text:
+                        continue
+                    text = text.split("*/", 1)[1].lstrip()
+                    block_comment = False
+                if text.startswith("/*"):
+                    if "*/" not in text[2:]:
+                        block_comment = True
+                        continue
+                    text = text.split("*/", 1)[1].lstrip()
+                if text.startswith(("//", "#", "*", "<!--")):
                     continue
                 for kind, pattern in PATTERNS.items():
-                    if pattern.search(line):
+                    if pattern.search(text):
                         signals.append({"kind": kind, "file": relative, "line": number})
     return {
         "schema_version": 1,

@@ -57,3 +57,16 @@ def test_does_not_follow_symlinks_or_read_dependency_directories(tmp_path):
 
 def test_non_directory_is_error(tmp_path):
     assert run(tmp_path / "absent").returncode == 2
+
+
+def test_standalone_multiline_comment_does_not_create_signal(tmp_path):
+    (tmp_path / "comment.ts").write_text("/*\nads_enabled = true;\n*/\nconst address = 'x';\n")
+    result = run(tmp_path)
+    assert result.returncode == 0
+    assert json.loads(result.stdout)["signals"] == []
+
+
+def test_code_after_standalone_block_comment_is_not_skipped(tmp_path):
+    (tmp_path / "code.ts").write_text("/* note\ncomment */ const ads_enabled = true;\n")
+    output = json.loads(run(tmp_path).stdout)
+    assert output["signals"] == [{"kind": "dynamic_flag", "file": "code.ts", "line": 2}]

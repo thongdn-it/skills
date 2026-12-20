@@ -51,3 +51,16 @@ negative control and a consent call. Exact matching on that set is useful regres
 evidence only; it does not estimate accuracy on real projects or other SDKs. The
 original personal Ads Audit skill remains unavailable, so the prototype is not yet
 integrated or independently tested.
+
+Run `python prototypes/ads-audit/evaluate_signals.py` to compare the prototype with
+the curated fixture answer key and report true positives, false positives and false
+negatives per signal kind. Exit 0 means no mismatches in that set, 1 means a mismatch
+and 2 means the evaluation could not be completed. Counts are not rates for a real
+population and should not be used as evidence about production accuracy. The tool
+reports counts rather than source contents or individual paths. It refuses to score
+fixture sets when the scanner reports skipped or unreadable files.
+
+Standalone multi-line `/* ... */` comments are ignored as a limited heuristic;
+this is not a language parser. Inline comments, quoted strings, nested comments,
+template syntax and other constructs can still lead to incorrect hints. Always
+inspect evidence in context.
