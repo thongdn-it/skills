@@ -29,3 +29,25 @@ Synthetic tests cover React, Next.js, Vue, Nuxt, PWA, Flutter, React Native, Exp
 Android and iOS manifest hints. They do not prove detection for every version or
 project structure. Integrate only after obtaining the original Ads Audit skill and
 reviewing compatibility, privacy, behavior and the full acceptance criteria.
+
+## Static ad-signal prototype
+
+Run `python prototypes/ads-audit/scan_signals.py /path/to/project` for selected
+SDK/dependency, mediation, placement, consent, dynamic-flag, Remote Config and
+tier-related hints. Results contain only a category, relative path and line number;
+source lines and identifiers are not printed. Review paths before sharing. The
+program does not fetch a project, follow symlinks, execute code, call an SDK, send
+traffic, change files or decide whether ads are displayed or lawful.
+
+The pattern set is intentionally incomplete and language-independent. It can miss
+renamed wrappers, generated files, indirect dependencies, alternate spellings and
+runtime values; matches in strings, inline comments or multi-line comments can be
+false positives. It ignores files over 1 MB, hidden/dependency/build directories
+and many file types. Treat each hit as a review lead, never as a compliance finding;
+review the real code privately. A missing hit is not proof of absence.
+
+The synthetic answer key covers a small set of static cases, including a clean
+negative control and a consent call. Exact matching on that set is useful regression
+evidence only; it does not estimate accuracy on real projects or other SDKs. The
+original personal Ads Audit skill remains unavailable, so the prototype is not yet
+integrated or independently tested.

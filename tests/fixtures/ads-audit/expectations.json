@@ -5,7 +5,14 @@
       "id": "WEB-REACT-PLACEMENT",
       "root": "web-react",
       "platform": "web",
-      "expected_signals": [{"kind": "placement_hint", "file": "AdSlot.tsx", "line": 3, "contains": "adsbygoogle"}],
+      "expected_signals": [
+        {
+          "kind": "placement_hint",
+          "file": "AdSlot.tsx",
+          "line": 3,
+          "contains": "adsbygoogle"
+        }
+      ],
       "expected_absent": [],
       "runtime": "UNKNOWN"
     },
@@ -14,14 +21,25 @@
       "root": "web-clean",
       "platform": "web",
       "expected_signals": [],
-      "expected_absent": ["sdk_dependency", "placement_hint", "dynamic_flag"],
+      "expected_absent": [
+        "sdk_dependency",
+        "placement_hint",
+        "dynamic_flag"
+      ],
       "runtime": "UNKNOWN"
     },
     {
       "id": "ANDROID-INDIRECT-ADAPTER",
       "root": "android-indirect",
       "platform": "android",
-      "expected_signals": [{"kind": "mediation_dependency", "file": "build.gradle", "line": 3, "contains": "com.google.ads.mediation:applovin"}],
+      "expected_signals": [
+        {
+          "kind": "mediation_dependency",
+          "file": "build.gradle",
+          "line": 3,
+          "contains": "com.google.ads.mediation:applovin"
+        }
+      ],
       "expected_absent": [],
       "runtime": "UNKNOWN"
     },
@@ -29,7 +47,20 @@
       "id": "IOS-NATIVE-SDK",
       "root": "ios-native",
       "platform": "ios",
-      "expected_signals": [{"kind": "sdk_import", "file": "AdView.swift", "line": 2, "contains": "import GoogleMobileAds"}],
+      "expected_signals": [
+        {
+          "kind": "sdk_import",
+          "file": "AdView.swift",
+          "line": 2,
+          "contains": "import GoogleMobileAds"
+        },
+        {
+          "kind": "consent_hint",
+          "file": "Consent.swift",
+          "line": 4,
+          "contains": "requestTrackingAuthorization"
+        }
+      ],
       "expected_absent": [],
       "runtime": "UNKNOWN"
     },
@@ -38,8 +69,24 @@
       "root": "flutter-dynamic",
       "platform": "flutter",
       "expected_signals": [
-        {"kind": "sdk_dependency", "file": "pubspec.yaml", "line": 4, "contains": "google_mobile_ads"},
-        {"kind": "dynamic_flag", "file": "ads.dart", "line": 2, "contains": "ads_enabled"}
+        {
+          "kind": "sdk_dependency",
+          "file": "pubspec.yaml",
+          "line": 4,
+          "contains": "google_mobile_ads"
+        },
+        {
+          "kind": "dynamic_flag",
+          "file": "ads.dart",
+          "line": 2,
+          "contains": "ads_enabled"
+        },
+        {
+          "kind": "remote_config_hint",
+          "file": "ads.dart",
+          "line": 3,
+          "contains": "remoteConfig"
+        }
       ],
       "expected_absent": [],
       "runtime": "UNKNOWN"
@@ -49,10 +96,34 @@
       "root": "rn-dynamic",
       "platform": "react-native",
       "expected_signals": [
-        {"kind": "dynamic_flag", "file": "ads.ts", "line": 3, "contains": "ads_enabled"},
-        {"kind": "tier_gate", "file": "ads.ts", "line": 3, "contains": "free"}
+        {
+          "kind": "dynamic_flag",
+          "file": "ads.ts",
+          "line": 3,
+          "contains": "ads_enabled"
+        },
+        {
+          "kind": "tier_gate",
+          "file": "ads.ts",
+          "line": 3,
+          "contains": "free"
+        },
+        {
+          "kind": "dynamic_flag",
+          "file": "ads.ts",
+          "line": 2,
+          "contains": "ads_enabled"
+        },
+        {
+          "kind": "tier_gate",
+          "file": "ads.ts",
+          "line": 2,
+          "contains": "tier"
+        }
       ],
-      "expected_absent": ["sdk_dependency"],
+      "expected_absent": [
+        "sdk_dependency"
+      ],
       "runtime": "UNKNOWN"
     }
   ]
