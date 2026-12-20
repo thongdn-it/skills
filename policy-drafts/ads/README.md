@@ -50,3 +50,6 @@ review and an unexecuted category and fallback test plan.
 
 See [affiliate-review.md](affiliate-review.md) for separate regulatory and
 program-source review and an unexecuted synthetic campaign test plan.
+
+See [eu-review.md](eu-review.md) for EU scope questions and unexecuted
+applicability cases; national implementation needs separate review.
