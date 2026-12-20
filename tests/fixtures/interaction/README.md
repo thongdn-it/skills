@@ -28,3 +28,24 @@ accessibility. The Python safety test verifies the fixture's declared CSP and la
 external resource tags; it is not a comprehensive security review. Independent
 review, real host/device tests, layout movement, redirects, actual Pro entitlements
 and the original Ads Audit integration remain unverified.
+
+## Automated headless browser check
+
+With the reviewed `playwright-core@1.66.1` installed in a disposable directory and
+Chrome available, run from the repository root:
+
+```sh
+PLAYWRIGHT_MODULE=/tmp/dev-539-browser/node_modules/playwright-core \
+CHROME_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
+node tests/interaction_browser.cjs
+```
+
+On 2026-12-21 this passed in Chrome headless 159.0.8154.112 at 1280×900 and
+390×844 CSS pixels: fake and real close, directly measured 80 px target movement,
+redirect stub with unchanged URL and one page, blocked pointer action behind the
+modal followed by keyboard dismissal, and Pro/Free placeholder visibility. The
+harness intercepted zero external requests. It does not test a real redirect, touch
+input, full keyboard navigation or focus trapping, accessibility, entitlements, ad
+SDK requests, a physical device or the original Ads Audit. The manual browser
+scenarios above remain NOT RUN; independent Antigravity and product testing remain
+outstanding. A browser test of this fixture is not a compliance determination.
