@@ -1,9 +1,13 @@
-# Monochrome identity concepts — draft
+# Thong Dang Skills identity — selected direction
+
+Owner direction: minimal, geometric, monochrome. The primary mark and
+composition 01 are the recommended starting point. Compositions 02 and 03
+remain alternate layouts for review. Publication and trademark clearance
+remain pending.
 
 Three alternate social-preview compositions share a flat, single-colour mark made
 from two open interlocking paths. The TaskRudder icon suggests a rudder; the Ads
-Audit icon is a concept for the planned skill, not evidence that the skill is
-available. `preview.html` contains editable text and vector artwork;
+Audit icon represents the local candidate skill. `preview.html` contains editable text and vector artwork;
 `mark.svg`, `favicon.svg` and `icon-*.svg` are standalone vectors. Draft banner
 and previews use system Arial/Helvetica and simple vector shapes. No external
 images or logos were incorporated. This is not a trademark, similarity or font
@@ -32,3 +36,10 @@ node assets/brand-drafts/export.cjs
 ```
 
 Actual fonts and rendering can vary across machines. Reinspect outputs after export.
+
+## Usage
+
+Use #141414 on #f6f6f1 or reverse the two colours for dark surfaces. Keep the
+mark proportions intact and leave at least one path thickness of space around
+it. Use the standalone favicon at small sizes. Avoid gradients, shadows and
+additional colours. Skill icons share the same single-colour treatment.

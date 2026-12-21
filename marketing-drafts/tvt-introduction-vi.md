@@ -46,9 +46,9 @@ kết quả model đã kiểm chứng trong lượt này.
 
 ## Tiếp theo
 
-Ads Audit đang được chuẩn bị và chưa phải skill cài được trong candidate hiện tại.
-Chỉ bổ sung khả năng, hướng dẫn cài và ví dụ sau khi có bản gốc, rà soát dữ liệu
-riêng tư và hoàn tất kiểm thử. Người dùng vẫn cần xem lại kết quả, bằng chứng và
+Bản nháp Ads Audit trong nhánh cục bộ hỗ trợ quét chỉ đọc, lập báo cáo và sửa
+theo phạm vi được duyệt. Bản này được viết mới, chưa đối chiếu với skill cá nhân
+gốc và chưa phát hành công khai. Người dùng cần xem lại kết quả, bằng chứng và
 quyền trước mọi thay đổi thực tế.
 
 [Mã nguồn TaskRudder hiện tại](https://github.com/thongdn-it/taskrudder)
@@ -58,3 +58,17 @@ quyền trước mọi thay đổi thực tế.
 Biên tập trước khi đăng: lấy URL và nội dung bài TaskRudder đang có; đối chiếu
 các đường dẫn/citation cần giữ; xác minh URL mới, lệnh, phiên bản và demo trên
 release cuối; rà soát Ads Audit và quyền sử dụng hình ảnh; chờ duyệt đăng riêng.
+
+### Thông tin dự kiến sau khi đổi tên
+
+URL dự kiến là https://github.com/thongdn-it/skills. Sau khi đổi tên và
+phát hành, kiểm tra lại URL, phiên bản CLI và lệnh sau trên project sạch trước
+khi đưa vào bài đăng.
+
+```sh
+npx skills@1.11.0 add thongdn-it/skills --skill taskrudder -a codex -p --no-config --no-telemetry
+```
+
+Có thể giới thiệu Ads Audit sau khi bản tương ứng được duyệt và cài thử thành
+công. Demo cục bộ dùng dữ liệu giả trong `prototypes/` và công cụ quét chỉ đọc
+của skill. Không dùng dữ liệu khách hàng trong ảnh chụp hoặc ví dụ.

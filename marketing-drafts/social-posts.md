@@ -1,7 +1,8 @@
 # Social copy — drafts for review
 
-Not published. The repository rename, Ads Audit, final release and host tests are
-pending. URLs below point to the existing TaskRudder repository. Before posting,
+Not published. The repository rename, Ads Audit public release and full host tests are
+pending. The local candidate contains a new Ads Audit implementation whose
+parity with the private original is unverified. URLs below point to the existing TaskRudder repository. Before posting,
 verify the final install source, commands, images and claims; obtain separate
 publication approval and follow each community's current rules.
 
@@ -63,3 +64,17 @@ Read the source and install instructions: https://github.com/thongdn-it/taskrudd
 
 **Optional author support line, subject to platform rules:** If the project is
 useful to you, you can [buy me a coffee](https://buymeacoffee.com/thongdn.it).
+
+## Candidate links for release review
+
+The intended repository is https://github.com/thongdn-it/skills. It is not
+available yet. After the rename and approved release, verify the following
+command in a clean project before replacing the existing links in these drafts.
+
+```sh
+npx skills@1.11.0 add thongdn-it/skills --skill taskrudder -a codex -p --no-config --no-telemetry
+```
+
+The local Ads Audit candidate has not been compared with the private original.
+Do not advertise it as an approved release until its scope and distribution
+have been reviewed.
