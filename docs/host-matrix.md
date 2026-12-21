@@ -31,6 +31,30 @@ References include the [Claude skills guide](https://code.claude.com/docs/en/ski
 Host cần connector và quyền riêng khi dùng Jira và Confluence. Ghi phiên bản,
 ngày, prompt và công cụ đã thử cho từng host. Xem bảng trên để biết phạm vi.
 
+## Candidate discovery and installer evidence · 2026-12-21
+
+Candidate checkout `a97f29c`: `python tools/eval_codex_discovery.py` ran
+Codex CLI `0.179.0-alpha.5.1` app-server `skills/list` against isolated temporary
+positive and negative projects. The candidate TaskRudder was discovered in the
+positive project, absent from the negative project, and the host returned zero
+errors. This is discovery only: no model turn, automatic selection or sample task
+was executed. The original Ads Audit skill is not available in the checkout and
+was not tested.
+
+Separately, skills CLI `1.11.0` installed the public default-branch TaskRudder
+(not the candidate checkout) into a temporary project with Codex, Claude Code,
+Gemini CLI and Antigravity selected. Its list, current-version update check and
+removal completed; see [installation guide](install-and-troubleshoot.md). These are
+installer results, not evidence that those hosts loaded or activated the skill.
+Claude Code and Gemini CLI executables were not found on PATH in this session;
+Antigravity independent review has since completed; see [results](antigravity-results.md). No host is marked PASS for activation
+or sample execution without an actual run. Record host/version, exact candidate,
+prompt, expected/actual output and redacted evidence for every remaining test.
+
+Kết quả trên chỉ chứng minh discovery của TaskRudder trong Codex và thao tác cài
+file bằng CLI; chưa chứng minh host tự chọn hoặc chạy skill. Bản Ads Audit gốc và
+kết quả kiểm thử độc lập Antigravity có trong [báo cáo](antigravity-results.md).
+
 ## Conditional UI fallback / Phương án UI có điều kiện
 
 For ChatGPT, Claude and Gemini web or desktop UI, skill installation and automatic
@@ -42,3 +66,92 @@ Với UI web hoặc desktop của ChatGPT, Claude và Gemini, khả năng cài v
 phụ thuộc sản phẩm và tài khoản. Nếu không có giao diện skill, cung cấp nội dung
 reference phù hợp và yêu cầu bản nháp. Ghi sản phẩm, ngày, prompt và tool hiện có.
 Các hướng UI này chưa được thử.
+
+## Ads Audit candidate · 2026-12-21
+
+At code commit `b3b1e1b`, skills CLI 1.11.0 installed the local candidate in a
+temporary project with Codex, Claude Code, Gemini CLI and Antigravity selected.
+It created shared and Claude copies; the bundled scanner ran from both.
+List and removal commands returned 0. This establishes file installation only.
+
+Codex CLI `0.179.0-alpha.5.1` reported positive discovery of Ads Audit,
+absence in the negative project and zero host errors. Reproduce with
+`python tools/eval_codex_discovery.py --skill ads-audit`. No model activation
+was tested. Claude Code, Gemini CLI and Antigravity discovery and activation
+remain unverified. See the [review packet](antigravity-handoff.md).
+
+## Codex model execution · 2026-12-21
+
+On the local candidate, Codex CLI 0.179.0-alpha.5.1 ran two read-only
+synthetic projects with MCP servers disabled and an isolated Python environment
+containing the skill requirements. Prompts described the task without naming
+the skill. Both turns completed, read the corresponding project SKILL.md and
+produced the expected sample output.
+
+| Skill | Skill read | Sample output | Result |
+| --- | --- | --- | --- |
+| TaskRudder | Yes | Valid bundle and Markdown report | PASS |
+| Ads Audit | Yes | Incomplete assessment, no external writes | PASS |
+
+These observations cover one prompt per skill and this CLI version. They do not
+prove selection for every prompt or access to a real tracker. One Ads Audit
+shell command failed before the successful sample output. Other hosts still
+need their own activation evidence.
+
+Reproduce in a Python environment with the skill requirements installed and
+Codex CLI available. This invokes the configured model and may consume quota.
+
+```sh
+python tools/eval_codex_activation.py --allow-model-run
+```
+
+The evaluator records observable skill reads and sample outputs. An unobserved
+result is UNVERIFIED. TaskRudder validation reports NOT_RUN if jsonschema is
+missing. Install the listed requirements in a project virtual environment
+before validating.
+
+## Antigravity project skill execution · 2026-12-21
+
+In Antigravity on this computer, two fresh project conversations were asked
+to read the relevant skill and run a synthetic read-only task. Project-local
+copies of the candidate skills were installed temporarily and removed after
+the tests. The app displayed Gemini Hydrogen Medium. These are prompted
+skill selections and sample executions, not a guarantee of automatic
+selection for every prompt.
+
+- TaskRudder: the agent read the project SKILL.md and references. Validation
+  with the default Python returned exit 2 and `validation: NOT_RUN` because
+  jsonschema was absent. Markdown report rendering succeeded. With an existing
+  Python environment containing the requirements, validation returned exit 0
+  and `{"valid": true, "errors": []}`.
+- Ads Audit: the agent read the project SKILL.md and references. Running the
+  scanner against the synthetic app root returned exit 0, `INCOMPLETE`,
+  `UNKNOWN` compliance and `external_writes: false`. It identified the
+  dynamic flag in `src/AdBanner.tsx` at line 2. An initial scan from the
+  repository root skipped the hidden fixture directory. The explicit app root
+  was needed to include it.
+
+No external tracker, ad service, or production system was accessed in these
+sample tasks. The results do not establish real advertising behavior or
+legal compliance.
+
+## Claude Code and Gemini CLI discovery · 2026-12-21
+
+Vendor npm packages were installed in a temporary prefix. Claude Code
+2.1.353 emitted an initialization event listing both project skills in a clean
+home, then exited 1 with a login error. Gemini CLI 0.74.1 listed both enabled
+skills at their project paths and exited 0. The Gemini list check used a
+temporary trusted-folder entry for the synthetic project and a dummy key for
+local initialization. No model request was used for that list check.
+
+Model activation and sample execution remain **NOT RUN** for both hosts.
+No usable Claude login or Gemini API configuration was available in the
+isolated test. Do not interpret discovery as model execution.
+
+With the vendor CLIs installed, reproduce the local discovery check using
+`python tools/eval_extra_host_discovery.py`. The script also accepts
+`--claude` and `--gemini` executable paths. It creates and removes its own
+temporary project and home directory.
+
+References include [Claude setup](https://code.claude.com/docs/en/setup)
+and [Gemini skill discovery](https://geminicli.com/docs/cli/skills/).

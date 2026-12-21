@@ -7,7 +7,6 @@ from pathlib import Path
 from taskrudder_core.cohorts import instant
 from taskrudder_core.exports import export_report
 from taskrudder_core.reports import build_report
-from taskrudder_core.validation import validate_bundle
 
 
 def main() -> int:
@@ -22,6 +21,23 @@ def main() -> int:
     try:
         data = json.loads(args.file.read_text(encoding="utf-8"))
         if args.command == "validate":
+            try:
+                from taskrudder_core.validation import validate_bundle
+            except ModuleNotFoundError as exc:
+                if exc.name != "jsonschema":
+                    raise
+                print(
+                    json.dumps(
+                        {
+                            "errors": [
+                                "Missing jsonschema. Install scripts/requirements.txt "
+                                "in the Python environment used for this command."
+                            ],
+                            "validation": "NOT_RUN",
+                        }
+                    )
+                )
+                return 2
             errors = validate_bundle(data)
             print(json.dumps({"valid": not errors, "errors": errors}, ensure_ascii=False))
             return int(bool(errors))

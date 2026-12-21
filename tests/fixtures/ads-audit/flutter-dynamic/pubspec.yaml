@@ -1,0 +1,4 @@
+name: synthetic_flutter_fixture
+# Static fixture only; never resolve dependencies.
+dependencies:
+  google_mobile_ads: TEST_VERSION

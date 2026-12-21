@@ -1,0 +1,17 @@
+{
+  "period_type": "day",
+  "ad_revenue": {"amount": "180.00", "currency": "USD"},
+  "requests": 60000,
+  "matched_requests": 50000,
+  "impressions": 45000,
+  "pageviews": 90000,
+  "active_users": 3000,
+  "measurable_impressions": 20000,
+  "viewable_impressions": 10000,
+  "affiliate_revenue": {"amount": "12.50", "currency": "EUR"},
+  "affiliate_clicks": 50,
+  "affiliate_conversions": 5,
+  "cohort_revenue": {"amount": "120.00", "currency": "USD"},
+  "cohort_users": 40,
+  "cohort_observed_days": 30
+}

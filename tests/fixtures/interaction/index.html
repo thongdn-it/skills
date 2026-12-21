@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Synthetic interaction fixture</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; max-width: 58rem; margin: 2rem auto; padding: 0 1rem; }
+    section { border: 1px solid #aaa; margin: 1rem 0; padding: 1rem; }
+    button { padding: .5rem; margin: .25rem; } .synthetic-ad { background: #eee; padding: .5rem; }
+    #slot[hidden], #tier-ad[hidden] { display: none; } #shift-space { height: 0; }
+    #shift-space.active { height: 80px; background: #eee; } output { display: block; padding: .4rem; }
+    dialog::backdrop { background: rgba(0,0,0,.4); }
+  </style>
+</head>
+<body>
+  <h1>Synthetic interaction fixture</h1>
+  <p>Offline test only. No advertisements, navigation or network requests are performed.</p>
+  <section aria-labelledby="close-title">
+    <h2 id="close-title">1. Close controls</h2>
+    <div id="slot" class="synthetic-ad">Synthetic ad placeholder
+      <button id="fake-close" aria-label="Fake close">× (fake)</button>
+      <button id="real-close">Close placeholder</button>
+    </div>
+    <output id="close-result" aria-live="polite">Not tested</output>
+  </section>
+  <section aria-labelledby="shift-title">
+    <h2 id="shift-title">2. Target movement</h2>
+    <button id="shift">Insert synthetic slot</button>
+    <div id="shift-space"></div>
+    <button id="shift-target">Primary target</button>
+    <output id="shift-result" aria-live="polite">Not tested</output>
+  </section>
+  <section aria-labelledby="redirect-title">
+    <h2 id="redirect-title">3. Simulated redirect</h2>
+    <button id="redirect">Simulate ad tap</button>
+    <output id="redirect-result" aria-live="polite">Not tested</output>
+  </section>
+  <section aria-labelledby="interrupt-title">
+    <h2 id="interrupt-title">4. Interrupted task</h2>
+    <button id="open-dialog">Open interruption</button>
+    <button id="primary">Complete synthetic task</button>
+    <output id="task-result" aria-live="polite">Task not completed</output>
+    <dialog id="interruption" aria-labelledby="dialog-title">
+      <h3 id="dialog-title">Synthetic interruption</h3>
+      <p>Close this dialog before returning to the task.</p>
+      <button id="dismiss-dialog">Dismiss interruption</button>
+    </dialog>
+  </section>
+  <section aria-labelledby="tier-title">
+    <h2 id="tier-title">5. Free and Pro</h2>
+    <button id="free">Select Free</button><button id="pro">Select Pro</button>
+    <div id="tier-ad" class="synthetic-ad">Synthetic free-tier placeholder</div>
+    <output id="tier-result" aria-live="polite">Free selected</output>
+  </section>
+  <script>
+    const byId = (id) => document.getElementById(id);
+    byId('fake-close').addEventListener('click', () => { byId('close-result').textContent = 'Fake close clicked: placeholder remains visible'; });
+    byId('real-close').addEventListener('click', () => { byId('slot').hidden = true; byId('close-result').textContent = 'Real close clicked: placeholder hidden'; });
+    byId('shift').addEventListener('click', () => {
+      const before = byId('shift-target').getBoundingClientRect().top;
+      byId('shift-space').classList.add('active');
+      const after = byId('shift-target').getBoundingClientRect().top;
+      byId('shift-result').textContent = `Target moved ${Math.round(after - before)} pixels`;
+    });
+    byId('redirect').addEventListener('click', () => { byId('redirect-result').textContent = 'Redirect simulated: no destination opened'; });
+    byId('open-dialog').addEventListener('click', () => { byId('interruption').showModal(); });
+    byId('dismiss-dialog').addEventListener('click', () => { byId('interruption').close(); });
+    byId('primary').addEventListener('click', () => { byId('task-result').textContent = 'Synthetic task completed'; });
+    byId('free').addEventListener('click', () => { byId('tier-ad').hidden = false; byId('tier-result').textContent = 'Free: placeholder visible'; });
+    byId('pro').addEventListener('click', () => { byId('tier-ad').hidden = true; byId('tier-result').textContent = 'Pro: placeholder hidden'; });
+  </script>
+</body>
+</html>
