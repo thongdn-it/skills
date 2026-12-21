@@ -80,6 +80,30 @@ class AdsAuditSkillTests(unittest.TestCase):
             self.assertEqual(report["assessment"], "INCOMPLETE")
             self.assertEqual(report["compliance"], "UNKNOWN")
 
+    def test_report_hint_js_extensions_and_quoted_comments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lines = [
+                "fetch('https://example.invalid/ok'); // reportAd();",
+                'fetch("https://example.invalid/ok"); // reportAd();',
+                "fetch(`https://example.invalid/ok`); // reportAd();",
+                r"""const label = "escaped \" quote"; // reportAd();""",
+                "fetch('https://example.invalid/api/ads/report'); // reportAd();",
+                'fetch("https://example.invalid/api/ads/report");',
+                "fetch(`https://example.invalid/api/ads/report`);",
+            ]
+            extensions = ("js", "jsx", "ts", "tsx", "mjs", "cjs")
+            for extension in extensions:
+                (root / f"banner.{extension}").write_text("\n".join(lines))
+            report = self.call("quick-audit", "--project", root)
+            hints = [h for h in report["hints"] if h["kind"] == "ad_report_hint"]
+            for extension in extensions:
+                with self.subTest(extension=extension):
+                    self.assertEqual(
+                        {h["line"] for h in hints if h["file"] == f"banner.{extension}"},
+                        {5, 6, 7},
+                    )
+
     def test_web_manifest_without_start_url(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
