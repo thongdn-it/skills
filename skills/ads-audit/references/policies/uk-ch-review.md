@@ -12,6 +12,11 @@ tested. UK, Swiss and EU requirements require separate scope assessments.
   document the basis for each purpose. For direct offers of information society
   services to children relying on consent, review the age 13 threshold and
   parental authorization below it. [ICO children's guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/).
+  [DPA 2018 section 9](https://www.legislation.gov.uk/ukpga/2018/12/section/9)
+  sets the age for this Article 8 context and excludes preventive or
+  counselling services from the information society services reference.
+  Check direct provision, reliance on consent and parental responsibility
+  where relevant. The age rule does not apply to every use of children's data.
 - [ICO PECR storage and access guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/):
   identify device storage/access, including relevant SDKs and identifiers,
   its purpose and the applicable exception or consent. [Section 112 and
@@ -35,7 +40,11 @@ tested. UK, Swiss and EU requirements require separate scope assessments.
 - [Swiss Federal Act on Data Protection (FADP)](https://www.fedlex.admin.ch/eli/cc/2022/491/en):
   the revised act commenced on 1 September 2023. Articles 6 and 19 address
   processing principles and information duties. Articles 30 and 31 address
-  personality-rights infringements and justification.
+  personality-rights infringements and justification. Article 20 provides
+  exceptions to the information duty. For private controllers, Article 31
+  identifies consent, overriding private or public interest, and law as
+  possible justifications for a personality-rights infringement. Assess
+  the facts and applicable exceptions with a reviewer.
   use the authoritative language versions for legal review. The English
   translation is provided for information only.
 - [FDPIC tracking guidance](https://www.edoeb.admin.ch/en/tracking-personality-profiles-can-emerge-from-seemingly-irrelevant-data)
