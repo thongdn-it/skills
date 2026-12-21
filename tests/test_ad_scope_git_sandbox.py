@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
-    "ad_scope_sandbox", ROOT / "prototypes/ads-audit/change_scope.py"
+    "ad_scope_sandbox", ROOT / "resources/prototypes/ads-audit/change_scope.py"
 )
 MODULE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = MODULE

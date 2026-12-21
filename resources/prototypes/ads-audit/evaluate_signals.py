@@ -10,7 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 SCANNER = Path(__file__).with_name("scan_signals.py")
-DEFAULT_FIXTURES = Path(__file__).resolve().parents[2] / "tests/fixtures/ads-audit"
+DEFAULT_FIXTURES = Path(__file__).resolve().parents[3] / "tests/fixtures/ads-audit"
 
 
 def score(expected: set[tuple[str, str, int]], actual: set[tuple[str, str, int]]) -> dict:

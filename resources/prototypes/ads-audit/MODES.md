@@ -21,7 +21,7 @@ Let `P` be a synthetic project directory, for example
 | `re-audit --project P` | Static hints only | No previous finding comparison or fix verification is implemented |
 | `policy-update` | Validates draft rule-record structure | No current source retrieval, legal review or integration |
 
-Prefix each example with `python prototypes/ads-audit/run_mode.py` and replace `P`
+Prefix each example with `python resources/prototypes/ads-audit/run_mode.py` and replace `P`
 with a path argument. Modes requiring a project reject a missing directory;
 `--metrics` is accepted only for revenue review. All outputs may contain relative
 paths or financial values supplied by the user: review and redact before sharing.

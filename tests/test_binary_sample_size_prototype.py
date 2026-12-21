@@ -7,7 +7,9 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "prototypes/ads-audit/binary_sample_size.py"
+SCRIPT = (
+    Path(__file__).resolve().parents[1] / "resources/prototypes/ads-audit/binary_sample_size.py"
+)
 SPEC = importlib.util.spec_from_file_location("binary_sample_size", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)

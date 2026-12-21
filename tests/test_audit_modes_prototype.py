@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "prototypes/ads-audit/run_mode.py"
+SCRIPT = ROOT / "resources/prototypes/ads-audit/run_mode.py"
 PROJECT = ROOT / "tests/fixtures/ads-audit/web-react"
 METRICS = ROOT / "tests/fixtures/revenue/synthetic-day.json"
 

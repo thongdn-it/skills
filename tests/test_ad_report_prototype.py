@@ -11,7 +11,7 @@ import pytest
 from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "prototypes/ads-audit/render_report.py"
+SCRIPT = ROOT / "resources/prototypes/ads-audit/render_report.py"
 SPEC = importlib.util.spec_from_file_location("render_report", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)

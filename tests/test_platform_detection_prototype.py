@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "prototypes/ads-audit/detect_platforms.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "resources/prototypes/ads-audit/detect_platforms.py"
 
 
 def run(root):

@@ -83,7 +83,7 @@ def main() -> int:
         "rules",
         nargs="?",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "policy-drafts/ads/rules.json",
+        default=Path(__file__).resolve().parents[1] / "resources/policy/ads/rules.json",
     )
     args = parser.parse_args()
     try:

@@ -4,7 +4,7 @@ This is a standalone, read-only prototype, not the original Ads Audit skill and
 not a release artifact. Run it with Python 3.11+:
 
 ```sh
-python prototypes/ads-audit/detect_platforms.py /path/to/project
+python resources/prototypes/ads-audit/detect_platforms.py /path/to/project
 ```
 
 The JSON output reports platform hints from known manifest filenames and selected
@@ -32,7 +32,7 @@ reviewing compatibility, privacy, behavior and the full acceptance criteria.
 
 ## Static ad-signal prototype
 
-Run `python prototypes/ads-audit/scan_signals.py /path/to/project` for selected
+Run `python resources/prototypes/ads-audit/scan_signals.py /path/to/project` for selected
 SDK/dependency, mediation, placement, consent, dynamic-flag, Remote Config and
 tier-related hints. Results contain only a category, relative path and line number;
 source lines and identifiers are not printed. Review paths before sharing. The
@@ -52,7 +52,7 @@ evidence only; it does not estimate accuracy on real projects or other SDKs. The
 original personal Ads Audit skill remains unavailable, so the prototype is not yet
 integrated or independently tested.
 
-Run `python prototypes/ads-audit/evaluate_signals.py` to compare the prototype with
+Run `python resources/prototypes/ads-audit/evaluate_signals.py` to compare the prototype with
 the curated fixture answer key and report true positives, false positives and false
 negatives per signal kind. Exit 0 means no mismatches in that set, 1 means a mismatch
 and 2 means the evaluation could not be completed. Counts are not rates for a real

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "prototypes/ads-audit/evaluate_signals.py"
+SCRIPT = ROOT / "resources/prototypes/ads-audit/evaluate_signals.py"
 SPEC = importlib.util.spec_from_file_location("evaluate_signals", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
