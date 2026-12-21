@@ -32,3 +32,13 @@ từng sản phẩm. Quyết định này chưa xác nhận tuân thủ pháp lu
 
 Chủ dự án đã duyệt đổi tên repo, push nhánh và mở PR Draft. Phát hành và đăng
 bài chờ duyệt riêng. Merge và chuyển Jira sang Done chờ chủ dự án nghiệm thu.
+
+## Release authorization
+
+The owner subsequently authorized merging the code and creating the new release.
+The planned skill-specific versions are TaskRudder 0.2.0 and Ads Audit 1.0.0.
+Marketing posts remain unpublished pending separate approval. Known limits in the
+review record remain applicable to the release.
+
+Chủ dự án đã duyệt merge và tạo release mới. Hai phiên bản dự kiến là
+TaskRudder 0.2.0 và Ads Audit 1.0.0. Bài đăng vẫn chờ duyệt riêng.

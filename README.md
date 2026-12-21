@@ -13,11 +13,13 @@ with Jira and Confluence.
 | Skill | Purpose | Install selection |
 | --- | --- | --- |
 | [TaskRudder](skills/taskrudder/SKILL.md) | Planning, delivery, handoffs and reporting | `--skill taskrudder` |
-| [Ads Audit](skills/ads-audit/SKILL.md) | Local review candidate for advertising evidence | `--skill ads-audit` |
+| [Ads Audit](skills/ads-audit/SKILL.md) | Advertising evidence review | `--skill ads-audit` |
 
 Ads Audit is a clean implementation candidate. The private original has not been
-located or compared. The candidate is available in the review PR and awaits release
-approval. The repository has been renamed to `skills`.
+located or compared. The owner approved this implementation for release.
+The repository has been renamed to `skills`.
+Read the [Ads Audit usage guide](skills/ads-audit/README.md) for installation,
+example prompts, modes and report generation.
 The owner approved the new implementation and LAW-01–08 review scope. See
 [owner decisions](docs/owner-decisions.md) for the remaining gates.
 
@@ -93,7 +95,9 @@ làm việc với Jira và Confluence.
 | [Ads Audit](skills/ads-audit/SKILL.md) | Bản nháp rà bằng chứng quảng cáo | `--skill ads-audit` |
 
 Ads Audit là bản triển khai mới, chưa đối chiếu với bản cá nhân gốc và chưa phát hành.
-Repository đã đổi tên thành `skills`. Bản nháp Ads Audit đang chờ duyệt phát hành.
+Repository đã đổi tên thành `skills`. Chủ dự án đã duyệt phát hành Ads Audit.
+Xem [hướng dẫn Ads Audit](skills/ads-audit/README.md) để cài đặt, dùng prompt
+và tạo báo cáo.
 Chủ dự án đã duyệt bản mới và phạm vi LAW-01–08. Xem
 [quyết định](docs/owner-decisions.md) để biết các bước còn chờ.
 
