@@ -13,6 +13,7 @@
    On client-side navigation, inspect previously attached ad scripts as well as
    the current render gate. Record script presence separately from observed
    network activity. A disabled render flag does not prove requests stopped.
+   For manually measured viewport snapshots, see [Viewport geometry](viewport.md).
 4. Compare current policy and network terms with the actual product. Record
    applicability and unknowns. Never infer compliance from a dependency match.
 5. Review revenue by consistent time window, currency and denominator. Track

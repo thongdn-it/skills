@@ -63,7 +63,33 @@ class ScopedPatchTests(unittest.TestCase):
             spec["excluded_ids"] = [finding_id]
             self.assertNotEqual(run("--apply").returncode, 0)
             self.assertEqual(git("status", "--porcelain"), b"")
+            spec["excluded_ids"] = finding_id
+            self.assertNotEqual(run("--apply").returncode, 0)
+            self.assertEqual(git("status", "--porcelain"), b"")
             spec["excluded_ids"] = []
+            for key, malformed in (
+                ("approved_ids", finding_id),
+                ("excluded_ids", [None]),
+                ("excluded_ids", ["invalid id"]),
+                ("approved_pairs", pair),
+                ("approved_pairs", [{**pair, "path": "../app.ts"}]),
+                ("edits", [None]),
+                ("edits", [{**pair, "action": "delete"}]),
+            ):
+                with self.subTest(key=key, malformed=malformed):
+                    original = spec[key]
+                    spec[key] = malformed
+                    self.assertNotEqual(run("--apply").returncode, 0)
+                    self.assertEqual(git("status", "--porcelain"), b"")
+                    spec[key] = original
+            scope.write_text(json.dumps(spec)[:-1] + ', "excluded_ids": []}')
+            duplicate = subprocess.run(
+                [sys.executable, str(SCRIPT), "--project", str(project),
+                 "--scope", str(scope), "--patch", str(patch), "--apply"],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(duplicate.returncode, 0)
+            self.assertEqual(git("status", "--porcelain"), b"")
             spec["branch"] = "feature/other"
             self.assertNotEqual(run("--apply").returncode, 0)
             spec["branch"] = "feature/audit"

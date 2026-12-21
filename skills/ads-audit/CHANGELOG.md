@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Reject malformed or duplicate scope entries before applying reviewed patches.
+- Explain missing renderer dependencies and document viewport snapshot measurement.
+
 - Calculate realized LTV only for explicitly complete observed cohorts.
 - Clarify Codex skill selection and discovery troubleshooting.
 - Surface consent-state, ad initialization and script hints for lifecycle review.

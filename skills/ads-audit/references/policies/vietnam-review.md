@@ -29,6 +29,16 @@ not prove legal compliance, and static code alone cannot verify runtime ad behav
   with a qualified reviewer before relying on this reading. See the
   [published text, Articles 6 and 8](https://baocaotaichinh.vn/tintuc/loadfile?file=22438068luat-so-51_2026-qh16.pdf).
 
+The official texts were visually checked on 2026-12-21. Article 17 of
+Decree 342 defines qualifying non-fixed ads and addresses one-interaction
+closing, immediate closing for static images, a maximum five-second wait for
+moving images or video, and reporting or declining unsuitable ads. Article
+23(7) of the consolidated Advertising Law addresses removal or blocking within
+24 hours of a competent authority's request. Establish the applicable role
+and trigger before using either test. Article 8 of Law 51 specifies
+2027-01-01 for Article 6(2) and 6(3)(đ, e, g, h, i), and 2027-07-01 for
+Article 4(2–3). Verify the applicable date and any subsequent changes.
+
 ## Proposed synthetic cases
 
 | ID | Scenario and role to establish | Observation to collect | Draft outcome |

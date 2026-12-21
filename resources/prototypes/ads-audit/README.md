@@ -1,5 +1,9 @@
 # Platform detection prototype
 
+These historical prototypes are retained for reference. The distributable
+implementation and current usage instructions live in `skills/ads-audit/`.
+Prototype behavior may differ from the packaged skill.
+
 This is a standalone, read-only prototype, not the original Ads Audit skill and
 not a release artifact. Run it with Python 3.11+:
 
