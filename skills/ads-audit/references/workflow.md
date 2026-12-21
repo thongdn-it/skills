@@ -4,9 +4,15 @@
 2. Inspect platform and SDK hints. Check adapters, placement calls, consent
    initialization, dynamic flags and Free/Pro gates in context. Record file and
    line; distinguish configuration from observed requests.
+   Trace initialization and preload calls back to their callers. Check whether
+   the applicable consent state is evaluated before each call. A
+   non-personalized request setting alone does not establish consent.
 3. On authorized test environments, exercise consent granted, denied and
    withdrawn; Free and Pro; offline, slow and no-fill; foreground and navigation.
    Check actual requests, rendering, close controls and accessibility.
+   On client-side navigation, inspect previously attached ad scripts as well as
+   the current render gate. Record script presence separately from observed
+   network activity. A disabled render flag does not prove requests stopped.
 4. Compare current policy and network terms with the actual product. Record
    applicability and unknowns. Never infer compliance from a dependency match.
 5. Review revenue by consistent time window, currency and denominator. Track

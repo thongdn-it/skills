@@ -76,6 +76,29 @@ class AdsAuditSkillTests(unittest.TestCase):
             report = self.call("quick-audit", "--project", root)
             self.assertNotIn("PWA", {p["framework"] for p in report["platforms"]})
 
+    def test_consent_and_script_lifecycle_hints_are_only_leads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "app.ts").write_text(
+                "const allowed = consent.canRequestAds;\n"
+                "await consent.gatherConsent();\n"
+                "await mobileAds().initialize();\n"
+                "const render = canRenderAds;\n"
+                "const options = {requestNonPersonalizedAdsOnly: true};\n"
+                "const src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';\n"
+                "// initializeAds();\n"
+            )
+            report = self.call("quick-audit", "--project", root)
+            by_kind = {}
+            for hint in report["hints"]:
+                by_kind.setdefault(hint["kind"], set()).add(hint["line"])
+            self.assertEqual(by_kind["consent_state_hint"], {1, 4, 5})
+            self.assertIn(2, by_kind["consent_hint"])
+            self.assertEqual(by_kind["ad_initialization_hint"], {3})
+            self.assertEqual(by_kind["ad_script_hint"], {6})
+            self.assertEqual(report["compliance"], "UNKNOWN")
+            self.assertFalse(report["release_approved"])
+
 
 if __name__ == "__main__":
     unittest.main()

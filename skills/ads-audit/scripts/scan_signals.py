@@ -65,7 +65,19 @@ PATTERNS = {
     "consent_hint": re.compile(
         r"(?:\brequestTrackingAuthorization\s*(?:\(|\{)|\brequestConsentInfoUpdate\s*\(|"
         r"\bConsentInformation\b|\bUserMessagingPlatform\b|\bAppTrackingTransparency\b|"
-        r"\bATTrackingManager\b|\bIABTCF_\w+|\b__tcfapi\b|\bgooglefc\b)", re.I
+        r"\bATTrackingManager\b|\bIABTCF_\w+|\b__tcfapi\b|\bgooglefc\b|"
+        r"\bgatherConsent\s*\()", re.I
+    ),
+    "consent_state_hint": re.compile(
+        r"\b(?:canRequestAds|canRenderAds|requestNonPersonalizedAdsOnly|"
+        r"requestNonPersonalizedAds)\b"
+    ),
+    "ad_initialization_hint": re.compile(
+        r"\b(?:initializeAds\s*\(|mobileAds\s*\(\s*\)\s*\.\s*initialize\s*\()"
+    ),
+    "ad_script_hint": re.compile(
+        r"(?:googlesyndication\.com/pagead/|"
+        r"securepubads\.g\.doubleclick\.net/tag/)", re.I
     ),
     "dynamic_flag": re.compile(
         r"\b(?:ads_enabled|ad_enabled|enable_ads|show_ads|adsEnabled|"
