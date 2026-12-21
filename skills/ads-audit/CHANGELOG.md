@@ -1,13 +1,17 @@
 # Changelog
 
-## Unreleased
+## 1.1.0
 
 - Reject malformed or duplicate scope entries before applying reviewed patches.
 - Explain missing renderer dependencies and document viewport snapshot measurement.
 - Calculate realized LTV only for explicitly complete observed cohorts.
 - Clarify Codex skill selection and discovery troubleshooting.
 - Surface consent-state, ad initialization and script hints for lifecycle review.
-- Document checks for preload consent and scripts retained after navigation.
+- Document checks for preload consent, hidden responsive placements and scripts retained after navigation.
+- Expand jurisdiction and network policy references and synthetic review cases.
+- Reject duplicate JSON keys in revenue and re-audit inputs.
+- Skip special files and bound source reads in static scans.
+- Clarify Claude, Gemini and Antigravity skill installation and activation.
 
 ## 1.0.0
 
