@@ -13,6 +13,10 @@
    On client-side navigation, inspect previously attached ad scripts as well as
    the current render gate. Record script presence separately from observed
    network activity. A disabled render flag does not prove requests stopped.
+   At responsive breakpoints, check whether CSS-hidden slots still mount,
+   enqueue requests or insert scripts. Measure the slot and its clipping
+   ancestors, including sticky containers. Verify consent signals separately
+   for each format and record the actual viewability events.
    For ad-reporting controls, test successful delivery, server failure and
    offline behavior with synthetic reports. Compare the response, local
    persistence, visible feedback and banner state. Local storage alone does
