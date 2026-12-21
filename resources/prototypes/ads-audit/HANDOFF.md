@@ -3,8 +3,8 @@
 This is a synthetic interface experiment, not an integration with the missing Ads Audit skill or a tracker. It reads validated redacted report JSON and prints JSON to stdout; it makes no network calls or tracker updates.
 
 ```
-python prototypes/ads-audit/offline_handoff.py draft tests/fixtures/ad-reports/synthetic.json project:synthetic
-python prototypes/ads-audit/offline_handoff.py compare previous.json current.json
+python resources/prototypes/ads-audit/offline_handoff.py draft tests/fixtures/ad-reports/synthetic.json project:synthetic
+python resources/prototypes/ads-audit/offline_handoff.py compare previous.json current.json
 ```
 
 The draft output contains `work_items`, a TaskRudder domain-v1 bundle, and `links`, a separate provenance sidecar. IDs encode the project ID and finding ID, so the same IDs must be used consistently across re-audits. The report ID is provenance, not identity. Review the mapping before any use: IDs alone cannot establish that two findings or audit scopes are equivalent. No report prose or evidence is copied to work items. Every item is unassigned, uncommitted and in backlog, even when a source claims VERIFIED/PASS. An authorized human must review evidence, authorize changes and accept the outcome.

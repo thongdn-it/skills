@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-POLICIES = ROOT / "policy-drafts/ads"
+POLICIES = ROOT / "resources/policy/ads"
 PACKAGED = ROOT / "skills/ads-audit/references/policies"
 FILES = (
     "eu-review.md", "us-review.md", "uk-ch-review.md", "vietnam-review.md",

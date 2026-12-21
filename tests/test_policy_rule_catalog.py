@@ -14,7 +14,7 @@ SCRIPT = ROOT / "tools/validate_policy_rules.py"
 SPEC = importlib.util.spec_from_file_location("validate_policy_rules", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
-RULES = json.loads((ROOT / "policy-drafts/ads/rules.json").read_text(encoding="utf-8"))
+RULES = json.loads((ROOT / "resources/policy/ads/rules.json").read_text(encoding="utf-8"))
 
 
 def test_draft_rules_have_required_fields_and_are_not_marked_verified():

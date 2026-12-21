@@ -5,7 +5,7 @@ ratios. It is not connected to Ads Audit, ad networks or a tracker. Run the synt
 example with:
 
 ```sh
-python prototypes/ads-audit/revenue_metrics.py tests/fixtures/revenue/synthetic-day.json
+python resources/prototypes/ads-audit/revenue_metrics.py tests/fixtures/revenue/synthetic-day.json
 ```
 
 Results are rounded to six decimal places, half up. Each monetary input has a decimal

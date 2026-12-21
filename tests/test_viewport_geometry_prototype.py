@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "prototypes/ads-audit/viewport_geometry.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "resources/prototypes/ads-audit/viewport_geometry.py"
 SPEC = importlib.util.spec_from_file_location("viewport_geometry", SCRIPT)
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
