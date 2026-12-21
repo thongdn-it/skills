@@ -109,3 +109,28 @@ The evaluator records observable skill reads and sample outputs. An unobserved
 result is UNVERIFIED. TaskRudder validation reports NOT_RUN if jsonschema is
 missing. Install the listed requirements in a project virtual environment
 before validating.
+
+## Antigravity project skill execution · 2026-12-21
+
+In Antigravity on this computer, two fresh project conversations were asked
+to read the relevant skill and run a synthetic read-only task. Project-local
+copies of the candidate skills were installed temporarily and removed after
+the tests. The app displayed Gemini Hydrogen Medium. These are prompted
+skill selections and sample executions, not a guarantee of automatic
+selection for every prompt.
+
+- TaskRudder: the agent read the project SKILL.md and references. Validation
+  with the default Python returned exit 2 and `validation: NOT_RUN` because
+  jsonschema was absent. Markdown report rendering succeeded. With an existing
+  Python environment containing the requirements, validation returned exit 0
+  and `{"valid": true, "errors": []}`.
+- Ads Audit: the agent read the project SKILL.md and references. Running the
+  scanner against the synthetic app root returned exit 0, `INCOMPLETE`,
+  `UNKNOWN` compliance and `external_writes: false`. It identified the
+  dynamic flag in `src/AdBanner.tsx` at line 2. An initial scan from the
+  repository root skipped the hidden fixture directory. The explicit app root
+  was needed to include it.
+
+No external tracker, ad service, or production system was accessed in these
+sample tasks. The results do not establish real advertising behavior or
+legal compliance.
