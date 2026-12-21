@@ -134,3 +134,24 @@ selection for every prompt.
 No external tracker, ad service, or production system was accessed in these
 sample tasks. The results do not establish real advertising behavior or
 legal compliance.
+
+## Claude Code and Gemini CLI discovery · 2026-12-21
+
+Vendor npm packages were installed in a temporary prefix. Claude Code
+2.1.353 emitted an initialization event listing both project skills in a clean
+home, then exited 1 with a login error. Gemini CLI 0.74.1 listed both enabled
+skills at their project paths and exited 0. The Gemini list check used a
+temporary trusted-folder entry for the synthetic project and a dummy key for
+local initialization. No model request was used for that list check.
+
+Model activation and sample execution remain **NOT RUN** for both hosts.
+No usable Claude login or Gemini API configuration was available in the
+isolated test. Do not interpret discovery as model execution.
+
+With the vendor CLIs installed, reproduce the local discovery check using
+`python tools/eval_extra_host_discovery.py`. The script also accepts
+`--claude` and `--gemini` executable paths. It creates and removes its own
+temporary project and home directory.
+
+References include [Claude setup](https://code.claude.com/docs/en/setup)
+and [Gemini skill discovery](https://geminicli.com/docs/cli/skills/).
