@@ -96,3 +96,61 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
    - **Fix**: Add `manifest.webmanifest` / `manifest.json` (`display: standalone|fullscreen|minimal-ui`) or service worker signal detection with tests.
 3. **[P2 / Info] `taskrudder.py` CLI vs `tests/fixtures/domain-v1.json`**
    - Running `taskrudder.py validate` / `report` on `tests/fixtures/domain-v1.json` fails with actor/item reference errors and `list indices must be integers or slices, not str`. Clarify in docs/help which fixture files are CLI-compatible bundles.
+
+
+---
+
+## 5. Independent Retest on Candidate `9b9b373b6b6de8e0684fc5b9f23ac98b69f0ab0a`
+
+- **Reviewer / Agent**: `antigravity-mini` (Antigravity family, registry `PP-13`)
+- **Retest date**: `2026-12-21` (`+07:00`)
+- **Candidate branch**: `feature/ads-audit-cleanroom-candidate`
+- **Candidate commit**: `9b9b373b6b6de8e0684fc5b9f23ac98b69f0ab0a`
+- **Review branch**: `review/antigravity-dev-503-510-9b9b373`
+- **Reference docs**: `docs/antigravity-rework.md`, `docs/how-to-verify.md`
+- **Safety boundaries honored**: Did not access `private-audits` or private data, did not call real ad networks or live trackers, did not push, merge, rename repository, post publicly, or publish a release.
+
+### 5.1 Automated Suite, Catalog, Packaging & Dry-Run (`9b9b373`)
+
+| Check | Command | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| Skill catalog | `python tools/validate_skills.py` | Exit 0, catalog OK | `Skill catalog OK: <worktree>/skills` (exit 0) | **PASS** |
+| Policy structure | `python tools/validate_policy_rules.py` | Structure valid | `Policy record structure OK; factual and legal verification is separate` (exit 0) | **PASS** |
+| Unit & integration tests | `python -m pytest -q` | All tests pass | `262 passed in 7.47s` (exit 0) | **PASS** |
+| Linter | `ruff check .` | Zero lint errors | `All checks passed!` (exit 0) | **PASS** |
+| Package TaskRudder | `python tools/package_skill.py --output <scratch>/taskrudder-retest.zip` + `smoke_package.py` | Valid archive + discovery + 4 formats | SHA256 `d703fc40b598004dc23bc9f50a62b11af6223a677c5412c0cb896d1a06f87d38`, `Skill discovery OK`, formats `["csv", "html", "json", "markdown"]` | **PASS** |
+| Package Ads Audit | `python tools/package_skill.py --skill ads-audit --output <scratch>/ads-retest.zip` + `check_ads_package.py` | Valid archive + policy copies OK | SHA256 `79b77fe6f1abd728448d63b414f1e362f767ab156b02075c3ca6381ae3e6c893`, `Ads Audit archive and policy copies OK` | **PASS** |
+| Release dry-run | `python tools/plan_skill_release.py ads-audit 0.1.0-alpha.1` & `taskrudder 0.2.0` | Dry-run JSON, `changes_made: false`, `release_approved: false` | Returned expected JSON for both skills without modifying repo | **PASS** |
+| Codex discovery script | `python tools/eval_codex_discovery.py` | Run Codex CLI discovery | `codex` executable not on `PATH` | **NOT RUN** |
+
+### 5.2 Rework Verification (`BUG-01`, `BUG-02`, CLI Fixture)
+
+1. **`BUG-01` — Direct `audit.py` ID into `apply_reviewed_patch.py` & `re-audit`**: **PASS (FIXED)**
+   - Standalone `audit.py full-audit` on `<scratch>/sandbox_app_retest` (`feature/fix-ads`) emitted uppercase `HINT-9D92BE340316911B`.
+   - Passing `HINT-9D92BE340316911B` directly in `scope.json`:
+     - `excluded_ids`: blocked with `Patch rejected or inputs invalid; inspect state privately.` (**PASS**)
+     - Dry-run (no `--apply`): returned `{"applied": false}` with clean `git status`. (**PASS**)
+     - `--apply`: returned `{"applied": true, "test_status": "NOT_RUN", ...}`, modified only `src/AdBanner.tsx`. (**PASS**)
+     - `audit.py re-audit --previous`: returned `still_observed` (`HINT-2749047C8A77001D`, `HINT-2E249DCEFF8B4969`), `newly_observed` (`HINT-7FF186DC893C8179`, `HINT-C305991815B508DF`), `no_longer_observed` (`HINT-7254CD75A1FB9542`, `HINT-9D92BE340316911B`), `fix_status: "UNVERIFIED"`. (**PASS**)
+2. **`BUG-02` — PWA manifest without `start_url`**: **PASS (FIXED)**
+   - `manifest.webmanifest` (`{"name":"App","display":"standalone"}`) -> `[('PWA', 'web-app-manifest')]`. (**PASS**)
+   - `manifest.json` (`{"name":"App","display":"fullscreen"}`) -> `[('PWA', 'web-app-manifest')]`. (**PASS**)
+   - `public/manifest.webmanifest` (`{"name":"App","display":"minimal-ui"}`) -> `[('PWA', 'web-app-manifest')]`. (**PASS**)
+   - Negative controls (`display: "browser"` and missing `display`) -> `[]`. (**PASS**)
+3. **TaskRudder CLI fixture note (`docs/how-to-verify.md`)**: **PASS (FIXED)**
+   - `docs/how-to-verify.md` clarifies `assets/example.json` and `assets/report-example.json` for CLI usage vs `tests/fixtures/domain-v1.json` for domain schema tests.
+   - Standalone `taskrudder.py validate taskrudder/assets/example.json` returned `{"valid": true, "errors": []}`; `taskrudder.py report taskrudder/assets/report-example.json --format markdown` rendered `# Report 4e467dab04aed745`. (**PASS**)
+4. **Regression check (`revenue_metrics.py`, `viewport_geometry.py`, `render_report.py`)**: **PASS**
+   - Same expected outputs as `bcad1f4` on normal, zero-denominator/missing-data, mobile overlap, desktop clean, and `report-schema.json` fixtures.
+
+### 5.3 Updated Epic Status & Remaining Open Items (`9b9b373`)
+
+- **DEV-504**: **PASS** (pending owner acceptance).
+- **DEV-505**: **PASS on cleanroom code & sandbox** (`BUG-01`, `BUG-02` fixed); **NOT RUN** for parity comparison against the unavailable private original Ads Audit (`DEV-523`).
+- **DEV-503**: **NOT RUN** (repository rename, remote/URL update, old/new install check await separate owner approval).
+- **DEV-506**: **PARTIAL / NOT RUN** (`codex`, `claude`, `gemini`, `agy` CLIs not on `PATH`; Antigravity live activation of `ads-audit` not run; live test ads on TVT.Technology / Ngày Việt / QRKit and live Jira writes not run).
+- **DEV-507**: **NOT RUN** for qualified legal/policy expert review (`validate_policy_rules.py` structure only).
+- **DEV-508**: **PARTIAL** (synthetic `revenue_metrics.py` & `viewport_geometry.py` **PASS**; live rendered placements, consent toggle, slow/offline, no-fill with test ads **NOT RUN**).
+- **DEV-509**: **NOT RUN** (owner review & separate approval for brand/channel drafts before public posting).
+- **DEV-510**: **PARTIAL / NOT RUN** (local checks & packaging **PASS**; remote GitHub Actions CI on PR and separate owner approval for `taskrudder-v0.2.0` / `ads-audit-v1.0.0` release pending).
+- **New code bugs found on `9b9b373`**: **None**.
