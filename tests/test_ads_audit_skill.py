@@ -71,11 +71,12 @@ class AdsAuditSkillTests(unittest.TestCase):
                 "await submitAdViolationReport(payload);\n"
                 "fetch('/api/ads/report', options);\n"
                 "// reportAd(payload);\n"
-                "const status = 'success';\n"
+                "const status = 'success'; // reportAd(payload);\n"
+                "fetch('https://example.invalid/api/ads/report', options); // reportAd();\n"
             )
             report = self.call("quick-audit", "--project", root)
             hints = [h for h in report["hints"] if h["kind"] == "ad_report_hint"]
-            self.assertEqual({h["line"] for h in hints}, {1, 2})
+            self.assertEqual({h["line"] for h in hints}, {1, 2, 5})
             self.assertEqual(report["assessment"], "INCOMPLETE")
             self.assertEqual(report["compliance"], "UNKNOWN")
 

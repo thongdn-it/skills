@@ -92,6 +92,25 @@ PATTERNS = {
 }
 
 
+def without_js_line_comment(line: str) -> str:
+    """Remove a trailing JS line comment while preserving quoted URLs."""
+    quote = None
+    escaped = False
+    for index, char in enumerate(line):
+        if escaped:
+            escaped = False
+        elif quote and char == "\\":
+            escaped = True
+        elif quote:
+            if char == quote:
+                quote = None
+        elif char in ("'", '"', "`"):
+            quote = char
+        elif line[index:index + 2] == "//":
+            return line[:index]
+    return line
+
+
 def scan(root: Path) -> dict:
     root = root.resolve()
     if not root.is_dir():
@@ -140,8 +159,13 @@ def scan(root: Path) -> dict:
                     text = text.split("*/", 1)[1].lstrip()
                 if text.startswith(("//", "#", "*", "<!--")):
                     continue
+                report_text = (
+                    without_js_line_comment(text)
+                    if path.suffix.lower() in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
+                    else text
+                )
                 for kind, pattern in PATTERNS.items():
-                    if pattern.search(text):
+                    if pattern.search(report_text if kind == "ad_report_hint" else text):
                         signals.append({"kind": kind, "file": relative, "line": number})
     return {
         "schema_version": 1,
