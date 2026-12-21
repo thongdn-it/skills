@@ -243,3 +243,50 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 - **DEV-507**: Qualified legal/policy expert review **NOT RUN** (structural & source-note checks only).
 - **DEV-508**: Synthetic revenue & viewport geometry **PASS**; live browser rendering (consent, slow/offline, no-fill with test ads) **NOT RUN**.
 - **DEV-509 & DEV-510**: Trademark/asset clearance, public posting approval, remote GitHub Actions CI on PR, owner acceptance, and release approval (`taskrudder-v0.2.0`, `ads-audit-v1.0.0`) remain open.
+
+
+---
+
+## 8. Independent Verification on Candidate `dc5ab239db90bc4d847730476c8795f852bdee4f`
+
+- **Reviewer / Agent**: `antigravity-mini` (Antigravity family, registry `PP-13`)
+- **Review date**: `2026-12-21` (`+07:00`)
+- **Candidate branch**: `feature/ads-audit-cleanroom-candidate`
+- **Candidate commit**: `dc5ab239db90bc4d847730476c8795f852bdee4f`
+- **Review branch**: `review/antigravity-dev-503-510-dc5ab23`
+- **Safety boundaries honored**: Did not access `private-audits` or private data, did not call real ad networks or live trackers, did not run quota-consuming model turns without approval, did not push, merge, rename repository, post publicly, or publish a release.
+
+### 8.1 Automated Suite, Catalog, Policy & Packaging (`dc5ab23`)
+
+| Check | Command | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| Skill catalog | `python tools/validate_skills.py` | Exit 0, catalog OK | `Skill catalog OK: <worktree>/skills` (exit 0) | **PASS** |
+| Policy structure | `python tools/validate_policy_rules.py` | Structure valid | `Policy record structure OK; factual and legal verification is separate` (exit 0) | **PASS** |
+| Unit & integration tests | `python -m pytest -q` | All 266 tests pass | `266 passed in 8.64s` (exit 0) | **PASS** |
+| Linter | `ruff check .` | Zero lint errors | `All checks passed!` (exit 0) | **PASS** |
+| Package TaskRudder | `python tools/package_skill.py --output <scratch>/taskrudder-dc5ab23.zip` + `smoke_package.py` | Valid archive + discovery + 4 formats | SHA256 `f7df22181b9b3cee4f9deb172f47833b4413d2f6bc9b917d6a09147978a17e3a`, `Skill discovery OK`, formats `["csv", "html", "json", "markdown"]` | **PASS** |
+| Package Ads Audit | `python tools/package_skill.py --skill ads-audit --output <scratch>/ads-dc5ab23.zip` + `check_ads_package.py` | Valid archive + policy copies OK | SHA256 `c6591cb9f64ff1844840a12b135640beea4b52e1bb2d57770408ecfbf8bafd1d`, `Ads Audit archive and policy copies OK` | **PASS** |
+| Release dry-run | `python tools/plan_skill_release.py ads-audit 0.1.0-alpha.1` & `taskrudder 0.2.0` | Dry-run JSON, `changes_made: false`, `release_approved: false` | Returned expected JSON for both skills without modifying repo | **PASS** |
+
+### 8.2 Missing Dependency (`jsonschema`) & Opt-In Activation Tool (`dc5ab23`)
+
+1. **`taskrudder.py validate` without `jsonschema` (clean stdlib venv)**: **PASS**
+   - Command: `<venv_no_jsonschema>/bin/python taskrudder/scripts/taskrudder.py validate taskrudder/assets/example.json` (from standalone zip extraction).
+   - Output: `{"errors": ["Missing jsonschema. Install scripts/requirements.txt in the Python environment used for this command."], "validation": "NOT_RUN"}` (exit code `2`, no raw traceback).
+2. **`taskrudder.py report` without `jsonschema`**: **PASS**
+   - Rendered `# Report 4e467dab04aed745` in Markdown (exit `0`).
+3. **`ads-audit/scripts/render_report.py` without `jsonschema`**: **NOTE (Minor P2 consistency gap)**
+   - Raises unhandled `ModuleNotFoundError: No module named 'jsonschema'` (exit `1`) when `requirements.txt` is not installed in the active Python environment. Consider matching `taskrudder.py`'s graceful JSON/stderr message.
+4. **`tools/eval_codex_activation.py`**: **PASS (CLI & opt-in gate)** / **NOT RUN (model turn)**
+   - `--help` confirmed `--allow-model-run` opt-in flag; code inspection confirmed `parser.error("model calls require --allow-model-run")` when omitted, plus `--ephemeral`, `--sandbox read-only`, `--no-subagents`, `mcp_servers={}`, `analytics.enabled=false`.
+   - Actual Codex model execution was **NOT RUN** (no model approval; `codex` not on `PATH`).
+
+### 8.3 Remaining Open / `NOT RUN` Boundaries (`DEV-503`–`DEV-510`)
+
+- **DEV-503**: Repo rename (`thongdn-it/taskrudder` -> `thongdn-it/skills`), remote/URL update, and old/new install checks **NOT RUN** (awaiting separate owner approval).
+- **DEV-504**: **PASS** (pending owner acceptance).
+- **DEV-505**: **PASS on cleanroom code & sandbox**; **NOT RUN** for parity with unavailable private original (`DEV-523`).
+- **DEV-506**: `codex`, `claude`, `gemini`, `agy` CLIs not on `PATH`; `eval_codex_activation.py --allow-model-run`, Antigravity live `ads-audit` activation, live test ads on TVT.Technology / Ngày Việt / QRKit, and live Jira writes **NOT RUN**.
+- **DEV-507**: Qualified legal/policy expert review **NOT RUN**.
+- **DEV-508**: Synthetic revenue & viewport geometry **PASS**; live browser rendering (consent, slow/offline, no-fill with test ads) **NOT RUN**.
+- **DEV-509 & DEV-510**: Trademark/asset clearance, public posting approval, remote GitHub Actions CI on PR, owner acceptance, and release approval (`taskrudder-v0.2.0`, `ads-audit-v1.0.0`) remain open.
