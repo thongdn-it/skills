@@ -45,7 +45,8 @@ Claude Code authentication is separate from the Claude browser session.
 In Gemini CLI, use `/skills list` to check discovery and `/skills reload`
 after installation. Ask Gemini to use the `ads-audit` skill for the review
 and approve activation when prompted. Check `.gemini/skills/ads-audit/SKILL.md`
-or `~/.gemini/skills/ads-audit/SKILL.md` if it is missing.
+or `~/.gemini/skills/ads-audit/SKILL.md` if it is missing. Gemini CLI also
+discovers skills in `.agents/skills/` and `~/.agents/skills/`.
 
 For a full review, specify the product, markets, audience, Free/Pro tiers,
 ad networks and available test evidence. For changes, approve finding IDs,
@@ -124,7 +125,8 @@ Claude Code độc lập với phiên Claude trên trình duyệt.
 Trong Gemini CLI, dùng `/skills list` để kiểm tra và `/skills reload`
 sau khi cài. Yêu cầu Gemini dùng skill `ads-audit` và xác nhận kích hoạt
 khi được hỏi. Nếu chưa thấy, kiểm tra `.gemini/skills/ads-audit/SKILL.md`
-hoặc `~/.gemini/skills/ads-audit/SKILL.md`.
+hoặc `~/.gemini/skills/ads-audit/SKILL.md`. Gemini CLI cũng tìm trong
+`.agents/skills/` và `~/.agents/skills/`.
 
 
 Với bản kiểm tra đầy đủ, cung cấp thị trường, đối tượng, mạng quảng cáo,
