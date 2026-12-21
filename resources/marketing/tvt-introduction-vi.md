@@ -16,13 +16,13 @@ ghi nhận bằng chứng và xác định những điểm cần kiểm tra trê
 Trong thư mục dự án, cài TaskRudder từ bản phát hành:
 
 ```sh
-npx skills@1.11.0 add thongdn-it/skills@taskrudder-v0.2.0 --skill taskrudder -a codex -p --no-config --no-telemetry
+npx skills@1.11.0 add https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0 --skill taskrudder -a codex -p --no-config --no-telemetry
 ```
 
 Nếu cần Ads Audit, cài riêng:
 
 ```sh
-npx skills@1.11.0 add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex -p --no-config --no-telemetry
+npx skills@1.11.0 add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex -p --no-config --no-telemetry
 ```
 
 Gõ `$taskrudder` hoặc `$ads-audit` để chọn kỹ năng trong Codex. Dùng

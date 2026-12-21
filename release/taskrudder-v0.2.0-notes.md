@@ -7,7 +7,7 @@ updated installation guidance and clearer dependency checks.
 ## Install
 
 ```sh
-npx skills add thongdn-it/skills@taskrudder-v0.2.0 --skill taskrudder -a codex
+npx skills add https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0 --skill taskrudder -a codex
 ```
 
 The historical `v0.1.0` tag remains available.

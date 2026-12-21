@@ -10,7 +10,7 @@ actual ad delivery.
 Install the pinned version in your project:
 
 ```sh
-npx skills add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex
 ```
 
 For Claude Code, Gemini CLI or Antigravity, replace `codex` with
@@ -76,7 +76,7 @@ test environment. See [workflow](references/workflow.md),
 Trong thư mục dự án, chạy
 
 ```sh
-npx skills add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex
 ```
 
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` nếu dùng

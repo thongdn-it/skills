@@ -6,34 +6,38 @@ publishing. No posts have been submitted.
 ## Facebook — Vietnamese
 
 Mình chia sẻ Thong Dang Skills, bộ kỹ năng có thể cài riêng cho AI agent.
-TaskRudder hỗ trợ lập kế hoạch, bàn giao và báo cáo theo bằng chứng.
-Ads Audit giúp rà mã quảng cáo, vị trí hiển thị và các điểm cần xác minh.
-Bạn có thể xem hướng dẫn và chọn skill phù hợp với dự án tại
-https://github.com/thongdn-it/skills
+TaskRudder hỗ trợ lập kế hoạch, bàn giao và báo cáo theo bằng chứng. Ads Audit
+giúp rà mã tích hợp quảng cáo và ghi rõ những điểm cần xác minh.
+
+Xem hướng dẫn và lệnh cài cho Codex, Claude Code, Gemini CLI và Antigravity:
+https://github.com/thongdn-it/skills#installation
+
+Nếu muốn ủng hộ việc duy trì dự án, bạn có thể ghé
+https://buymeacoffee.com/thongdn.it
 
 ## LinkedIn — English
 
 I maintain Thong Dang Skills, a collection of independently installable agent
 skills. TaskRudder supports planning and evidence-based handoffs. Ads Audit
-helps review advertising integrations and identify evidence gaps before a
-release. The repository includes installation instructions and examples.
-https://github.com/thongdn-it/skills
+helps review advertising integrations and identify checks that need runtime
+evidence. Installation and example prompts are in the repository.
+https://github.com/thongdn-it/skills#installation
 
 ## X — English
 
-Thong Dang Skills includes TaskRudder for planning and handoffs, and Ads Audit
-for reviewing ad integrations. Install each skill separately and review the
-examples before use. https://github.com/thongdn-it/skills
+TaskRudder helps plan and report work. Ads Audit helps review ad integrations and
+evidence gaps. Install either skill for your AI agent and explore the examples:
+https://github.com/thongdn-it/skills#installation
 
 ## Reddit — English
 
 **Title:** Sharing two reusable agent skills for delivery and ad reviews
 
-I maintain TaskRudder and Ads Audit. The first structures planning and
-handoffs around evidence. The second helps inspect ad-related source and
-record gaps that need runtime verification. I'd appreciate feedback on the
-installation instructions and the clarity of the review boundaries.
-https://github.com/thongdn-it/skills
+I maintain TaskRudder and Ads Audit. The first structures planning and handoffs
+around evidence. The second helps inspect ad-related source and record checks
+that need runtime verification. The README includes installation commands and
+sample prompts. I'd appreciate feedback on the review boundaries and setup.
+https://github.com/thongdn-it/skills#installation
 
 ## Dev.to — English
 
@@ -41,15 +45,21 @@ https://github.com/thongdn-it/skills
 
 Agent workflows benefit from clear evidence and permission boundaries.
 Thong Dang Skills includes TaskRudder for planning and reporting and Ads Audit
-for reviewing advertising integrations. The examples show how to keep
-unverified findings visible and request approval before making changes.
+for reviewing advertising integrations. This walkthrough shows how to install
+a skill, run a synthetic prompt and distinguish static findings from runtime
+checks.
 
-Read the guides and install a skill separately at
-https://github.com/thongdn-it/skills
+Install TaskRudder in a Codex project with
+`npx skills add thongdn-it/skills --skill taskrudder -a codex -p`.
+Then ask `$taskrudder Draft a sprint report for 5 planned items, 3 accepted,
+1 blocked and 1 in progress. List the next actions.` Review the draft for
+the supplied counts and the blocker. For Ads Audit, replace `taskrudder` with
+`ads-audit` in the install command and ask for a read-only quick audit.
+The README includes version-pinned installation commands and examples.
+https://github.com/thongdn-it/skills#installation
 
 ## Review notes
 
-The release-pinned installation commands are documented in the repository.
 The optional support page is https://buymeacoffee.com/thongdn.it . Include it
-only where community rules and owner approval allow. No ranking or revenue
-claims are made.
+only where community rules and owner approval allow. Check the target
+community before posting. No ranking or revenue claims are made.

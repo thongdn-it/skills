@@ -34,7 +34,7 @@ as the CLI source and select `--skill ads-audit`. Its scanner requires Python
 3.11+ and the standard library; the optional report renderer needs
 `scripts/requirements.txt`. From the installed skill directory run
 `python3 scripts/audit.py quick-audit --project PROJECT`. Redact paths before
-sharing output. The released source is `thongdn-it/skills@ads-audit-v1.0.0`.
+sharing output. The released source is `https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0`.
 
 ## Optional Python tools
 
@@ -124,3 +124,25 @@ The frontmatter name must be `ads-audit`. Codex CLI discovery can be checked
 without a model turn using `python3 tools/eval_codex_discovery.py --skill ads-audit`
 from this repository. This isolated check does not prove that every UI picker
 has refreshed.
+
+## Verify release-tag installation
+
+Use a GitHub tree URL for a release tag. The shorthand `owner/repo@name` can
+select a skill and does not reliably pin a Git ref in the skills CLI.
+
+On 2026-12-21, skills CLI 1.11.0 installed both published tag URLs into
+isolated project and global homes. Installed files matched the tagged Git
+blobs byte for byte. The checks also covered separate installs and update
+checks. Reproduce with a local checkout containing the tags, a cached CLI
+package and network access to GitHub.
+
+```sh
+python tools/eval_skill_install.py --ref taskrudder-v0.2.0 --tag-source
+python tools/eval_skill_install.py --ref ads-audit-v1.0.0 --tag-source
+```
+
+Both tags pointed to the same commit during this check. When future tags
+diverge, compare each skill against its own release tag.
+
+Hai tag khi kiểm tra cùng trỏ tới một commit chứa cả hai skill. Khi các tag
+khác nhau, đối chiếu từng skill với tag phát hành tương ứng.
