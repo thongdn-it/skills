@@ -44,6 +44,16 @@ prove the behavior of real ads or all redirect chains.
 For each observation record source/provision and date, applicable facts, expected and
 observed behavior, test method, reviewer and status PASS/FAIL/UNKNOWN/NOT RUN. PASS
 applies only to a sufficiently observed specific case, not the entire account or
-network. Independent Antigravity review and owner acceptance remain pending. The
-original Ads Audit skill, real dashboards, CMP behavior, ad inventory and fallbacks
-were not inspected or tested in this pass.
+network. Real dashboards, CMP behavior, ad inventory and provider fallbacks
+require authorized account evidence and remain unverified here.
+
+## Synthetic network review cases
+
+In the repository, run `python tools/evaluate_network_review_cases.py` and
+`python -m pytest tests/test_network_review_cases.py`. The 82 cases exercise
+AdMob, AdSense, GAM and Adsterra observations across primary, no-fill, error
+and fallback branches. They cover adult, gambling, scam, high-risk finance
+and redirect evidence. The reviewer supplies each branch's expected policy
+and effective setting. A clean sample never proves a block. An observed
+setting remains subject to delivery verification, and missing evidence stays
+UNKNOWN. These cases do not query provider accounts or real ads.
