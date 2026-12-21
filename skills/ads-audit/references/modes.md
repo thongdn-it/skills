@@ -23,7 +23,9 @@ retrieval is performed by the scanner.
 The local revenue calculator accepts monetary amounts as decimal strings with
 a three-letter currency and counts as non-negative integers. Use matching
 periods and populations. Missing values and zero denominators produce explicit
-reasons. Currency conversion and forecasting are never performed.
+reasons. JSON objects must not contain duplicate keys. The CLI rejects
+ambiguous inputs before calculating metrics. Currency conversion and
+forecasting are never performed.
 
 For realized LTV, supply `cohort_net_revenue` (amount and currency),
 `cohort_users`, a positive `cohort_observed_days`, and

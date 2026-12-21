@@ -100,7 +100,10 @@ def run(mode, project=None, metrics=None, previous=None):
             if previous is None:
                 report["review_required"].append("Supply the previous report for comparison.")
             else:
-                old = json.loads(previous.read_text(encoding="utf-8"))
+                old = json.loads(
+                    previous.read_text(encoding="utf-8"),
+                    object_pairs_hook=revenue_metrics.unique_object,
+                )
                 report["comparison"] = compare(old, report["hints"])
                 report["review_required"].append(
                     "Confirm identical project scope; moved lines change hint IDs."
@@ -110,7 +113,10 @@ def run(mode, project=None, metrics=None, previous=None):
             report["review_required"].append("Supply a local historical metrics JSON file.")
         else:
             report["metrics"] = revenue_metrics.calculate(
-                json.loads(metrics.read_text(encoding="utf-8"))
+                json.loads(
+                    metrics.read_text(encoding="utf-8"),
+                    object_pairs_hook=revenue_metrics.unique_object,
+                )
             )
     return report
 

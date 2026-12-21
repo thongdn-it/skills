@@ -97,3 +97,41 @@ def test_installed_revenue_rounding_and_missing_denominators():
     assert metrics["ad_arpdau"]["value"] == "0.000001"
     assert metrics["match_rate_percent"]["reason"] == "zero_denominator"
     assert metrics["ecpm"]["reason"] == "missing_data"
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        '{"requests": 100, "requests": 200}',
+        '{"ad_revenue": {"amount": "10", "currency": "USD", "currency": "EUR"}}',
+    ],
+)
+def test_revenue_cli_rejects_duplicate_keys(tmp_path, content):
+    source = tmp_path / "metrics.json"
+    source.write_text(content, encoding="utf-8")
+    for args in (
+        [str(SCRIPT), str(source)],
+        [str(SCRIPT.with_name("audit.py")), "revenue-review", "--metrics", str(source)],
+    ):
+        result = subprocess.run([sys.executable, *args], capture_output=True, text=True)
+        assert result.returncode == 2
+        assert result.stdout == ""
+
+
+def test_reaudit_rejects_duplicate_report_keys(tmp_path):
+    project = tmp_path / "project"
+    project.mkdir()
+    previous = tmp_path / "previous.json"
+    previous.write_text(
+        '{"schema_version": 1, "hints": [], "hints": [{"id": "HINT-ABC"}]}',
+        encoding="utf-8",
+    )
+    result = subprocess.run(
+        [
+            sys.executable, str(SCRIPT.with_name("audit.py")), "re-audit",
+            "--project", str(project), "--previous", str(previous),
+        ],
+        capture_output=True, text=True,
+    )
+    assert result.returncode == 2
+    assert result.stdout == ""

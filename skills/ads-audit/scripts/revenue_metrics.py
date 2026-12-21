@@ -28,6 +28,16 @@ CURRENCY = re.compile(r"[A-Z]{3}\Z")
 MAX_MONEY = Decimal("1000000000000000000")
 
 
+def unique_object(pairs):
+    """Reject ambiguous JSON objects before any metric is calculated."""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON key")
+        result[key] = value
+    return result
+
+
 def parse_input(data: object) -> dict:
     if not isinstance(data, dict) or set(data) - FIELDS:
         raise ValueError("input must be an object with recognized fields")
@@ -149,7 +159,9 @@ def main() -> int:
     )
     args = parser.parse_args()
     try:
-        data = json.loads(args.input.read_text(encoding="utf-8"))
+        data = json.loads(
+            args.input.read_text(encoding="utf-8"), object_pairs_hook=unique_object
+        )
         result = calculate(data)
     except (OSError, UnicodeError, ValueError, ArithmeticError) as exc:
         print(json.dumps({"error": type(exc).__name__}), file=sys.stderr)
