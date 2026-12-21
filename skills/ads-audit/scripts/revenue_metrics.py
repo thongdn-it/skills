@@ -55,9 +55,10 @@ def parse_input(data: object) -> dict:
             number = Decimal(amount)
         except InvalidOperation as exc:
             raise ValueError(f"{field} amount is invalid") from exc
+        minimum = -MAX_MONEY if field == "cohort_net_revenue" else Decimal(0)
         if (
             not number.is_finite()
-            or not 0 <= number <= MAX_MONEY
+            or not minimum <= number <= MAX_MONEY
             or number.as_tuple().exponent < -12
         ):
             raise ValueError(f"{field} amount is outside supported bounds")

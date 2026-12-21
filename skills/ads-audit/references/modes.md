@@ -31,3 +31,5 @@ For realized LTV, supply `cohort_net_revenue` (amount and currency),
 actually been observed. The result divides net revenue by the original cohort
 size. A partial observation window yields no realized LTV. The caller must
 verify cohort completeness and net revenue accounting.
+Net cohort revenue may be negative after refunds or costs. Other monetary
+inputs remain non-negative.

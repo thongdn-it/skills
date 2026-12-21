@@ -30,6 +30,16 @@ def test_realized_ltv_requires_complete_observed_lifetime():
     assert MODULE.calculate(data)["metrics"]["realized_ltv"]["value"] is None
 
 
+def test_realized_ltv_can_be_negative_after_refunds():
+    data = {
+        "cohort_users": 10,
+        "cohort_observed_days": 30,
+        "cohort_lifetime_complete": True,
+        "cohort_net_revenue": {"amount": "-25", "currency": "USD"},
+    }
+    assert MODULE.calculate(data)["metrics"]["realized_ltv"]["value"] == "-2.500000"
+
+
 @pytest.mark.parametrize("value", [1, "true", [], {}])
 def test_lifetime_complete_must_be_boolean(value):
     with pytest.raises(ValueError):
