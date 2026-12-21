@@ -49,3 +49,19 @@ For a child-directed service with an advertising SDK, review collection and
 separate parental permission before third-party disclosure; determine whether
 an exception actually applies. For unknown state counts, record UNKNOWN and
 request facts. Use test data and retain redacted evidence and reviewer decisions.
+
+## Synthetic threshold and signal checks
+
+The repository's `tools/us_review.py` and `tests/test_us_review.py` exercise
+stipulated facts locally. The California threshold helper uses the preceding
+calendar year's gross revenue, annual qualifying consumer or household counts,
+and percentage of annual revenue from selling or sharing. Its dated amounts
+cover 2025–2028 only. It returns UNKNOWN for other years or unresolved inputs
+when no threshold is established. A threshold result alone does not establish
+business status under § 1798.140(d), exemptions, or a compliance decision.
+
+The signal and child checks route a review using separately established scope
+and facts. For California minors, authorization depends on age and the proper
+person granting it. For COPPA, assess the applicable exceptions and the
+separate parental consent requirement for third-party disclosures. A review
+trigger is not evidence that a live system honored a request.
