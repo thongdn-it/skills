@@ -318,3 +318,38 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 - **Ads Audit execution record**: **PASS (verified against this conversation)** — Matches the earlier turns in this session: prompted read-only review under Gemini Hydrogen Medium, reading project `SKILL.md` and references, initial repo-root scan skipping hidden `.host-eval-dev503`, and explicit `.host-eval-dev503/project` scan returning exit `0`, `assessment: "INCOMPLETE"`, `compliance: "UNKNOWN"`, `external_writes: false`, and `HINT-8DB824DACD756EC7` (`dynamic_flag` at `src/AdBanner.tsx:2`). Caveats (prompted selection, no external systems, no legal/real-ad proof) are accurately stated.
 - **TaskRudder execution record**: **NOT DIRECTLY OBSERVED IN THIS CONVERSATION** — Recorded from a separate Antigravity conversation; cannot be independently confirmed from this session's transcript alone.
 - **Remaining open boundaries**: Same as Section `8.3` (`DEV-503` repo rename, `DEV-505` private original parity, `DEV-506` external CLIs/live trackers/Jira writes, `DEV-507` legal review, `DEV-508` live browser rendering, `DEV-509` & `DEV-510` approvals/remote CI/release).
+
+
+---
+
+## 10. Independent Review on Candidate `7383581729f9a14e0cfb9a079f55b3ce6c62fa65`
+
+- **Reviewer / Agent**: `antigravity-mini` (Antigravity family, registry `PP-13`)
+- **Review date**: `2026-12-21` (`+07:00`)
+- **Candidate branch**: `feature/ads-audit-cleanroom-candidate`
+- **Candidate commit**: `7383581729f9a14e0cfb9a079f55b3ce6c62fa65`
+- **Review branch**: `review/antigravity-dev-503-510-7383581`
+- **Diff scope (`dc5ab23..7383581`)**: `tools/eval_extra_host_discovery.py` (+127), `docs/host-matrix.md` (+76), `docs/antigravity-results.md` (+75).
+- **Safety boundaries honored**: Did not run paid models, did not install software, did not access `private-audits` or private data, and did not push, merge, rename repository, post publicly, or publish a release.
+
+### 10.1 Automated Checks (`7383581`)
+
+| Check | Command | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| Skill catalog | `python tools/validate_skills.py` | Exit 0, catalog OK | `Skill catalog OK: <worktree>/skills` (exit 0) | **PASS** |
+| Policy structure | `python tools/validate_policy_rules.py` | Structure valid | `Policy record structure OK; factual and legal verification is separate` (exit 0) | **PASS** |
+| Unit & integration tests | `python -m pytest -q` | All 266 tests pass | `266 passed in 7.58s` (exit 0) | **PASS** |
+| Linter | `ruff check .` | Zero lint errors | `All checks passed!` (exit 0) | **PASS** |
+
+### 10.2 Offline Claude/Gemini Discovery Evaluator & Host Evidence
+
+1. **`tools/eval_extra_host_discovery.py` logic & isolation**: **PASS**
+   - Uses an isolated `TemporaryDirectory`, clean `HOME`, `NO_COLOR=1`, `CI=1`, `DISABLE_TELEMETRY=1`, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1`, `GEMINI_CLI_TELEMETRY_ENABLED=false`, temporary `trusted.json`, and a dummy `GEMINI_API_KEY` that is stripped from `claude_env` before invoking Claude.
+   - Records `"activation": "NOT_RUN"` for both hosts and checks `gemini.returncode == 0`, `project_discovery` (`.agents/skills/<skill>/SKILL.md` in stripped output), and `claude.discovery` (`system`/`init` `skills` list).
+   - Verified with synthetic stub executables (`--gemini` / `--claude`):
+     - Positive stub (`gemini_pos.sh` + `claude_pos.sh` exiting `1` after emitting `init`): returned `exit=0`, `project_discovery: {"taskrudder": true, "ads-audit": true}`, `discovery: {"taskrudder": true, "ads-audit": true}`, `activation: "NOT_RUN"`. (**PASS**)
+     - Negative stub (`gemini_pos.sh` + `claude_neg.sh` missing `ads-audit`): returned `exit=1`, `claude.discovery.ads-audit: false`. (**PASS**)
+   - **Minor observation**: When `gemini` or `claude` is absent from `PATH` (observed in this environment), `subprocess.run` raises an unhandled `FileNotFoundError` (exit `1`), matching `eval_codex_discovery.py`.
+2. **Real vendor CLIs (`Claude Code 2.1.353`, `Gemini CLI 0.74.1`)**: **NOT RUN** in this review (executables not on `PATH`; no software installed and no paid models run).
+3. **`docs/host-matrix.md` evidence review**: **PASS** — Accurately separates offline discovery (`Claude Code 2.1.353`, `Gemini CLI 0.74.1`) from model activation and sample execution (`NOT RUN` for both) and documents the dummy key / trusted-folder setup.
+4. **Remaining open boundaries (`DEV-503`–`DEV-510`)**: Unchanged from Sections `8.3` and `9.2`.
