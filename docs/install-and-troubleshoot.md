@@ -84,6 +84,21 @@ those separately and preserve any files you need.
 
 ## Evidence and limitations
 
+At candidate `6b122dbaef547fbf37cd41704f282f8e4d768a40`, skills CLI 1.11.0
+installed the GitHub ref into isolated Codex homes and projects. The TaskRudder-only,
+Ads Audit-only, combined project and combined global cases passed. All installed
+tracked files matched the candidate byte for byte. The update check reported
+up to date in all four cases. These checks use an immutable commit ref, so they
+do not demonstrate an upgrade to a newer version or host activation.
+
+To repeat against an already pushed commit, first ensure the pinned CLI is in the
+npm cache. The script uses temporary homes, checks the installed files and removes
+its temporary directories. GitHub access is required for the source clone.
+
+```sh
+python3 tools/eval_skill_install.py --ref "$PUSHED_COMMIT"
+```
+
 On 2026-12-21, `skills` CLI 1.11.0 installed the public default-branch TaskRudder
 into a temporary project using `--copy -p -y --no-config --no-telemetry`, selecting
 all four hosts above. The CLI reported the shared `.agents/skills/taskrudder` and
