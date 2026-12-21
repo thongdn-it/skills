@@ -13,6 +13,11 @@
    On client-side navigation, inspect previously attached ad scripts as well as
    the current render gate. Record script presence separately from observed
    network activity. A disabled render flag does not prove requests stopped.
+   For ad-reporting controls, test successful delivery, server failure and
+   offline behavior with synthetic reports. Compare the response, local
+   persistence, visible feedback and banner state. Local storage alone does
+   not establish server receipt. Check retry and duplicate handling where
+   implemented, and record untested paths.
    For manually measured viewport snapshots, see [Viewport geometry](viewport.md).
 4. Compare current policy and network terms with the actual product. Record
    applicability and unknowns. Never infer compliance from a dependency match.

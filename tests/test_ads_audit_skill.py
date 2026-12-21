@@ -64,6 +64,21 @@ class AdsAuditSkillTests(unittest.TestCase):
             self.assertTrue({"network_sdk", "consent_hint", "dynamic_flag",
                              "mediation_adapter"}.issubset(kinds))
 
+    def test_ad_report_hints_do_not_claim_delivery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "banner.tsx").write_text(
+                "await submitAdViolationReport(payload);\n"
+                "fetch('/api/ads/report', options);\n"
+                "// reportAd(payload);\n"
+                "const status = 'success';\n"
+            )
+            report = self.call("quick-audit", "--project", root)
+            hints = [h for h in report["hints"] if h["kind"] == "ad_report_hint"]
+            self.assertEqual({h["line"] for h in hints}, {1, 2})
+            self.assertEqual(report["assessment"], "INCOMPLETE")
+            self.assertEqual(report["compliance"], "UNKNOWN")
+
     def test_web_manifest_without_start_url(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

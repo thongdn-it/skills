@@ -79,6 +79,10 @@ PATTERNS = {
         r"(?:googlesyndication\.com/pagead/|"
         r"securepubads\.g\.doubleclick\.net/tag/)", re.I
     ),
+    "ad_report_hint": re.compile(
+        r"(?:\b(?:submitAdViolationReport|submitAdReport|reportAd)\s*\(|"
+        r"/api/ads/report\b)", re.I
+    ),
     "dynamic_flag": re.compile(
         r"\b(?:ads_enabled|ad_enabled|enable_ads|show_ads|adsEnabled|"
         r"enableAds|showAds|isAdsEnabled)\b", re.I
