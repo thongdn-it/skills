@@ -77,7 +77,8 @@ PATTERNS = {
     ),
     "ad_script_hint": re.compile(
         r"(?:googlesyndication\.com/pagead/|"
-        r"securepubads\.g\.doubleclick\.net/tag/)", re.I
+        r"securepubads\.g\.doubleclick\.net/tag/|"
+        r"\b\w+\.src\s*=\s*[\x27\x22\x60]https?://ads\.[a-z0-9.-]+/)", re.I
     ),
     "ad_report_hint": re.compile(
         r"(?:\b(?:submitAdViolationReport|submitAdReport|reportAd)\s*\(|"
@@ -165,7 +166,10 @@ def scan(root: Path) -> dict:
                     else text
                 )
                 for kind, pattern in PATTERNS.items():
-                    if pattern.search(report_text if kind == "ad_report_hint" else text):
+                    candidate = (
+                        report_text if kind in {"ad_report_hint", "ad_script_hint"} else text
+                    )
+                    if pattern.search(candidate):
                         signals.append({"kind": kind, "file": relative, "line": number})
     return {
         "schema_version": 1,

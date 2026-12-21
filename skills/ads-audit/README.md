@@ -13,6 +13,12 @@ Install the pinned version in your project:
 npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex
 ```
 
+To make the skill available across projects, install it globally instead:
+
+```sh
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex --global
+```
+
 For Claude Code, Gemini CLI or Antigravity, replace `codex` with
 `claude-code`, `gemini-cli` or `antigravity`. Reload the host if needed.
 Use `--skill taskrudder --skill ads-audit` to install both skills.
@@ -80,6 +86,8 @@ Trong thư mục dự án, chạy
 ```sh
 npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex
 ```
+
+Để dùng trong mọi dự án, thêm `--global` vào lệnh cài đặt.
 
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` nếu dùng
 host tương ứng. Tải lại ứng dụng nếu kỹ năng chưa xuất hiện.

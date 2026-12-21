@@ -31,6 +31,8 @@ npx skills add thongdn-it/skills --skill taskrudder -a codex
 npx skills add thongdn-it/skills --skill ads-audit -a codex
 ```
 
+Add `--global` to install for your user across projects.
+
 Replace `codex` with `claude-code`, `gemini-cli` or `antigravity` for the
 corresponding host. Reload the host if needed. See the
 [installation guide](docs/install-and-troubleshoot.md) and
@@ -111,6 +113,8 @@ Cài Node.js có `npx`, rồi chạy các lệnh sau trong thư mục dự án.
 npx skills add thongdn-it/skills --skill taskrudder -a codex
 npx skills add thongdn-it/skills --skill ads-audit -a codex
 ```
+
+Thêm `--global` để cài cho người dùng và dùng trong mọi dự án.
 
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` theo ứng dụng
 đang dùng. Tải lại ứng dụng nếu cần. Xem [hướng dẫn cài đặt](docs/install-and-troubleshoot.md)
