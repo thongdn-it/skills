@@ -37,6 +37,16 @@ and reload Codex. In Antigravity, type `/ads-audit` and select the skill from
 the menu. Start a new conversation if it was installed during the session.
 In ChatGPT, use `@` to select an available skill.
 
+In Claude Code, type `/ads-audit` to invoke the installed skill. If it is
+missing, check the project’s `.claude/skills/ads-audit/SKILL.md` or the
+personal `~/.claude/skills/ads-audit/SKILL.md` and start a new session.
+Claude Code authentication is separate from the Claude browser session.
+
+In Gemini CLI, use `/skills list` to check discovery and `/skills reload`
+after installation. Ask Gemini to use the `ads-audit` skill for the review
+and approve activation when prompted. Check `.gemini/skills/ads-audit/SKILL.md`
+or `~/.gemini/skills/ads-audit/SKILL.md` if it is missing.
+
 For a full review, specify the product, markets, audience, Free/Pro tiers,
 ad networks and available test evidence. For changes, approve finding IDs,
 allowed paths, branch and exclusions. Ask for a re-audit after the patch.
@@ -105,6 +115,16 @@ Trong Codex CLI hoặc tiện ích IDE, gõ `$` để chọn skill hoặc dùng 
 để xem danh sách. Nếu chưa thấy, kiểm tra vị trí `SKILL.md` và tải lại Codex.
 Trong Antigravity, gõ `/ads-audit` và chọn skill trong menu. Nếu vừa cài,
 hãy mở cuộc trò chuyện mới. Trong ChatGPT, dùng `@` để chọn skill có sẵn.
+
+Trong Claude Code, gõ `/ads-audit`. Nếu chưa thấy, kiểm tra
+`.claude/skills/ads-audit/SKILL.md` trong dự án hoặc
+`~/.claude/skills/ads-audit/SKILL.md` rồi mở phiên mới. Phiên đăng nhập
+Claude Code độc lập với phiên Claude trên trình duyệt.
+
+Trong Gemini CLI, dùng `/skills list` để kiểm tra và `/skills reload`
+sau khi cài. Yêu cầu Gemini dùng skill `ads-audit` và xác nhận kích hoạt
+khi được hỏi. Nếu chưa thấy, kiểm tra `.gemini/skills/ads-audit/SKILL.md`
+hoặc `~/.gemini/skills/ads-audit/SKILL.md`.
 
 
 Với bản kiểm tra đầy đủ, cung cấp thị trường, đối tượng, mạng quảng cáo,
