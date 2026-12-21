@@ -64,10 +64,67 @@ does not prove a fix. Verify consent, no-fill and rendering in an authorized
 test environment. See [workflow](references/workflow.md),
 [modes](references/modes.md) and [policy review](references/policy.md).
 
-## Tiếng Việt
+## Hướng dẫn tiếng Việt
 
-Cài bằng lệnh trên rồi yêu cầu agent kiểm tra theo chế độ phù hợp. Cung cấp
-thị trường, đối tượng, mạng quảng cáo và gói Free/Pro. Mặc định chỉ đọc.
-Khi cần sửa, duyệt ID phát hiện, đường dẫn, nhánh và ngoại lệ trước.
-Sau khi sửa, yêu cầu kiểm tra lại và ghi bằng chứng. Kết quả quét tĩnh chưa
-xác nhận tuân thủ pháp luật hay hành vi quảng cáo thực tế.
+### Cài đặt
+
+Trong thư mục dự án, chạy
+
+```sh
+npx skills add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex
+```
+
+Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` nếu dùng
+host tương ứng. Tải lại host nếu skill chưa xuất hiện.
+
+### Bắt đầu kiểm tra
+
+Gửi cho agent yêu cầu sau
+
+```text
+$ads-audit Kiểm tra quảng cáo ở chế độ quick-audit. Chỉ đọc mã,
+báo file và dòng, ghi rõ điểm chưa xác minh. Không sửa code.
+```
+
+Với bản kiểm tra đầy đủ, cung cấp thị trường, đối tượng, mạng quảng cáo,
+gói Free/Pro và bằng chứng thử nghiệm hiện có.
+
+| Chế độ | Công dụng |
+| --- | --- |
+| `quick-audit` | Tìm dấu hiệu SDK, vị trí quảng cáo và consent trong mã. |
+| `full-audit` | Xem bằng chứng về mã, chính sách, trải nghiệm và doanh thu. |
+| `pre-release` | Kiểm tra bằng chứng trước phát hành và phương án rollback. |
+| `ux-review` | Đánh giá vị trí hiển thị và gián đoạn thao tác. |
+| `placement-plan` | Lập phương án vị trí và biện pháp kiểm soát. |
+| `revenue-review` | Phân tích số liệu doanh thu đã cung cấp. |
+| `re-audit` | So sánh với báo cáo trước. |
+| `policy-update` | Rà soát nguồn chính thức và phạm vi áp dụng. |
+
+### Khi cần sửa mã
+
+Yêu cầu agent liệt kê ID phát hiện và đề xuất. Duyệt ID, đường dẫn được sửa,
+nhánh và các ngoại lệ trước khi cho phép sửa. Sau khi sửa, yêu cầu chạy
+`re-audit`, ghi bằng chứng và các điểm còn cần kiểm tra thực tế.
+
+### Quét bằng dòng lệnh
+
+Từ thư mục skill đã cài, dùng Python 3.11 trở lên
+
+```sh
+python3 scripts/audit.py quick-audit --project /path/to/project > scan.json
+python3 scripts/audit.py re-audit --project /path/to/project --previous scan.json
+```
+
+Công cụ chỉ đọc file cục bộ và xuất JSON. Để xuất báo cáo Markdown, tạo môi
+trường Python, cài `scripts/requirements.txt`, điền mẫu
+`assets/report-example.json` rồi chạy
+
+```sh
+python3 scripts/render_report.py assets/report-example.json --format markdown
+```
+
+Kiểm tra đường dẫn và định danh riêng tư trước khi chia sẻ báo cáo. Kết quả
+quét tĩnh chưa xác nhận tuân thủ pháp luật hoặc quảng cáo thực sự hiển thị.
+Hãy kiểm tra consent, no-fill và giao diện trong môi trường thử nghiệm được phép.
+Xem thêm [quy trình](references/workflow.md), [các chế độ](references/modes.md)
+và [rà soát chính sách](references/policy.md).
