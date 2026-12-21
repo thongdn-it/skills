@@ -203,3 +203,43 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 - **DEV-507 (`LAW-01`..`LAW-08`)**: Qualified legal/policy expert verification **NOT RUN**.
 - **DEV-508**: Live browser rendering (consent, slow/offline, no-fill with test ads) **NOT RUN**.
 - **DEV-509 & DEV-510**: Trademark/asset clearance, public posting approval, remote GitHub Actions CI on PR, owner acceptance, and release approval (`taskrudder-v0.2.0`, `ads-audit-v1.0.0`) remain open.
+
+
+---
+
+## 7. Independent Verification on Candidate `2d340f9aafe6f339f14d8ef27c52f89a4365b76b`
+
+- **Reviewer / Agent**: `antigravity-mini` (Antigravity family, registry `PP-13`)
+- **Review date**: `2026-12-21` (`+07:00`)
+- **Candidate branch**: `feature/ads-audit-cleanroom-candidate`
+- **Candidate commit**: `2d340f9aafe6f339f14d8ef27c52f89a4365b76b`
+- **Review branch**: `review/antigravity-dev-503-510-2d340f9`
+- **Safety boundaries honored**: Did not access `private-audits` or private data, did not call real ad networks or live trackers, did not push, merge, rename repository, post publicly, or publish a release.
+
+### 7.1 Automated Suite, Catalog, Policy & Packaging (`2d340f9`)
+
+| Check | Command | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| Skill catalog | `python tools/validate_skills.py` | Exit 0, catalog OK | `Skill catalog OK: <worktree>/skills` (exit 0) | **PASS** |
+| Policy structure | `python tools/validate_policy_rules.py` | Structure valid | `Policy record structure OK; factual and legal verification is separate` (exit 0) | **PASS** |
+| Unit & integration tests | `python -m pytest -q` | All 264 tests pass | `264 passed in 9.05s` (exit 0) | **PASS** |
+| Linter | `ruff check .` | Zero lint errors | `All checks passed!` (exit 0) | **PASS** |
+| Package TaskRudder | `python tools/package_skill.py --output <scratch>/taskrudder-2d340f9.zip` + `smoke_package.py` | Valid archive + discovery + 4 formats | SHA256 `d703fc40b598004dc23bc9f50a62b11af6223a677c5412c0cb896d1a06f87d38`, `Skill discovery OK`, formats `["csv", "html", "json", "markdown"]` | **PASS** |
+| Package Ads Audit | `python tools/package_skill.py --skill ads-audit --output <scratch>/ads-2d340f9.zip` + `check_ads_package.py` | Valid archive + policy copies OK | SHA256 `c6591cb9f64ff1844840a12b135640beea4b52e1bb2d57770408ecfbf8bafd1d`, `Ads Audit archive and policy copies OK` | **PASS** |
+| Release dry-run | `python tools/plan_skill_release.py ads-audit 0.1.0-alpha.1` & `taskrudder 0.2.0` | Dry-run JSON, `changes_made: false`, `release_approved: false` | Returned expected JSON for both skills without modifying repo | **PASS** |
+
+### 7.2 Diff & Cross-Check of Two Policy Copies (`7d3ba28..2d340f9`)
+
+- **Policy copy parity (`diff -ru policy-drafts/ads skills/ads-audit/references/policies`)**: **PASS** — All policy files are byte-for-byte identical across both directories (only `README.md` exists solely in `policy-drafts/ads`, as intended).
+- **Law 51/2026/QH16 note (`vietnam-review.md` in both copies)**: **PASS (editorial/source record)** — Records Articles 6 and 8 staged commencement (`2027-01-01` for specified Article 6 changes, `2027-03-01` general date), notes Article 23 is not directly amended, links official published text, and explicitly requires checking implementing instruments and applicability with a qualified reviewer. Qualified legal/expert verification (`DEV-507`) remains **NOT RUN**.
+- **Host status (`docs/host-matrix.md`)**: **PASS** — Updates Antigravity independent review reference to `antigravity-results.md` while keeping `No host is marked PASS for activation or sample execution without an actual run` intact.
+
+### 7.3 Final Open / `NOT RUN` Boundaries (`DEV-503`–`DEV-510`)
+
+- **DEV-503**: Repo rename (`thongdn-it/taskrudder` -> `thongdn-it/skills`), remote/URL update, and old/new install checks **NOT RUN** (awaiting separate owner approval).
+- **DEV-504**: **PASS** (pending owner acceptance).
+- **DEV-505**: **PASS on cleanroom code & sandbox**; **NOT RUN** for parity with unavailable private original (`DEV-523`).
+- **DEV-506**: `codex`, `claude`, `gemini`, `agy` CLIs not on `PATH`; Antigravity live `ads-audit` activation, live test ads on TVT.Technology / Ngày Việt / QRKit, and live Jira writes **NOT RUN**.
+- **DEV-507**: Qualified legal/policy expert review **NOT RUN** (structural & source-note checks only).
+- **DEV-508**: Synthetic revenue & viewport geometry **PASS**; live browser rendering (consent, slow/offline, no-fill with test ads) **NOT RUN**.
+- **DEV-509 & DEV-510**: Trademark/asset clearance, public posting approval, remote GitHub Actions CI on PR, owner acceptance, and release approval (`taskrudder-v0.2.0`, `ads-audit-v1.0.0`) remain open.
