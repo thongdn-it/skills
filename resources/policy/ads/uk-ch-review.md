@@ -45,7 +45,7 @@ tested. UK, Swiss and EU requirements require separate scope assessments.
   identifies consent, overriding private or public interest, and law as
   possible justifications for a personality-rights infringement. Assess
   the facts and applicable exceptions with a reviewer.
-  use the authoritative language versions for legal review. The English
+  Use the authoritative language versions for legal review. The English
   translation is provided for information only.
 - [FDPIC tracking guidance](https://www.edoeb.admin.ch/en/tracking-personality-profiles-can-emerge-from-seemingly-irrelevant-data)
   and [FDPIC cookie guidance](https://www.edoeb.admin.ch/dam/en/sd-web/brLL9rM3ny9d/Leitfaden%20des%20ED%C3%96B%20betreffend%20Datenbearbeitungen%20mittels%20Cookies%20und%20%C3%A4hnlichen%20Technologien%20V.%201.1%20vom%2022.01.2025%20EN.pdf):
