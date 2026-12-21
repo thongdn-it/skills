@@ -41,3 +41,5 @@ finding IDs, paths, branch and exclusions. Verify the actual Git state and show
 the proposed change. Respect exclusions and stop if scope changes. After authorized
 edits, run relevant tests and re-audit those findings on the same branch. Do not
 merge, change dashboards or deploy without separate authorization.
+For an authorized patch to existing tracked files, use
+[scoped patch procedure](references/scoped-patches.md).

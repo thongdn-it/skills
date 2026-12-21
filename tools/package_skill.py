@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills/taskrudder"
 sys.path.insert(0, str(SKILL / "scripts"))
+sys.path.insert(0, str(ROOT / "tools"))
 
 from taskrudder_core.security import scan_file  # noqa: E402
 

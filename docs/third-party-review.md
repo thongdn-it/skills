@@ -25,8 +25,10 @@ file or proof of every future resolved version or transitive dependency:
 Before distributing a candidate, review the exact resolved direct and transitive
 packages and any bundled files, their source, notices, licenses and obligations.
 Record provenance and rights for examples, images, fonts, code and other imported
-assets. Do not infer rights merely because no notice was found. Ads Audit and its
-resources were not available for this review and remain unverified. The package
+assets. Do not infer rights merely because no notice was found. The private
+Ads Audit original remains unavailable. The new candidate uses repository-authored
+scanner code and links to public policy sources; confirm provenance before release.
+The package
 archive contains the TaskRudder license; dependency packages installed separately
 are not included by the archive builder.
 
@@ -45,6 +47,7 @@ dependency bắc cầu. `tzdata` chỉ dùng trên Windows và chưa cài/kiểm
 Trước phân phối ứng viên, rà từng dependency trực tiếp và bắc cầu được resolve thực
 tế cùng file đóng gói, nguồn, thông báo, giấy phép và nghĩa vụ. Ghi nguồn và quyền
 sử dụng cho ví dụ, ảnh, font, code và tài nguyên nhập vào; không suy đoán quyền
-chỉ vì không thấy thông báo. Nguồn và tài nguyên Ads Audit chưa có để rà. Archive
+chỉ vì không thấy thông báo. Bản Ads Audit cá nhân gốc chưa có để rà. Bản mới
+dùng code scanner trong repo và liên kết nguồn chính thức; cần rà quyền trước phát hành. Archive
 TaskRudder có kèm license của skill; các gói dependency cài riêng không nằm trong
 archive do công cụ đóng gói tạo.

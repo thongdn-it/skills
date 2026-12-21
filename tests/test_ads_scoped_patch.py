@@ -1,0 +1,74 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/ads-audit/scripts/apply_reviewed_patch.py"
+
+
+class ScopedPatchTests(unittest.TestCase):
+    def test_sandbox_authorized_and_excluded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            project = base / "project"
+            project.mkdir()
+
+            def git(*args):
+                return subprocess.run(
+                    ["git", *args], cwd=project, capture_output=True, check=True
+                ).stdout
+
+            git("init", "-q")
+            git("checkout", "-q", "-b", "feature/audit")
+            git("config", "user.name", "Synthetic")
+            git("config", "user.email", "synthetic@example.invalid")
+            source = project / "app.ts"
+            source.write_text("const adUnitId = 'synthetic';\n")
+            git("add", "app.ts")
+            git("commit", "-qm", "baseline")
+            commit = git("rev-parse", "HEAD").decode().strip()
+            source.write_text("const value = 1;\n")
+            patch = base / "change.patch"
+            patch.write_bytes(git("diff", "--", "app.ts"))
+            git("restore", "--", "app.ts")
+            pair = {"finding_id": "AD-001", "path": "app.ts"}
+            spec = {
+                "branch": "feature/audit", "base_commit": commit,
+                "approved_ids": ["AD-001"], "excluded_ids": [],
+                "approved_pairs": [pair], "edits": [pair],
+            }
+            scope = base / "scope.json"
+
+            def run(*flags):
+                scope.write_text(json.dumps(spec))
+                return subprocess.run(
+                    [sys.executable, str(SCRIPT), "--project", str(project),
+                     "--scope", str(scope), "--patch", str(patch), *flags],
+                    capture_output=True, text=True,
+                )
+
+            check = run()
+            self.assertEqual(check.returncode, 0, check.stderr)
+            self.assertFalse(json.loads(check.stdout)["applied"])
+            self.assertEqual(git("status", "--porcelain"), b"")
+            spec["excluded_ids"] = ["AD-001"]
+            self.assertNotEqual(run("--apply").returncode, 0)
+            self.assertEqual(git("status", "--porcelain"), b"")
+            spec["excluded_ids"] = []
+            spec["branch"] = "feature/other"
+            self.assertNotEqual(run("--apply").returncode, 0)
+            spec["branch"] = "feature/audit"
+            applied = run("--apply")
+            self.assertEqual(applied.returncode, 0, applied.stderr)
+            result = json.loads(applied.stdout)
+            self.assertTrue(result["applied"])
+            self.assertEqual(result["reaudit"]["signals"], [])
+            self.assertEqual(result["test_status"], "NOT_RUN")
+            self.assertEqual(source.read_text(), "const value = 1;\n")
+            self.assertNotEqual(run("--apply").returncode, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -66,3 +66,16 @@ Với UI web hoặc desktop của ChatGPT, Claude và Gemini, khả năng cài v
 phụ thuộc sản phẩm và tài khoản. Nếu không có giao diện skill, cung cấp nội dung
 reference phù hợp và yêu cầu bản nháp. Ghi sản phẩm, ngày, prompt và tool hiện có.
 Các hướng UI này chưa được thử.
+
+## Ads Audit candidate · 2026-12-21
+
+At code commit `b3b1e1b`, skills CLI 1.11.0 installed the local candidate in a
+temporary project with Codex, Claude Code, Gemini CLI and Antigravity selected.
+It created shared and Claude copies; the bundled scanner ran from both.
+List and removal commands returned 0. This establishes file installation only.
+
+Codex CLI `0.179.0-alpha.5.1` reported positive discovery of Ads Audit,
+absence in the negative project and zero host errors. Reproduce with
+`python tools/eval_codex_discovery.py --skill ads-audit`. No model activation
+was tested. Claude Code, Gemini CLI and Antigravity discovery and activation
+remain unverified. See the [review packet](antigravity-handoff.md).
