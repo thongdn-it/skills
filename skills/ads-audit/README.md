@@ -7,7 +7,7 @@ actual ad delivery.
 
 ## Install
 
-After the release is published, install the pinned version in your project:
+Install the pinned version in your project:
 
 ```sh
 npx skills add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex
@@ -20,8 +20,8 @@ Use `--skill taskrudder --skill ads-audit` to install both skills.
 ## Ask the agent
 
 ```text
-$ads-audit Kiểm tra quảng cáo trong project này ở chế độ quick-audit.
-Chỉ đọc mã, báo file và dòng, ghi các điểm chưa xác minh. Không sửa code.
+$ads-audit Run quick-audit on this project. Read only, cite files and lines,
+and identify unverified findings. Do not change code.
 ```
 
 For a full review, specify the product, markets, audience, Free/Pro tiers,
@@ -75,25 +75,25 @@ npx skills add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex
 ```
 
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` nếu dùng
-host tương ứng. Tải lại host nếu skill chưa xuất hiện.
+host tương ứng. Tải lại ứng dụng nếu kỹ năng chưa xuất hiện.
 
 ### Bắt đầu kiểm tra
 
-Gửi cho agent yêu cầu sau
+Gửi cho tác nhân yêu cầu sau
 
 ```text
 $ads-audit Kiểm tra quảng cáo ở chế độ quick-audit. Chỉ đọc mã,
-báo file và dòng, ghi rõ điểm chưa xác minh. Không sửa code.
+nêu tệp và dòng, ghi rõ điểm chưa xác minh. Không sửa mã.
 ```
 
 Với bản kiểm tra đầy đủ, cung cấp thị trường, đối tượng, mạng quảng cáo,
-gói Free/Pro và bằng chứng thử nghiệm hiện có.
+gói miễn phí hoặc trả phí và bằng chứng thử nghiệm hiện có.
 
 | Chế độ | Công dụng |
 | --- | --- |
-| `quick-audit` | Tìm dấu hiệu SDK, vị trí quảng cáo và consent trong mã. |
+| `quick-audit` | Tìm dấu hiệu SDK, vị trí quảng cáo và sự đồng ý của người dùng trong mã. |
 | `full-audit` | Xem bằng chứng về mã, chính sách, trải nghiệm và doanh thu. |
-| `pre-release` | Kiểm tra bằng chứng trước phát hành và phương án rollback. |
+| `pre-release` | Kiểm tra bằng chứng trước phát hành và phương án hoàn tác. |
 | `ux-review` | Đánh giá vị trí hiển thị và gián đoạn thao tác. |
 | `placement-plan` | Lập phương án vị trí và biện pháp kiểm soát. |
 | `revenue-review` | Phân tích số liệu doanh thu đã cung cấp. |
@@ -102,20 +102,20 @@ gói Free/Pro và bằng chứng thử nghiệm hiện có.
 
 ### Khi cần sửa mã
 
-Yêu cầu agent liệt kê ID phát hiện và đề xuất. Duyệt ID, đường dẫn được sửa,
+Yêu cầu tác nhân liệt kê mã định danh và đề xuất. Duyệt các mã này, đường dẫn được sửa,
 nhánh và các ngoại lệ trước khi cho phép sửa. Sau khi sửa, yêu cầu chạy
 `re-audit`, ghi bằng chứng và các điểm còn cần kiểm tra thực tế.
 
 ### Quét bằng dòng lệnh
 
-Từ thư mục skill đã cài, dùng Python 3.11 trở lên
+Từ thư mục kỹ năng đã cài, dùng Python 3.11 trở lên
 
 ```sh
 python3 scripts/audit.py quick-audit --project /path/to/project > scan.json
 python3 scripts/audit.py re-audit --project /path/to/project --previous scan.json
 ```
 
-Công cụ chỉ đọc file cục bộ và xuất JSON. Để xuất báo cáo Markdown, tạo môi
+Công cụ chỉ đọc tệp cục bộ và xuất JSON. Để xuất báo cáo Markdown, tạo môi
 trường Python, cài `scripts/requirements.txt`, điền mẫu
 `assets/report-example.json` rồi chạy
 
@@ -125,6 +125,6 @@ python3 scripts/render_report.py assets/report-example.json --format markdown
 
 Kiểm tra đường dẫn và định danh riêng tư trước khi chia sẻ báo cáo. Kết quả
 quét tĩnh chưa xác nhận tuân thủ pháp luật hoặc quảng cáo thực sự hiển thị.
-Hãy kiểm tra consent, no-fill và giao diện trong môi trường thử nghiệm được phép.
+Hãy kiểm tra sự đồng ý, trường hợp không có quảng cáo để hiển thị và giao diện trong môi trường thử nghiệm được phép.
 Xem thêm [quy trình](references/workflow.md), [các chế độ](references/modes.md)
 và [rà soát chính sách](references/policy.md).
