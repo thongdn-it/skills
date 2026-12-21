@@ -23,7 +23,7 @@ was effective June 23, 2025, with an April 22, 2026 compliance date except for
 the provisions identified in its dates section. Check the actual audience,
 collection and disclosure facts and the rule's exceptions.
 
-California's [2026 regulations](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf)
+California's [regulations effective October 29, 2026](https://cppa.ca.gov/regulations/pdf/ccpa_regs_coic.pdf)
 include opt-out signal and request handling in sections 7025–7026. The
 [December 2026 OOPS proposal](https://cppa.ca.gov/regulations/oops.html)
 remains proposed as of the review date. Track the rulemaking before treating

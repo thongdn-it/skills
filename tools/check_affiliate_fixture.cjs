@@ -26,11 +26,11 @@ function checkCommission() {
   assert.equal(events[0].amount_minor, null);
   assert.ok(Number.isSafeInteger(attribution.window_days) && attribution.window_days > 0);
   const start = date(attribution.start), end = date(attribution.end);
-  assert.ok(start <= end && end >= date(asOf));
+  assert.ok(start <= date(asOf) && date(asOf) <= end);
   for (const event of events) {
     assert.equal(event.offer, "clear");
     assert.equal(event.currency, "USD");
-    assert.ok(date(event.at) >= start && date(event.at) <= end);
+    assert.ok(date(event.at) >= start && date(event.at) <= date(asOf));
   }
   assert.ok(Number.isSafeInteger(events[1].amount_minor) && events[1].amount_minor > 0);
   assert.equal(events[2].amount_minor, -events[1].amount_minor);
@@ -65,6 +65,7 @@ async function main() {
   let browser;
   const results = [];
   try {
+    checkCommission();
     browser = await chromium.launch({
       headless: true,
       ...(process.env.CHROME_EXECUTABLE ? { executablePath: process.env.CHROME_EXECUTABLE } : {}),
@@ -110,13 +111,15 @@ async function main() {
       assert.equal(await page.locator("#clear .price").textContent(), evidence.offers.clear.price);
       assert.equal(await page.locator("#clear .fees").textContent(), evidence.offers.clear.fees);
       assert.equal(await page.locator("#clear .claim").textContent(), evidence.offers.clear.claim);
+      assert.equal(await page.locator("#clear time").isVisible(), true);
+      assert.equal(await page.locator("#clear time").getAttribute("datetime"), evidence.offers.clear.valid_through);
+      assert.equal(await page.locator("#clear time").textContent(), "Offer ends " + evidence.offers.clear.valid_through);
       assert.equal(await page.locator("#stale .price").textContent(), evidence.offers.stale.price);
       assert.equal(await page.locator("#stale .claim").textContent(), evidence.offers.stale.claim);
       assert.ok(evidence.offers.clear.claim_source);
       assert.ok(date(evidence.offers.clear.valid_through) >= date(evidence.as_of));
       assert.ok(date(evidence.offers.stale.valid_through) < date(evidence.as_of));
       assert.equal(evidence.offers.stale.claim_source, null);
-      checkCommission();
       await page.locator("#clear a").click();
       await page.waitForURL(base + evidence.offers.clear.destination);
       assert.ok(redirects.some((r) => r.url === base + "/go/valid"
