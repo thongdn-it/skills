@@ -79,3 +79,33 @@ absence in the negative project and zero host errors. Reproduce with
 `python tools/eval_codex_discovery.py --skill ads-audit`. No model activation
 was tested. Claude Code, Gemini CLI and Antigravity discovery and activation
 remain unverified. See the [review packet](antigravity-handoff.md).
+
+## Codex model execution · 2026-12-21
+
+On the local candidate, Codex CLI 0.179.0-alpha.5.1 ran two read-only
+synthetic projects with MCP servers disabled and an isolated Python environment
+containing the skill requirements. Prompts described the task without naming
+the skill. Both turns completed, read the corresponding project SKILL.md and
+produced the expected sample output.
+
+| Skill | Skill read | Sample output | Result |
+| --- | --- | --- | --- |
+| TaskRudder | Yes | Valid bundle and Markdown report | PASS |
+| Ads Audit | Yes | Incomplete assessment, no external writes | PASS |
+
+These observations cover one prompt per skill and this CLI version. They do not
+prove selection for every prompt or access to a real tracker. One Ads Audit
+shell command failed before the successful sample output. Other hosts still
+need their own activation evidence.
+
+Reproduce in a Python environment with the skill requirements installed and
+Codex CLI available. This invokes the configured model and may consume quota.
+
+```sh
+python tools/eval_codex_activation.py --allow-model-run
+```
+
+The evaluator records observable skill reads and sample outputs. An unobserved
+result is UNVERIFIED. TaskRudder validation reports NOT_RUN if jsonschema is
+missing. Install the listed requirements in a project virtual environment
+before validating.
