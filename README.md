@@ -1,5 +1,10 @@
 # Thong Dang Skills
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="resources/brand/wordmark-dark.svg">
+  <img src="resources/brand/wordmark.svg" alt="Thong Dang Skills" width="400">
+</picture>
+
 [English](#english) · [Tiếng Việt](#tiếng-việt) · [GitHub Sponsors](https://github.com/sponsors/thongdn-it) · [Buy Me a Coffee](https://buymeacoffee.com/thongdn.it)
 
 ## English
@@ -14,6 +19,8 @@ Python tools for use within a project.
 | --- | --- | --- |
 | **TaskRudder** | Plan work, track delivery, coordinate human and AI handoffs, check quality and draft Jira or Confluence reports. | [Quickstart](skills/taskrudder/references/quickstart.md) · [Skill instructions](skills/taskrudder/SKILL.md) |
 | **Ads Audit** | Review advertising SDKs, consent, placements, user experience, revenue and policy evidence. Plan changes and re-audit them. | [Usage guide](skills/ads-audit/README.md) · [Skill instructions](skills/ads-audit/SKILL.md) |
+
+[Brand assets](resources/brand/README.md) include the logo, skill icons and social previews.
 
 ### Installation
 

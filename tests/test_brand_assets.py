@@ -28,3 +28,17 @@ def test_preview_dimensions_and_size():
         assert data[12:16] == b"IHDR"
         assert struct.unpack(">II", data[16:24]) == dimensions
         assert len(data) < 1_000_000
+
+
+def test_wordmarks_and_transparent_exports():
+    for name in ("wordmark", "wordmark-dark"):
+        root = ET.parse(ASSETS / f"{name}.svg").getroot()
+        assert root.attrib["viewBox"] == "0 0 500 96"
+        assert root.find(SVG + "text").text == "Thong Dang Skills"
+        data = (ASSETS / f"{name}.png").read_bytes()
+        assert struct.unpack(">II", data[16:24]) == (500, 96)
+    for name in ("mark", "icon-taskrudder", "icon-ads-audit"):
+        data = (ASSETS / f"{name}.png").read_bytes()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n"
+        assert struct.unpack(">II", data[16:24]) == (512, 512)
+        assert data[25] in (4, 6)  # PNG grayscale-alpha or RGBA
