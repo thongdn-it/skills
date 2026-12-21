@@ -33,7 +33,8 @@ compliance. Static code alone cannot verify runtime ad behavior.
 The official texts were visually checked on 2026-12-21. Article 17 of
 Decree 342 defines qualifying non-fixed ads and addresses one-interaction
 closing, immediate closing for static images, a maximum five-second wait for
-moving images or video, and reporting or declining unsuitable ads. Article
+moving images or video, and reporting or declining unsuitable ads. Article 18(2) of Decree 342 also addresses urgent removal for national-security
+infringements. Review timeliness as well as the outer 24-hour limit. Article
 23(7) of the consolidated Advertising Law addresses removal or blocking within
 24 hours of a competent authority's request. Establish the applicable role
 and trigger before using either test. Article 8 of Law 51 specifies
@@ -48,20 +49,22 @@ Article 4(2–3). Verify the applicable date and any subsequent changes.
 | VN-02 | Non-fixed static image; publisher | With test ads, measure whether a recognizable close control works with one interaction and without a waiting period. | Unverified |
 | VN-03 | Non-fixed moving image/video; publisher | Measure time until effective close; compare with the five-second maximum and test one interaction, false controls and accessibility. | Unverified |
 | VN-04 | Viewer reports or declines an unsuitable non-fixed ad; platform/provider | Check the visible route, instructions, intake, handling and response; a close button alone does not prove the reporting journey. | Unverified |
-| VN-05 | Competent authority issues a synthetic takedown request; participants in online advertising | Check verified request, receipt timestamp, applicable role, block/removal timestamp and 24-hour requirement. An ordinary viewer report is not the same trigger. | Unverified |
+| VN-05 | Competent authority issues a synthetic takedown request; participants in online advertising | Check verified request, receipt timestamp, applicable role, block/removal timestamp and 24-hour requirement. Review the urgent national-security provision separately. An ordinary viewer report is not the same trigger. | Unverified |
 | VN-06 | Child-facing content; advertiser/publisher | Review synthetic creative, age context and potential impact; assess child-protection and data rules separately. | Specialist review needed |
 | VN-07 | Potentially prohibited vs specially regulated product; advertiser/provider/publisher | Identify the exact product, check the prohibited list and sector-specific conditions and supporting documents; do not equate all regulated products with prohibited products. | Specialist review needed |
 | VN-08 | Ad with a synthetic landing page and redirect; advertising service provider/publisher | Inspect destination and redirection, document monitoring/control by each role, and avoid visiting unsafe or real ad URLs during a test. | Unverified |
+| VN-10 | Online ad identification; applicable participant | Check whether the rendered ad is clearly distinguishable from surrounding content. | Unverified |
 | VN-09 | Personal-data processing in ad delivery; controller/processor roles | Map purpose, fields, recipients, basis, notices and user rights; do not infer the legal basis or compliance solely from consent UI. | Specialist review needed |
 
 ## Synthetic test conditions
 
 In the repository, run `python tools/evaluate_vietnam_review_cases.py` and
-`python -m pytest tests/test_vietnam_review_cases.py`. The 24 stipulated cases
+`python -m pytest tests/test_vietnam_review_cases.py`. The 37 stipulated cases
 exercise classification, close timing and interactions, report handling,
-authority-request timing, and specialist routing for children, products,
+authority-request timing, urgent national-security handling, ad identification,
+and specialist routing for children, products,
 landing pages and personal data. Unknown facts remain unknown. The evaluator
-uses reviewer-supplied scope and role facts and cannot establish legal
+uses reviewer-supplied scope and role facts for each duty and cannot establish legal
 applicability or compliance. It does not simulate an actual authority request,
 run a device, or verify an operational response. Collect the evidence above
 and obtain specialist review where needed.

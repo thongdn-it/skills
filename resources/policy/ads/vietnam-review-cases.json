@@ -222,9 +222,10 @@
       "facts": {
         "in_vietnam_scope": true,
         "role_in_scope": true,
-        "regulated_product": true
+        "regulated_product": true,
+        "prohibited_product": false
       },
-      "expected": "SPECIALIST_REVIEW"
+      "expected": "REGULATED_PRODUCT_REVIEW"
     },
     {
       "id": "VN-08-redirect",
@@ -294,7 +295,7 @@
         "regulated_product": false,
         "prohibited_product": true
       },
-      "expected": "SPECIALIST_REVIEW"
+      "expected": "PROHIBITED_PRODUCT_REVIEW"
     },
     {
       "id": "VN-07-unknown",
@@ -314,6 +315,172 @@
         "role_in_scope": true,
         "authority_verified": true,
         "request_received": true
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "VN-02-hidden",
+      "check": "close_static",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "nonfixed_position_or_time": true,
+        "obscures_main_content": true,
+        "interrupts_access": true,
+        "close_visible": false,
+        "fake_close": false,
+        "close_interactions": 1,
+        "wait_seconds": 0
+      },
+      "expected": "MISSES_TEST_CONDITION"
+    },
+    {
+      "id": "VN-03-fixed",
+      "check": "close_video",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "nonfixed_position_or_time": true,
+        "obscures_main_content": true,
+        "interrupts_access": false,
+        "close_visible": true,
+        "fake_close": false,
+        "close_interactions": 1,
+        "wait_seconds": 0
+      },
+      "expected": "OUTSIDE_TEST_SCOPE"
+    },
+    {
+      "id": "VN-04-unknown-scope",
+      "check": "report",
+      "facts": {
+        "in_vietnam_scope": null,
+        "role_in_scope": true,
+        "interrupts_access": false
+      },
+      "expected": "OUTSIDE_TEST_SCOPE"
+    },
+    {
+      "id": "VN-05-not-removed",
+      "check": "takedown",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "authority_verified": true,
+        "request_received": true,
+        "request_channel_valid": true,
+        "national_security": true,
+        "removed_or_blocked": false,
+        "response_hours": 2
+      },
+      "expected": "MISSES_TEST_CONDITION"
+    },
+    {
+      "id": "VN-05-urgent-timely",
+      "check": "urgent_takedown",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "authority_verified": true,
+        "request_received": true,
+        "request_channel_valid": true,
+        "national_security": true,
+        "removed_or_blocked": true,
+        "response_hours": 2,
+        "timely_response": true
+      },
+      "expected": "MEETS_TEST_CONDITION"
+    },
+    {
+      "id": "VN-05-urgent-delayed",
+      "check": "urgent_takedown",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "authority_verified": true,
+        "request_received": true,
+        "request_channel_valid": true,
+        "national_security": true,
+        "removed_or_blocked": true,
+        "response_hours": 2,
+        "timely_response": false
+      },
+      "expected": "MISSES_TEST_CONDITION"
+    },
+    {
+      "id": "VN-05-urgent-unknown",
+      "check": "urgent_takedown",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "authority_verified": true,
+        "request_received": true,
+        "request_channel_valid": true,
+        "national_security": true,
+        "removed_or_blocked": true,
+        "response_hours": 2
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "VN-06-no-child",
+      "check": "children",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "child_audience": false
+      },
+      "expected": "OUTSIDE_TEST_SCOPE"
+    },
+    {
+      "id": "VN-06-unknown",
+      "check": "children",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "VN-08-match",
+      "check": "landing",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "destination_matches": true,
+        "redirect_reviewed": true
+      },
+      "expected": "MEETS_TEST_CONDITION"
+    },
+    {
+      "id": "VN-10-distinguished",
+      "check": "identification",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "ad_displayed": true,
+        "clearly_distinguished": true
+      },
+      "expected": "MEETS_TEST_CONDITION"
+    },
+    {
+      "id": "VN-10-unclear",
+      "check": "identification",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "ad_displayed": true,
+        "clearly_distinguished": false
+      },
+      "expected": "MISSES_TEST_CONDITION"
+    },
+    {
+      "id": "VN-10-unknown",
+      "check": "identification",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "ad_displayed": true
       },
       "expected": "UNKNOWN"
     }

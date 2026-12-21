@@ -3,7 +3,7 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  affiliate-browser:
+  review-browser:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -49,6 +49,16 @@ jobs:
           "$isolated/venv/bin/python" -m pip install -r "$isolated/archive/taskrudder/scripts/requirements.txt"
           env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 \
             "$isolated/venv/bin/python" tools/smoke_package.py dist/taskrudder.zip
+      - name: Verify Ads Audit with standalone dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          isolated="$RUNNER_TEMP/ads-audit-isolated-${{ matrix.python }}"
+          python -m venv "$isolated/venv"
+          unzip -q dist/ads-audit.zip -d "$isolated/archive"
+          "$isolated/venv/bin/python" -m pip install -r "$isolated/archive/ads-audit/scripts/requirements.txt"
+          env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 \
+            "$isolated/venv/bin/python" tools/check_ads_package.py dist/ads-audit.zip
       - run: python tools/pilot.py
       - run: python tools/demo_automation.py
       - name: Write archive checksum

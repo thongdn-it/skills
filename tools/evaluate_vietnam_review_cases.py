@@ -35,6 +35,10 @@ BOOL_FIELDS = {
     "destination_matches",
     "redirect_reviewed",
     "personal_data",
+    "ad_displayed",
+    "clearly_distinguished",
+    "national_security",
+    "timely_response",
 }
 NUMBER_FIELDS = {"close_interactions", "wait_seconds", "response_hours"}
 CHECKS = {
@@ -47,6 +51,35 @@ CHECKS = {
     "restricted",
     "landing",
     "data",
+    "identification",
+    "urgent_takedown",
+}
+SCOPE_FIELDS = {"in_vietnam_scope", "role_in_scope"}
+NONFIXED_FIELDS = {"nonfixed_position_or_time", "obscures_main_content", "interrupts_access"}
+AUTHORITY_FIELDS = {"authority_verified", "request_received", "request_channel_valid"}
+ALLOWED_FIELDS = {
+    "classification": NONFIXED_FIELDS,
+    "close_static": NONFIXED_FIELDS
+    | {"close_visible", "fake_close", "close_interactions", "wait_seconds"},
+    "close_video": NONFIXED_FIELDS
+    | {"close_visible", "fake_close", "close_interactions", "wait_seconds"},
+    "report": NONFIXED_FIELDS
+    | {
+        "report_route",
+        "report_guidance",
+        "decline_route",
+        "intake_observed",
+        "handling_observed",
+        "feedback_observed",
+    },
+    "takedown": AUTHORITY_FIELDS | {"national_security", "removed_or_blocked", "response_hours"},
+    "urgent_takedown": AUTHORITY_FIELDS
+    | {"national_security", "removed_or_blocked", "response_hours", "timely_response"},
+    "children": {"child_audience"},
+    "restricted": {"regulated_product", "prohibited_product"},
+    "data": {"personal_data"},
+    "identification": {"ad_displayed", "clearly_distinguished"},
+    "landing": {"destination_matches", "redirect_reviewed"},
 }
 
 
@@ -61,6 +94,8 @@ def evaluate(check: str, facts: dict) -> str:
         raise ValueError("unknown check or invalid facts")
     if not set(facts) <= BOOL_FIELDS | NUMBER_FIELDS:
         raise ValueError("unknown fact")
+    if not set(facts) <= SCOPE_FIELDS | ALLOWED_FIELDS[check]:
+        raise ValueError("fact does not apply to this check")
     for key, value in facts.items():
         if value is None:
             continue
@@ -70,28 +105,43 @@ def evaluate(check: str, facts: dict) -> str:
             type(value) not in (int, float) or not 0 <= value < float("inf")
         ):
             raise ValueError("finite nonnegative number required")
-        if key == "close_interactions" and value is not None and type(value) is not int:
+        if key == "close_interactions" and type(value) is not int:
             raise ValueError("interaction count must be an integer")
     f = facts.get
-    scope = conjunction(f("in_vietnam_scope"), f("role_in_scope"))
+    nonfixed = conjunction(
+        f("nonfixed_position_or_time"), f("obscures_main_content"), f("interrupts_access")
+    )
+    products = (f("regulated_product"), f("prohibited_product"))
+    restricted = True if True in products else (None if None in products else False)
+    trigger = conjunction(
+        f("authority_verified"), f("request_received"), f("request_channel_valid")
+    )
+    preconditions = {
+        "classification": nonfixed,
+        "close_static": nonfixed,
+        "close_video": nonfixed,
+        "report": nonfixed,
+        "takedown": trigger,
+        "urgent_takedown": conjunction(trigger, f("national_security")),
+        "children": f("child_audience"),
+        "restricted": restricted,
+        "data": f("personal_data"),
+        "identification": f("ad_displayed"),
+        "landing": True,
+    }
+    scope = conjunction(f("in_vietnam_scope"), f("role_in_scope"), preconditions[check])
     if scope is None:
         return "UNKNOWN"
     if not scope:
         return "OUTSIDE_TEST_SCOPE"
-    nonfixed = conjunction(
-        f("nonfixed_position_or_time"), f("obscures_main_content"), f("interrupts_access")
-    )
     if check == "classification":
-        return (
-            "UNKNOWN"
-            if nonfixed is None
-            else ("REVIEW_NONFIXED" if nonfixed else "OUTSIDE_TEST_SCOPE")
-        )
-    if check in {"close_static", "close_video", "report"}:
-        if nonfixed is None:
-            return "UNKNOWN"
-        if not nonfixed:
-            return "OUTSIDE_TEST_SCOPE"
+        return "REVIEW_NONFIXED"
+    if check == "restricted":
+        if f("prohibited_product") is True:
+            return "PROHIBITED_PRODUCT_REVIEW"
+        if f("regulated_product") is True and f("prohibited_product") is False:
+            return "REGULATED_PRODUCT_REVIEW"
+        return "SPECIALIST_REVIEW"
     if check in {"close_static", "close_video"}:
         wait = f("wait_seconds")
         timing = None if wait is None else (wait == 0 if check == "close_static" else wait <= 5)
@@ -108,27 +158,19 @@ def evaluate(check: str, facts: dict) -> str:
             f("handling_observed"),
             f("feedback_observed"),
         )
-    elif check == "takedown":
-        trigger = conjunction(
-            f("authority_verified"), f("request_received"), f("request_channel_valid")
-        )
-        if trigger is None:
-            return "UNKNOWN"
-        if not trigger:
-            return "OUTSIDE_TEST_SCOPE"
+    elif check in {"takedown", "urgent_takedown"}:
         hours = f("response_hours")
-        result = conjunction(f("removed_or_blocked"), None if hours is None else hours <= 24)
+        result = conjunction(
+            f("removed_or_blocked"),
+            None if hours is None else hours <= 24,
+            f("timely_response") if check == "urgent_takedown" else True,
+        )
+    elif check == "identification":
+        result = f("clearly_distinguished")
     elif check == "landing":
         result = conjunction(f("destination_matches"), f("redirect_reviewed"))
     else:
-        if check == "restricted":
-            products = (f("regulated_product"), f("prohibited_product"))
-            value = True if True in products else (None if None in products else False)
-        else:
-            value = f({"children": "child_audience", "data": "personal_data"}[check])
-        return (
-            "UNKNOWN" if value is None else ("SPECIALIST_REVIEW" if value else "OUTSIDE_TEST_SCOPE")
-        )
+        return "SPECIALIST_REVIEW"
     return (
         "UNKNOWN"
         if result is None
