@@ -9,7 +9,7 @@ Mình chia sẻ Thong Dang Skills, bộ kỹ năng có thể cài riêng cho AI 
 TaskRudder hỗ trợ lập kế hoạch, bàn giao và báo cáo theo bằng chứng. Ads Audit
 giúp rà mã tích hợp quảng cáo và ghi rõ những điểm cần xác minh.
 
-Xem hướng dẫn và lệnh cài cho Codex, Claude Code, Gemini CLI và Antigravity:
+Xem hướng dẫn cài đặt và khả năng hỗ trợ của từng host, gồm Codex và Antigravity:
 https://github.com/thongdn-it/skills#installation
 
 Nếu muốn ủng hộ việc duy trì dự án, bạn có thể ghé
@@ -49,13 +49,19 @@ for reviewing advertising integrations. This walkthrough shows how to install
 a skill, run a synthetic prompt and distinguish static findings from runtime
 checks.
 
-Install TaskRudder in a Codex project with
-`npx skills add thongdn-it/skills --skill taskrudder -a codex -p`.
+Install the released skills in a Codex project with:
+
+```sh
+npx skills@1.11.0 add https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0 --skill taskrudder -a codex -p --no-config --no-telemetry
+npx skills@1.11.0 add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex -p --no-config --no-telemetry
+```
+
 Then ask `$taskrudder Draft a sprint report for 5 planned items, 3 accepted,
-1 blocked and 1 in progress. List the next actions.` Review the draft for
-the supplied counts and the blocker. For Ads Audit, replace `taskrudder` with
-`ads-audit` in the install command and ask for a read-only quick audit.
-The README includes version-pinned installation commands and examples.
+1 blocked and 1 in progress. List the next actions.` Review the draft for the
+supplied counts and blocker. For Ads Audit, ask `$ads-audit Run a read-only
+quick audit on a synthetic project and list evidence gaps.` A static scan
+cannot establish live ad delivery or compliance.
+
 https://github.com/thongdn-it/skills#installation
 
 ## Review notes
