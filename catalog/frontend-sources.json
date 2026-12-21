@@ -1,0 +1,36 @@
+{
+  "installer": "skills@1.11.0",
+  "sources": [
+    {
+      "repository": "vercel-labs/agent-skills",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "path": "skills",
+      "skills": {
+        "vercel-react-best-practices": ["core"],
+        "vercel-composition-patterns": ["core"],
+        "web-design-guidelines": ["core"],
+        "deploy-to-vercel": ["vercel"]
+      }
+    },
+    {
+      "repository": "cloudflare/skills",
+      "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+      "path": "skills",
+      "skills": {
+        "web-perf": ["core"],
+        "workers-best-practices": ["cloudflare"],
+        "wrangler": ["cloudflare"],
+        "nextjs-on-cloudflare": ["cloudflare"]
+      }
+    },
+    {
+      "repository": "aws/agent-toolkit-for-aws",
+      "commit": "926b7356d4d79374f583fa3415092c36ae60da11",
+      "path": "plugins/aws-core/skills",
+      "skills": {
+        "aws-amplify": ["aws"],
+        "aws-sdk-js-v3-usage": ["aws"]
+      }
+    }
+  ]
+}

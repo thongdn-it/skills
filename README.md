@@ -22,10 +22,15 @@ Python tools for use within a project.
 
 [Brand assets](resources/brand/README.md) include the logo, skill icons and social previews.
 
-### Frontend Engineering
+### Frontend skill bundle
 
-The [Frontend Engineering skills](docs/frontend/README.md) cover React, Next.js,
-UI, testing, review, CI, previews and containers. Install each skill by name.
+Install existing Vercel, Cloudflare and AWS skills with the
+[frontend catalog and installer](docs/frontend/README.md). Use `--profile all`
+for the full bundle or `core` for everyday frontend work.
+
+```sh
+python3 tools/install_frontend_skills.py --profile all --agent codex --project /path/to/app
+```
 
 ### Installation
 
@@ -110,10 +115,11 @@ Python tùy chọn để sử dụng trong dự án.
 | **TaskRudder** | Lập kế hoạch, theo dõi tiến độ, phối hợp bàn giao giữa con người và AI, kiểm tra chất lượng và soạn báo cáo Jira hoặc Confluence. | [Bắt đầu nhanh](skills/taskrudder/references/quickstart.md) · [Hướng dẫn kỹ năng](skills/taskrudder/SKILL.md) |
 | **Ads Audit** | Rà soát bộ công cụ quảng cáo, sự đồng ý của người dùng, vị trí hiển thị, trải nghiệm, doanh thu và bằng chứng chính sách. Hỗ trợ lập phương án và kiểm tra lại. | [Hướng dẫn sử dụng](skills/ads-audit/README.md) · [Hướng dẫn kỹ năng](skills/ads-audit/SKILL.md) |
 
-### Frontend Engineering
+### Bộ skill frontend
 
-[Bộ skill Frontend Engineering](docs/frontend/README.md) hỗ trợ React, Next.js,
-UI, kiểm thử, review, CI, preview và container. Cài riêng theo tên skill.
+Cài các skill có sẵn từ Vercel, Cloudflare và AWS qua
+[Danh mục và hướng dẫn cài](docs/frontend/README.md). Dùng `--profile all` cho
+toàn bộ hoặc `core` cho công việc frontend hằng ngày.
 
 ### Cài đặt
 
