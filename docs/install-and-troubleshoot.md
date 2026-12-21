@@ -111,10 +111,14 @@ these tests on the candidate and record commit, host versions, expected/actual
 results and redacted evidence before acceptance. See [host-matrix.md](host-matrix.md).
 
 
-## Skill invocation in Codex
+## Skill invocation
 
 Use `$ads-audit` in a prompt or `/skills` to browse skills in Codex CLI and
-the IDE extension. Typing `/ads-audit` does not invoke an installed skill.
+the IDE extension. Typing `/ads-audit` does not invoke an installed skill in Codex. In
+Antigravity, type `/ads-audit` and select the skill from the menu. If it
+was just installed, start a new conversation and check
+`~/.gemini/config/skills/ads-audit/SKILL.md` or
+`~/.agents/skills/ads-audit/SKILL.md`.
 In ChatGPT, type `@` to select an available skill. Reload the host after
 installation if it has not refreshed its skill list.
 

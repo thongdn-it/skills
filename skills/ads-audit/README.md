@@ -27,7 +27,9 @@ and identify unverified findings. Do not change code.
 In Codex CLI or the IDE extension, type `$` to select the skill or run
 `/skills` to browse available skills. `/ads-audit` is not the skill invocation
 syntax. If the skill is missing, check its `SKILL.md` installation location
-and reload Codex. In ChatGPT, use `@` to select an available skill.
+and reload Codex. In Antigravity, type `/ads-audit` and select the skill from
+the menu. Start a new conversation if it was installed during the session.
+In ChatGPT, use `@` to select an available skill.
 
 For a full review, specify the product, markets, audience, Free/Pro tiers,
 ad networks and available test evidence. For changes, approve finding IDs,
@@ -93,7 +95,8 @@ nêu tệp và dòng, ghi rõ điểm chưa xác minh. Không sửa mã.
 
 Trong Codex CLI hoặc tiện ích IDE, gõ `$` để chọn skill hoặc dùng `/skills`
 để xem danh sách. Nếu chưa thấy, kiểm tra vị trí `SKILL.md` và tải lại Codex.
-Trong ChatGPT, dùng `@` để chọn skill có sẵn.
+Trong Antigravity, gõ `/ads-audit` và chọn skill trong menu. Nếu vừa cài,
+hãy mở cuộc trò chuyện mới. Trong ChatGPT, dùng `@` để chọn skill có sẵn.
 
 
 Với bản kiểm tra đầy đủ, cung cấp thị trường, đối tượng, mạng quảng cáo,
