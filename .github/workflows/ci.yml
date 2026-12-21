@@ -29,6 +29,7 @@ jobs:
       - run: python tools/validate_skills.py
       - run: python tools/validate_policy_rules.py
       - run: python tools/evaluate_eu_review_cases.py
+      - run: python tools/evaluate_vietnam_review_cases.py
       - run: python tools/check_public_files.py
       - run: python -m pytest
       - run: ruff check .
