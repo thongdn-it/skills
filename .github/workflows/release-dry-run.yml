@@ -1,0 +1,63 @@
+name: Skill release dry run
+
+on:
+  workflow_dispatch:
+    inputs:
+      skill:
+        description: Skill to validate
+        type: choice
+        options:
+          - taskrudder
+          - ads-audit
+        required: true
+      candidate_version:
+        description: Proposed semantic version, without the v prefix
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - name: Validate catalog and TaskRudder
+        run: |
+          python tools/validate_skills.py
+          python skills/taskrudder/scripts/check_skill.py skills/taskrudder
+      - name: Run tests and lint
+        run: |
+          python -m pytest -q
+          ruff check .
+      - name: Build and smoke-test candidate
+        env:
+          SKILL: ${{ inputs.skill }}
+        run: |
+          python tools/package_skill.py --skill "$SKILL" --output "dist/$SKILL.zip"
+          if [ "$SKILL" = taskrudder ]; then
+            python tools/smoke_package.py dist/taskrudder.zip
+          else
+            python tools/check_ads_package.py dist/ads-audit.zip
+          fi
+      - name: Verify missing release evidence is rejected
+        shell: bash
+        run: |
+          set +e
+          python tools/check_release.py release/manifest.example.json
+          status=$?
+          set -e
+          if [ "$status" -ne 1 ]; then
+            echo "Expected release gate rejection (exit 1), received $status" >&2
+            exit 1
+          fi
+      - name: Plan tag without creating or publishing it
+        env:
+          SKILL: ${{ inputs.skill }}
+          CANDIDATE_VERSION: ${{ inputs.candidate_version }}
+        run: python tools/plan_skill_release.py "$SKILL" "$CANDIDATE_VERSION"

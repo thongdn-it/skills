@@ -1,0 +1,21 @@
+# Evidence and review
+
+1. Establish scope and revision. Scan only the authorized local directory.
+2. Inspect platform and SDK hints. Check adapters, placement calls, consent
+   initialization, dynamic flags and Free/Pro gates in context. Record file and
+   line; distinguish configuration from observed requests.
+3. On authorized test environments, exercise consent granted, denied and
+   withdrawn; Free and Pro; offline, slow and no-fill; foreground and navigation.
+   Check actual requests, rendering, close controls and accessibility.
+4. Compare current policy and network terms with the actual product. Record
+   applicability and unknowns. Never infer compliance from a dependency match.
+5. Review revenue by consistent time window, currency and denominator. Track
+   latency, accidental interaction and retention guardrails alongside revenue.
+   Define experiment stop criteria and rollback before rollout.
+6. Give each finding an ID, evidence, confidence, impact, proposed fix and
+   verification. Record NOT RUN for missing checks. After approved changes,
+   rerun the affected checks and report remaining issues.
+
+Scanner output may contain sensitive relative paths. Redact before sharing.
+It skips dependencies, hidden directories, large files and symlinks; custom
+wrappers, generated code and runtime settings may be missed.

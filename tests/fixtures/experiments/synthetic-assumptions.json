@@ -1,0 +1,7 @@
+{
+  "baseline_rate": 0.80,
+  "variant_rate": 0.82,
+  "alpha": 0.05,
+  "power": 0.80,
+  "loss_fraction": 0.10
+}

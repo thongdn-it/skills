@@ -1,0 +1,4 @@
+// Static dependency fixture only. Do not resolve or build.
+dependencies {
+    implementation 'com.google.ads.mediation:applovin:TEST_VERSION'
+}

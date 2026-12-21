@@ -36,3 +36,10 @@ scope, authority and evidence before acting. Read the relevant references.
 
 Offline scripts do not access trackers or run in the background. If scripts or host
 capabilities are unavailable, provide a draft and identify what remains unverified.
+
+## Offline dependencies
+
+Use the Python environment described in the installation guide for validation.
+If a dependency is missing, report validation as NOT_RUN and explain how to
+install the listed requirements in a project virtual environment. Do not replace
+schema validation with a partial check or report an unvalidated bundle as valid.

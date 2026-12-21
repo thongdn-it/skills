@@ -16,7 +16,7 @@ release approval. GitHub Actions and clean installation from a published ref sti
 require evidence.
 
 After approval, follow Git Flow, tag the approved release and publish the approved
-ref. Verify installation from that ref with `npx skills add thongdn-it/taskrudder@v0.1.0 --skill taskrudder`
+ref. Verify installation from that ref with `npx skills add thongdn-it/skills@v0.1.0 --skill taskrudder`
 and record the host version and result. Directory listing and ranking depend on the
 skills.sh service. Keep release notes and the archive hash with the approval.
 
@@ -42,7 +42,7 @@ Bản hiện tại chưa được duyệt public. GitHub Actions và cài từ r
 vẫn cần bằng chứng.
 
 Sau khi duyệt, theo Git Flow, gắn tag và phát hành ref đã duyệt. Kiểm tra cài từ ref
-bằng `npx skills add thongdn-it/taskrudder@v0.1.0 --skill taskrudder` rồi ghi phiên bản host và kết quả.
+bằng `npx skills add thongdn-it/skills@v0.1.0 --skill taskrudder` rồi ghi phiên bản host và kết quả.
 Việc liệt kê và xếp hạng phụ thuộc dịch vụ skills.sh. Lưu release notes và hash ZIP
 cùng bằng chứng duyệt.
 

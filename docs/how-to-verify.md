@@ -59,3 +59,28 @@ Codex và có thể tính vào hạn mức. Một lần chạy đạt chưa bả
 Để kiểm tra tích hợp thật, mở Codex với connector Jira được cấp quyền và yêu cầu
 đọc DEV-421, tóm tắt tiêu chí nghiệm thu ở chế độ chỉ đọc. Đối chiếu với Jira.
 Thao tác ghi hoặc phát hành cần quyền riêng và sandbox phù hợp.
+
+## Skill catalog validator
+
+Install the development dependencies with `python -m pip install -e ".[dev]"`,
+then run `python tools/validate_skills.py` from the repository. Optionally pass
+a catalog directory as the first argument. Exit status 0 means the checks passed,
+1 means validation errors, and 2 means the catalog path is not a directory.
+The validator checks YAML metadata, names, duplicate names, and local Markdown
+links and images within each skill. It does not execute scripts, verify external
+URLs or anchors, or interpret paths shown as code examples.
+
+The TaskRudder CLI commands above use the bundled files in
+`skills/taskrudder/assets/`. The fixture `tests/fixtures/domain-v1.json`
+exercises the domain schema directly and is not a CLI bundle. Use
+`assets/example.json` for CLI validation and `assets/report-example.json` for
+report generation.
+
+## Kiểm tra danh mục skill
+
+Cài dependencies phát triển bằng `python -m pip install -e ".[dev]"`, rồi chạy
+`python tools/validate_skills.py`. Có thể truyền đường dẫn danh mục làm tham số.
+Mã thoát 0 là đạt, 1 là lỗi kiểm tra, 2 là đường dẫn không phải thư mục. Công cụ
+kiểm tra YAML, tên, tên trùng và liên kết hoặc ảnh Markdown nội bộ của mỗi skill.
+Nó không chạy script, kiểm tra URL bên ngoài hay anchor, hoặc diễn giải đường dẫn
+trong ví dụ mã.

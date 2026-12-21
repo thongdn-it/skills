@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/ad-audit-report-v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "report_id", "created_at", "mode", "summary", "findings"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "report_id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9_-]{0,63}$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "mode": {"enum": ["quick-audit", "full-audit", "pre-release", "revenue-review", "ux-review", "placement-plan", "re-audit", "policy-update"]},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 4000},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "severity", "status", "sources", "evidence", "remediation", "test", "rollback"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Z0-9][A-Z0-9_-]{0,63}$"},
+          "title": {"type": "string", "minLength": 1, "maxLength": 500},
+          "severity": {"enum": ["P0", "P1", "P2", "P3", "UNKNOWN"]},
+          "status": {"enum": ["OPEN", "IN_PROGRESS", "FIXED", "VERIFIED", "UNKNOWN"]},
+          "sources": {"type": "array", "minItems": 1, "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["kind", "reference"],
+            "properties": {"kind": {"enum": ["OFFICIAL", "SOURCE_CODE", "RUNTIME", "USER", "UNVERIFIED"]}, "reference": {"type": "string", "minLength": 1, "maxLength": 2000}}
+          }},
+          "evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "maxLength": 4000}},
+          "remediation": {"type": "string", "minLength": 1, "maxLength": 4000},
+          "test": {"type": "object", "additionalProperties": false, "required": ["status", "details"], "properties": {
+            "status": {"enum": ["PASS", "FAIL", "NOT_RUN", "UNKNOWN"]},
+            "details": {"type": "string", "minLength": 1, "maxLength": 4000}
+          }},
+          "rollback": {"type": "string", "minLength": 1, "maxLength": 4000}
+        }
+      }
+    }
+  }
+}
