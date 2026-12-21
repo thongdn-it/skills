@@ -48,6 +48,21 @@ and approve activation when prompted. Check `.gemini/skills/ads-audit/SKILL.md`
 or `~/.gemini/skills/ads-audit/SKILL.md` if it is missing. Gemini CLI also
 discovers skills in `.agents/skills/` and `~/.agents/skills/`.
 
+### Claude and Gemini in the browser
+
+Web accounts have their own skill libraries. Installing a local CLI skill
+does not add it to the web library. In Claude, open **Plugins**, choose
+**Add → Upload plugin**, and upload a ZIP of the skill folder. Code execution
+must be enabled in Settings → Capabilities for skills to work.
+[Claude help](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+In Gemini, open **Customize → Skills → Create → Upload**, select a folder or
+ZIP with `SKILL.md` in its main folder, review it and choose **Create**.
+Type `/` in a new chat to browse available skills. The web skill cannot
+automatically scan a local repository. Provide approved files or findings as
+context. Scripts that require internet access are unsupported.
+[Gemini help](https://support.google.com/gemini/answer/17094296)
+
 For a full review, specify the product, markets, audience, Free/Pro tiers,
 ad networks and available test evidence. For changes, approve finding IDs,
 allowed paths, branch and exclusions. Ask for a re-audit after the patch.
@@ -127,6 +142,20 @@ sau khi cài. Yêu cầu Gemini dùng skill `ads-audit` và xác nhận kích ho
 khi được hỏi. Nếu chưa thấy, kiểm tra `.gemini/skills/ads-audit/SKILL.md`
 hoặc `~/.gemini/skills/ads-audit/SKILL.md`. Gemini CLI cũng tìm trong
 `.agents/skills/` và `~/.agents/skills/`.
+
+### Claude và Gemini trên trình duyệt
+
+Tài khoản web có thư viện skill riêng. Cài skill cho CLI không tự thêm vào
+thư viện web. Trong Claude, mở **Plugins → Add → Upload plugin** và tải ZIP
+thư mục skill. Bật thực thi mã trong Settings → Capabilities để dùng skill.
+[Hướng dẫn Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+Trong Gemini, mở **Customize → Skills → Create → Upload**, chọn thư mục hoặc
+ZIP có `SKILL.md` ở thư mục chính, kiểm tra rồi chọn **Create**. Gõ `/`
+trong chat mới để xem skill. Skill trên web không tự quét repo local. Cung cấp
+tệp hoặc kết quả được phép chia sẻ làm ngữ cảnh. Gemini không hỗ trợ script
+cần truy cập Internet.
+[Hướng dẫn Gemini](https://support.google.com/gemini/answer/17094296)
 
 
 Với bản kiểm tra đầy đủ, cung cấp thị trường, đối tượng, mạng quảng cáo,

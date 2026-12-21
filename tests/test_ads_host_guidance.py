@@ -16,6 +16,10 @@ def test_ads_host_guidance_covers_discovery_and_activation():
             "/skills reload",
             ".claude/skills/ads-audit/SKILL.md",
             ".gemini/skills/ads-audit/SKILL.md",
+            "Upload plugin",
+            "SKILL.md",
+            "https://support.google.com/gemini/answer/17094296",
+            "https://support.claude.com/en/articles/12512180-use-skills-in-claude",
         ):
             assert instruction in section
     skill = (ROOT / "skills/ads-audit/SKILL.md").read_text(encoding="utf-8")
