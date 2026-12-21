@@ -11,6 +11,18 @@ description: Build or review Next.js App Router features, server and client boun
 4. Implement loading, error and empty states. Handle fast filter changes and direct route reloads.
 5. Check lint, types and production build; test the route and record the exact commands.
 
+## Inputs and outputs
+
+Provide a Next.js project, route requirements and data access rules.
+
+The result includes a route and component changes with build and route verification results.
+
+## Activation examples
+
+Use for “Add a Next.js App Router directory with server data access.”
+
+Skip for “Build a static HTML email template.”
+
 ## References
 
 Source topics: nextjs, react, nuqs. Consult the installed Next.js version documentation for version dependent behavior.

@@ -11,6 +11,18 @@ description: Design and run frontend unit, integration and browser tests using V
 4. In an isolated fixture introduce a deliberate logic fault, confirm the relevant test fails, restore it and run twice independently.
 5. Record commands, outcomes and sanitized traces. Avoid real APIs and record browser prerequisites.
 
+## Inputs and outputs
+
+Provide an existing frontend project, acceptance criteria and test configuration.
+
+The result includes focused tests, commands, results and any remaining coverage gaps.
+
+## Activation examples
+
+Use for “Test filter retries with Vitest, MSW and Playwright.”
+
+Skip for “Configure a production deployment account.”
+
 ## References
 
 Source topics: vitest, msw, playwright, tdd.

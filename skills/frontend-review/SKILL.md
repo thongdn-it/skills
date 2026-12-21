@@ -11,6 +11,18 @@ description: Review React or Next.js changes for correctness, security, performa
 4. Compare performance using the same environment and workload before and after; label unmeasured claims.
 5. Recommend changes or acceptance based on evidence. State limits and check the fixed diff again.
 
+## Inputs and outputs
+
+Provide a diff, acceptance criteria and relevant application files.
+
+The result includes findings with file, line, impact and reproduction, plus a review recommendation.
+
+## Activation examples
+
+Use for “Review this Next.js PR for data exposure and SEO issues.”
+
+Skip for “Implement a new feature without reviewing a diff.”
+
 ## References
 
 Source topics: vercel-react-best-practices, vercel-composition-patterns, react, web-design-guidelines.

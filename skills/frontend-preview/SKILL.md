@@ -11,6 +11,18 @@ description: Prepare authorized Vercel or Cloudflare preview deployments for fro
 4. Deploy only with explicit preview permission. Read back deployment ID, URL, status and commit. Check home, deep route reload and filtering.
 5. Test missing configuration locally. Record redacted logs and recovery steps. Never change production domains or roll back production without separate approval.
 
+## Inputs and outputs
+
+Provide an authorized preview project, provider, commit and build settings.
+
+The result includes a verified preview URL and deployment ID, or a clear list of missing permissions.
+
+## Activation examples
+
+Use for “Prepare a Vercel preview for the authorized staging project.”
+
+Skip for “Roll back a production domain.”
+
 ## References
 
 Source topics: nextjs and feature-arch. Provider checks are described in [references/providers.md](references/providers.md).

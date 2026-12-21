@@ -43,6 +43,15 @@ python tools/check_frontend_review.py
 The review script uses an isolated temporary copy and requires Chromium.
 No hosted environment, public release, merge or production operation was run.
 
+For a clean rehearsal from a committed candidate, run
+`python tools/check_frontend_pipeline.py --vercel --report pipeline-results.json`.
+It installs the skills for Antigravity in a temporary project, installs frozen
+dependencies, runs the frontend checks and starts local provider runtimes.
+It requires the skills CLI in the npm cache and Chromium for Playwright.
+The report records the commit and each step. Automatic model activation still
+requires a host session. The GitHub workflow files and app example also passed
+actionlint locally.
+
 The Docker image was tagged with the tested commit. Its local image ID was
 sha256:4183d9041afb16a4253fbe397287e781c259ce4af6bd02557ef504971140fb83.
 The isolated runtime was stopped after testing. An initial restart test used

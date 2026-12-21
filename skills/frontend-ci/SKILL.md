@@ -11,6 +11,18 @@ description: Create GitHub Actions checks for frontend applications and gated pr
 4. Gate preview jobs on successful checks and an explicitly authorized environment. Require separate approval for production.
 5. Validate a passing and failing PR; verify skipped deployment when checks or authorization fail. Record run links and SHA.
 
+## Inputs and outputs
+
+Provide an app lockfile, scripts, Node version and allowed preview environment.
+
+The result includes a workflow with checks and preview gates, plus verification results.
+
+## Activation examples
+
+Use for “Add GitHub Actions checks and a gated preview to this app.”
+
+Skip for “Publish an Agent Skill release archive.”
+
 ## References
 
 Related repository workflows: .github/workflows/ci.yml. App workflow examples live in [references/workflow.md](references/workflow.md).
