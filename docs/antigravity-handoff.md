@@ -1,5 +1,8 @@
 # Antigravity review packet
 
+This initial packet is historical. See [the independent results](antigravity-results.md)
+and [owner decisions](owner-decisions.md) for subsequent reviews and approvals.
+
 Initial candidate: `b3b1e1b` on `feature/ads-audit-cleanroom-candidate`.
 Subsequent commits add scoped patch checks and this packet.
 This packet is prepared for independent review. Record the full commit actually

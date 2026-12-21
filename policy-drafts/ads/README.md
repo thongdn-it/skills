@@ -1,7 +1,7 @@
 # Draft advertising policy source records
 
-This directory is a research draft, outside the release skill catalog. It is not a
-complete legal or network-policy database and is not yet connected to Ads Audit.
+This directory is a research draft. Corresponding records are bundled in Ads Audit
+for review. It is not a complete legal or network-policy database.
 The current records are intentionally `UNVERIFIED`: reading an official source is
 not enough to prove its current scope, version, exceptions or applicability to a
 particular product. Do not turn a draft record into a compliance finding or an
@@ -34,7 +34,8 @@ unknowns explicit.
 5. Run `python tools/validate_policy_rules.py` and the tests. This checks record
    structure only: it cannot verify a URL's authority, source contents, dates,
    review, legal correctness or actual compliance. Integrate only after ADS-03 and
-   its privacy review; retest when sources or behavior change.
+   its privacy review; retest when sources or behavior change. Owner approval of
+   the LAW-01–08 scope is recorded in [owner decisions](../../docs/owner-decisions.md).
 
 The example records are a starting point for EU GDPR, Apple ATT, Google AdSense
 and selected Vietnam advertising topics. They do not provide complete coverage of

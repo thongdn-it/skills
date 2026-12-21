@@ -18,6 +18,8 @@ with Jira and Confluence.
 Ads Audit is a clean implementation candidate. The private original has not been
 located or compared. The candidate is available in the review PR and awaits release
 approval. The repository has been renamed to `skills`.
+The owner approved the new implementation and LAW-01–08 review scope. See
+[owner decisions](docs/owner-decisions.md) for the remaining gates.
 
 ### Install
 
@@ -92,6 +94,8 @@ làm việc với Jira và Confluence.
 
 Ads Audit là bản triển khai mới, chưa đối chiếu với bản cá nhân gốc và chưa phát hành.
 Repository đã đổi tên thành `skills`. Bản nháp Ads Audit đang chờ duyệt phát hành.
+Chủ dự án đã duyệt bản mới và phạm vi LAW-01–08. Xem
+[quyết định](docs/owner-decisions.md) để biết các bước còn chờ.
 
 ### Cài đặt
 
