@@ -75,3 +75,34 @@ def test_invalid_inputs():
 def test_invalid_numbers(value):
     with pytest.raises(ValueError):
         california_threshold(2026, revenue=value)
+
+
+@pytest.mark.parametrize(
+    ("facts", "expected"),
+    [
+        ({"nexus": True, "consumers": 99_999, "sale_benefit": False}, "NO_TRIGGER_ON_FACTS"),
+        ({"nexus": True, "consumers": 100_000}, "REVIEW"),
+        ({"nexus": True, "consumers": 24_999, "sale_benefit": True}, "NO_TRIGGER_ON_FACTS"),
+        ({"nexus": True, "consumers": 25_000, "sale_benefit": True}, "REVIEW"),
+        ({"nexus": True, "consumers": 25_000}, "UNKNOWN"),
+        ({"nexus": False, "consumers": 100_000}, "NO_TRIGGER_ON_FACTS"),
+    ],
+)
+def test_colorado_general(facts, expected):
+    from tools.us_review import colorado_scope
+
+    assert colorado_scope(**facts)["general"] == expected
+
+
+def test_colorado_separate_scope():
+    from tools.us_review import colorado_scope
+
+    result = colorado_scope(nexus=True, consumers=1, sale_benefit=False, biometric=True)
+    assert result == {
+        "general": "NO_TRIGGER_ON_FACTS",
+        "biometric": "REVIEW",
+        "minors": "REVIEW",
+    }
+    assert colorado_scope()["minors"] == "UNKNOWN"
+    with pytest.raises(ValueError):
+        colorado_scope(consumers=True)

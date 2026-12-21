@@ -65,3 +65,22 @@ and facts. For California minors, authorization depends on age and the proper
 person granting it. For COPPA, assess the applicable exceptions and the
 separate parental consent requirement for third-party disclosures. A review
 trigger is not evidence that a live system honored a request.
+
+## Colorado scope distinctions
+
+[Colorado Revised Statutes § 6-1-1304](https://olls.info/crs/crs2026-title-06.htm)
+separates the general volume and sale-benefit thresholds from biometric
+processing and specified provisions for minors. The general threshold uses
+at least 100,000 Colorado consumers per calendar year, or at least 25,000 with
+revenue or a discount from selling personal data. The biometric provision can
+apply regardless of volume, with scope limited to biometric data when the
+general criteria are not met. The minors provisions listed in subsection
+(1)(b) have a separate scope. Check controller nexus, intentional targeting,
+exceptions, and the specific provisions before deciding applicability.
+
+The local `colorado_scope` helper routes these questions using stipulated facts.
+Its minors result requests review of the separate provisions and does not
+establish that a service is covered. Its results do not evaluate exemptions
+or prove consent, opt-out behavior, or compliance.
+
+[HB24-1130](https://www.leg.colorado.gov/bills/HB24-1130) added biometric protections effective July 1, 2025. [SB24-041](https://www.leg.colorado.gov/bills/SB24-041) added the minors provisions effective October 1, 2025.

@@ -72,3 +72,31 @@ def route(facts):
         key: "UNKNOWN" if value is None else "REVIEW" if value else "NO_TRIGGER_ON_FACTS"
         for key, value in checks.items()
     }
+
+
+def colorado_scope(*, nexus=None, consumers=None, sale_benefit=None, biometric=None):
+    """Route § 6-1-1304 scope prongs before exemptions and factual review.
+
+    Consumers are Colorado residents acting in an individual or household context.
+    The count is for the calendar year. Biometric processing is a separate prong.
+    """
+    for value in (nexus, sale_benefit, biometric):
+        if value is not None and type(value) is not bool:
+            raise ValueError("scope flags must be boolean or null")
+    if consumers is not None and (type(consumers) is not int or consumers < 0):
+        raise ValueError("consumers must be a nonnegative integer or null")
+    volume = None if consumers is None else consumers >= 100_000
+    sale_volume = None if consumers is None else consumers >= 25_000
+    general = all_of(nexus, any_of(volume, all_of(sale_benefit, sale_volume)))
+    biometric_scope = all_of(nexus, biometric)
+    return {
+        "general": "UNKNOWN" if general is None else "REVIEW" if general else "NO_TRIGGER_ON_FACTS",
+        "biometric": (
+            "UNKNOWN"
+            if biometric_scope is None
+            else "REVIEW"
+            if biometric_scope
+            else "NO_TRIGGER_ON_FACTS"
+        ),
+        "minors": "UNKNOWN" if nexus is None else "REVIEW" if nexus else "NO_TRIGGER_ON_FACTS",
+    }
