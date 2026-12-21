@@ -24,10 +24,10 @@ rename to `skills` is pending; the installation source below is the existing rep
 To install the default branch in a Codex project, run the skills CLI.
 
 ```sh
-npx skills add thongdn-it/taskrudder --skill taskrudder -a codex
+npx skills add thongdn-it/skills --skill taskrudder -a codex
 ```
 
-To pin the first release, use `thongdn-it/taskrudder@v0.1.0` as the source.
+To pin the first release, use `thongdn-it/skills@v0.1.0` as the source.
 The CLI can also target other supported hosts. Check the
 [host matrix](docs/host-matrix.md) for results and limitations and the
 [installation guide](docs/install-and-troubleshoot.md) for troubleshooting.
@@ -98,10 +98,10 @@ Việc đổi tên repository thành `skills` vẫn đang chờ; nguồn cài b�
 Cài từ nhánh mặc định vào project Codex bằng skills CLI.
 
 ```sh
-npx skills add thongdn-it/taskrudder --skill taskrudder -a codex
+npx skills add thongdn-it/skills --skill taskrudder -a codex
 ```
 
-Để cố định bản đầu tiên, dùng `thongdn-it/taskrudder@v0.1.0` làm nguồn.
+Để cố định bản đầu tiên, dùng `thongdn-it/skills@v0.1.0` làm nguồn.
 CLI cũng hỗ trợ các host khác. Xem [bảng host](docs/host-matrix.md) để biết kết quả
 và giới hạn đã ghi nhận; xem thêm [hướng dẫn cài đặt](docs/install-and-troubleshoot.md)
 để xử lý lỗi.

@@ -1,5 +1,21 @@
 # Repository migration review
 
+## Execution record
+
+The owner approved the public rename, feature push and PR. The repository is
+now `thongdn-it/skills`. The local origin uses SSH for the renamed repository.
+The historical `v0.1.0` tag remains unchanged. Draft
+[PR #4](https://github.com/thongdn-it/skills/pull/4) targets `develop`.
+
+On 2026-12-21, the old GitHub URL returned HTTP 301 to the new URL, which
+returned HTTP 200. With skills CLI 1.11.0, both old and new sources pinned to
+`v0.1.0` installed TaskRudder into separate temporary Codex projects with
+exit 0. The installed directories compared equal. These checks cover the
+published tag and local installation, with host execution assessed separately.
+Merge, release and marketing publication await separate owner approval.
+
+## Original migration plan
+
 Proposed change: rename the public repository `thongdn-it/taskrudder` to
 `thongdn-it/skills`, update the local origin URL and prepare a review PR from
 `feature/ads-audit-cleanroom-candidate`. Candidate code and review packet:

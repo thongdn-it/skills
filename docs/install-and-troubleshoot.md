@@ -1,9 +1,8 @@
 # Install and troubleshoot TaskRudder
 
 This guide covers the released TaskRudder skill and local Ads Audit candidate.
-The repository rename is pending; use the
-existing `thongdn-it/taskrudder` source until the migration has been completed and
-verified. Installing a skill does not grant tracker permissions or validate output.
+The repository was renamed to `thongdn-it/skills`. The old name redirects to
+the new repository. The default branch still contains the released TaskRudder. Installing a skill does not grant tracker permissions or validate output.
 Review the source and the skills CLI before running commands; the CLI is a separate
 third-party package and needs Node.js, npm and network access.
 
@@ -16,10 +15,10 @@ and host documentation when using another version.
 
 | Host | Command |
 | --- | --- |
-| Codex | `npx skills@1.11.0 add thongdn-it/taskrudder --skill taskrudder -a codex -p --no-config --no-telemetry` |
-| Claude Code | `npx skills@1.11.0 add thongdn-it/taskrudder --skill taskrudder -a claude-code -p --no-config --no-telemetry` |
-| Gemini CLI | `npx skills@1.11.0 add thongdn-it/taskrudder --skill taskrudder -a gemini-cli -p --no-config --no-telemetry` |
-| Antigravity | `npx skills@1.11.0 add thongdn-it/taskrudder --skill taskrudder -a antigravity -p --no-config --no-telemetry` |
+| Codex | `npx skills@1.11.0 add thongdn-it/skills --skill taskrudder -a codex -p --no-config --no-telemetry` |
+| Claude Code | `npx skills@1.11.0 add thongdn-it/skills --skill taskrudder -a claude-code -p --no-config --no-telemetry` |
+| Gemini CLI | `npx skills@1.11.0 add thongdn-it/skills --skill taskrudder -a gemini-cli -p --no-config --no-telemetry` |
+| Antigravity | `npx skills@1.11.0 add thongdn-it/skills --skill taskrudder -a antigravity -p --no-config --no-telemetry` |
 
 Confirm the CLI's prompt and proposed destinations. Run `npx skills@1.11.0 list`
 from that project to inspect installation. The CLI may use a shared project skill
@@ -77,7 +76,7 @@ those separately and preserve any files you need.
 
 | Symptom | Check |
 | --- | --- |
-| Source unavailable or skill not found | Check network, current source and access, then inspect `npx skills@1.11.0 add thongdn-it/taskrudder --list` before retrying. The renamed repository is not yet the verified source. |
+| Source unavailable or skill not found | Check network, current source and access, then inspect `npx skills@1.11.0 add thongdn-it/skills --list` before retrying. The old repository name redirects to the new source. |
 | Host does not see the skill | Check project scope, CLI destinations and `SKILL.md`; reload the host, review its version-specific discovery documentation and repeat a positive/negative prompt test. |
 | `ModuleNotFoundError: jsonschema` | Activate the intended Python environment and install the selected skill's requirements; verify `python --version` and interpreter path. |
 | Jira/Confluence unavailable | Confirm host connector availability, authentication, authorization and task scope. Offline validation cannot prove a remote action succeeded. |
