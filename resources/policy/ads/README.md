@@ -1,5 +1,25 @@
 # Draft advertising policy source records
 
+## EU synthetic review exercise
+
+Run `python tools/evaluate_eu_review_cases.py` and
+`python -m pytest tests/test_eu_review_cases.py` from the repository root.
+The fixture in `eu-review-cases.json` covers territorial scope, controller and
+processor roles, terminal access and exceptions, child consent and DSA platform
+advertising. Each case stipulates facts for one processing activity. Omitted
+or null facts are unknown. False means the scenario explicitly rules out the
+fact. `REVIEW` requests examination of the provision, `UNKNOWN` requires
+more evidence and `NO_TRIGGER_ON_FACTS` applies only to the specific check.
+
+The reviewer must establish the meaning of each fact before using the exercise.
+For example, `eu_offer` and `eu_monitoring` refer to relevant processing
+connected with offering goods or services to people in the EU or monitoring
+their behavior there. `section3_exempt` reflects the applicable DSA Article 19
+exclusion, including its timing conditions. `strictly_necessary` refers to the
+requested service and the applicable ePrivacy exception. A child's national
+consent age requires the relevant Member State's law. The exercise cannot
+establish these facts, resolve national law or certify compliance.
+
 This directory is a research draft. Corresponding records are bundled in Ads Audit
 for review. It is not a complete legal or network-policy database.
 The current records are intentionally `UNVERIFIED`: reading an official source is
