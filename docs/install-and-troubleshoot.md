@@ -34,7 +34,7 @@ as the CLI source and select `--skill ads-audit`. Its scanner requires Python
 3.11+ and the standard library; the optional report renderer needs
 `scripts/requirements.txt`. From the installed skill directory run
 `python3 scripts/audit.py quick-audit --project PROJECT`. Redact paths before
-sharing output. The released source is `https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0`.
+sharing output. The released source is `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0`.
 
 ## Optional Python tools
 
@@ -153,7 +153,7 @@ package and network access to GitHub.
 
 ```sh
 python tools/eval_skill_install.py --ref taskrudder-v0.2.0 --tag-source
-python tools/eval_skill_install.py --ref ads-audit-v1.0.0 --tag-source
+python tools/eval_skill_install.py --ref ads-audit-v1.1.0 --tag-source
 ```
 
 Both tags pointed to the same commit during this check. When future tags

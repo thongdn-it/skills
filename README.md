@@ -39,7 +39,7 @@ corresponding host. Reload the host if needed. See the
 [host compatibility matrix](docs/host-matrix.md) for tested capabilities.
 
 To pin a release, use `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0` or
-`https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0` as the source.
+`https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` as the source.
 
 ### Usage
 
@@ -121,7 +121,7 @@ Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` theo ứng 
 và [bảng tương thích](docs/host-matrix.md) để biết phạm vi đã kiểm thử.
 
 Để cố định phiên bản, dùng `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0` hoặc
-`https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0` làm nguồn cài đặt.
+`https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` làm nguồn cài đặt.
 
 ### Sử dụng
 
