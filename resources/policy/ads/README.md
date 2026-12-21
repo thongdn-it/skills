@@ -35,7 +35,7 @@ unknowns explicit.
    structure only: it cannot verify a URL's authority, source contents, dates,
    review, legal correctness or actual compliance. Integrate only after ADS-03 and
    its privacy review; retest when sources or behavior change. Owner approval of
-   the LAW-01–08 scope is recorded in [owner decisions](../../docs/owner-decisions.md).
+   the LAW-01–08 scope is recorded in [owner decisions](../../../docs/owner-decisions.md).
 
 The example records are a starting point for EU GDPR, Apple ATT, Google AdSense
 and selected Vietnam advertising topics. They do not provide complete coverage of

@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PROTOTYPE = ROOT / "prototypes" / "ads-audit"
+PROTOTYPE = ROOT / "resources" / "prototypes" / "ads-audit"
 sys.path.insert(0, str(PROTOTYPE))
 spec = importlib.util.spec_from_file_location("offline_handoff", PROTOTYPE / "offline_handoff.py")
 handoff = importlib.util.module_from_spec(spec)

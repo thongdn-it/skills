@@ -6,8 +6,8 @@ ID, severity, status, sources, evidence, proposed remediation, test status/detai
 and rollback notes. Try the synthetic example:
 
 ```sh
-python prototypes/ads-audit/render_report.py tests/fixtures/ad-reports/synthetic.json --format json
-python prototypes/ads-audit/render_report.py tests/fixtures/ad-reports/synthetic.json --format markdown
+python resources/prototypes/ads-audit/render_report.py tests/fixtures/ad-reports/synthetic.json --format json
+python resources/prototypes/ads-audit/render_report.py tests/fixtures/ad-reports/synthetic.json --format markdown
 ```
 
 The command prints to standard output and does not write a tracker or modify files.

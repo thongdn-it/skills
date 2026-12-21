@@ -99,9 +99,9 @@ inputs; reconcile adjustments and refunds upstream instead of hiding them.
 Reviewers can run the synthetic examples from the repository root:
 
 ```sh
-python prototypes/ads-audit/revenue_metrics.py tests/fixtures/revenue/synthetic-day.json
-python prototypes/ads-audit/viewport_geometry.py tests/fixtures/viewport/synthetic-mobile.json
-python prototypes/ads-audit/binary_sample_size.py tests/fixtures/experiments/synthetic-assumptions.json
+python resources/prototypes/ads-audit/revenue_metrics.py tests/fixtures/revenue/synthetic-day.json
+python resources/prototypes/ads-audit/viewport_geometry.py tests/fixtures/viewport/synthetic-mobile.json
+python resources/prototypes/ads-audit/binary_sample_size.py tests/fixtures/experiments/synthetic-assumptions.json
 ```
 
 Expected synthetic results: page RPM USD 2.000000 and ad ARPDAU USD 0.060000;

@@ -4,7 +4,7 @@ import struct
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-ASSETS = Path(__file__).resolve().parents[1] / "assets" / "brand-drafts"
+ASSETS = Path(__file__).resolve().parents[1] / "resources" / "brand"
 SVG = "{http://www.w3.org/2000/svg}"
 
 

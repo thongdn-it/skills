@@ -6,7 +6,7 @@ requests, inspect a live app, decide whether a rectangle is really an ad, or mak
 an accessibility, UX or legal determination. Example:
 
 ```sh
-python prototypes/ads-audit/viewport_geometry.py tests/fixtures/viewport/synthetic-mobile.json
+python resources/prototypes/ads-audit/viewport_geometry.py tests/fixtures/viewport/synthetic-mobile.json
 ```
 
 Input is a JSON object with `device` (`desktop_web`, `mobile_web` or `app`), a

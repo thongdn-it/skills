@@ -25,7 +25,7 @@ consent or events as zero or infer a policy PASS.
 ## Example sample-size calculation
 
 ```sh
-python prototypes/ads-audit/binary_sample_size.py tests/fixtures/experiments/synthetic-assumptions.json
+python resources/prototypes/ads-audit/binary_sample_size.py tests/fixtures/experiments/synthetic-assumptions.json
 ```
 
 The example assumes baseline task completion 0.80, variant 0.82, two-sided alpha

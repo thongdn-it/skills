@@ -32,7 +32,7 @@ Re-export using a reviewed `playwright-core@1.66.1` in a disposable directory:
 ```sh
 PLAYWRIGHT_MODULE=/tmp/dev-539-browser/node_modules/playwright-core \
 CHROME_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' \
-node assets/brand-drafts/export.cjs
+node resources/brand/export.cjs
 ```
 
 Actual fonts and rendering can vary across machines. Reinspect outputs after export.

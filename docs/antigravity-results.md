@@ -79,7 +79,7 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 | **DEV-506** (`QA-01`..`QA-06`) | Multi-platform & host integration | Python unit/regression tests (`261 passed`), sandbox patch & re-audit | **PARTIAL / NOT RUN** | `codex`, `claude`, `gemini`, `agy` CLIs unavailable; Antigravity `ads-audit` live activation not run; live TVT.Technology / Ngày Việt / QRKit test-ad runs not run; live Jira write not run. |
 | **DEV-507** (`LAW-01`..`LAW-08`) | Law & ad network policy | `validate_policy_rules.py` structural check passed | **NOT RUN** (legal/expert review) | Qualified legal/policy expert verification required for VN, EU, UK/CH, US, Store, Network, Affiliate rules (`LAW-01`..`LAW-08`). |
 | **DEV-508** (`UX-01`..`UX-03`, `REV-01`..`REV-03`) | UX guardrails & revenue | `revenue_metrics.py` & `viewport_geometry.py` synthetic tests passed | **PARTIAL** | Live rendered placements, consent toggle, slow/offline, no-fill with test ads not run. |
-| **DEV-509** (`MKT-01`..`MKT-03`) | Brand & distribution drafts | Brand assets & bilingual channel drafts present in `assets/`, `marketing-drafts/` | **NOT RUN** (approval & posting) | Owner review and separate approval before public posting. |
+| **DEV-509** (`MKT-01`..`MKT-03`) | Brand & distribution drafts | Brand assets & bilingual channel drafts present in `assets/`, `resources/marketing/` | **NOT RUN** (approval & posting) | Owner review and separate approval before public posting. |
 | **DEV-510** (`REL-01`..`REL-05`) | Docs, CI & release | Local CI equivalents (`pytest`, `ruff`, `validate_skills`), packaging, `plan_skill_release.py` passed | **PARTIAL / NOT RUN** | Remote GitHub Actions CI on PR, `BUG-01` fix, and separate owner approval for `taskrudder-v0.2.0` / `ads-audit-v1.0.0` release not yet performed. |
 
 ---
@@ -189,10 +189,10 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 
 ### 6.3 Brand Assets & Marketing Drafts Inspection (`DEV-509` / `MKT-01`..`MKT-03`)
 
-- **Monochrome, geometric, minimalist identity (`assets/brand-drafts/`)**:
+- **Monochrome, geometric, minimalist identity (`resources/brand/`)**:
   - `mark.svg`, `favicon.svg`, `icon-taskrudder.svg`, `icon-ads-audit.svg`: Verified `viewBox="0 0 32 32"`, `fill="currentColor"`, `role="img"`, `<title>`, simple geometric vector paths, no external images or extra colors (`tests/test_brand_assets.py` passed).
   - `social-one.png`, `social-two.png`, `social-three.png` (`1280×640`, `< 1 MB`) and `banner-1500x500.png` (`1500×500`, `< 1 MB`): Verified dimensions and file sizes; `README.md` documents `#141414` on `#f6f6f1` palette, draft status, and pending trademark/similarity/font licensing clearance. (**PASS** as draft assets; trademark clearance & GitHub upload remain pending approval).
-- **Marketing drafts (`marketing-drafts/social-posts.md`, `marketing-drafts/tvt-introduction-vi.md`)**:
+- **Marketing drafts (`resources/marketing/social-posts.md`, `resources/marketing/tvt-introduction-vi.md`)**:
   - Verified bilingual drafts (Facebook VI, LinkedIn/X/Reddit/Dev.to EN, TVT.Technology VI intro) are explicitly marked `Not published` / `Chưa đăng`, point to current `https://github.com/thongdn-it/taskrudder` while keeping `https://github.com/thongdn-it/skills` gated behind rename & release approval, disclose that `ads-audit` parity with private original is unverified, and contain zero private/customer data. (**PASS** as drafts; public posting requires separate owner approval).
 
 ### 6.4 Remaining Open / `NOT RUN` Boundaries (`7d3ba28`)
@@ -230,7 +230,7 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 
 ### 7.2 Diff & Cross-Check of Two Policy Copies (`7d3ba28..2d340f9`)
 
-- **Policy copy parity (`diff -ru policy-drafts/ads skills/ads-audit/references/policies`)**: **PASS** — All policy files are byte-for-byte identical across both directories (only `README.md` exists solely in `policy-drafts/ads`, as intended).
+- **Policy copy parity (`diff -ru resources/policy/ads skills/ads-audit/references/policies`)**: **PASS** — All policy files are byte-for-byte identical across both directories (only `README.md` exists solely in `resources/policy/ads`, as intended).
 - **Law 51/2026/QH16 note (`vietnam-review.md` in both copies)**: **PASS (editorial/source record)** — Records Articles 6 and 8 staged commencement (`2027-01-01` for specified Article 6 changes, `2027-03-01` general date), notes Article 23 is not directly amended, links official published text, and explicitly requires checking implementing instruments and applicability with a qualified reviewer. Qualified legal/expert verification (`DEV-507`) remains **NOT RUN**.
 - **Host status (`docs/host-matrix.md`)**: **PASS** — Updates Antigravity independent review reference to `antigravity-results.md` while keeping `No host is marked PASS for activation or sample execution without an actual run` intact.
 

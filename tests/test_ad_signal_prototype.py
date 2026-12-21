@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent / "fixtures/ads-audit"
-SCRIPT = Path(__file__).resolve().parents[1] / "prototypes/ads-audit/scan_signals.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "resources/prototypes/ads-audit/scan_signals.py"
 
 
 def run(path):
