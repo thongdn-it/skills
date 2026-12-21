@@ -54,10 +54,19 @@ def main():
         renderer = root / "ads-audit/scripts/render_report.py"
         example = root / "ads-audit/assets/report-example.json"
         for format_name in ("json", "markdown"):
-            subprocess.run(
+            rendered = subprocess.run(
                 [sys.executable, "-E", "-s", str(renderer), str(example), "--format", format_name],
                 cwd=root, capture_output=True, text=True, check=True,
             )
+            report = json.loads(example.read_text(encoding="utf-8"))
+            if format_name == "json":
+                if json.loads(rendered.stdout) != report:
+                    raise ValueError("Unexpected JSON report")
+            elif not all(
+                marker in rendered.stdout
+                for marker in (report["report_id"], "## Summary", "## Findings")
+            ):
+                raise ValueError("Unexpected Markdown report")
     print("Ads Audit archive and policy copies OK")
 
 
