@@ -10,13 +10,13 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker
-
 SCHEMA = Path(__file__).with_name("report-schema.json")
 MARKDOWN_META = re.compile(r"([\\`*_{}\[\]()#!|~])")
 
 
 def validate(report: object) -> list[str]:
+    from jsonschema import Draft202012Validator, FormatChecker
+
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     errors = []
     for error in Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(report):
@@ -119,6 +119,14 @@ def main() -> int:
             args.report.read_text(encoding="utf-8"), object_pairs_hook=unique_object
         )
         errors = validate(report)
+    except ModuleNotFoundError as error:
+        if error.name != "jsonschema":
+            raise
+        print(
+            "Install dependencies with: python -m pip install -r scripts/requirements.txt",
+            file=sys.stderr,
+        )
+        return 2
     except (OSError, UnicodeError, ValueError):
         print("Could not read report or schema", file=sys.stderr)
         return 2

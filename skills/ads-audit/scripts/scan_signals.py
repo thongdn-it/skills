@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+from source_reader import SourceSkipped, read_source
+
 SKIP_DIRS = {
     ".git",
     ".venv",
@@ -65,7 +67,24 @@ PATTERNS = {
     "consent_hint": re.compile(
         r"(?:\brequestTrackingAuthorization\s*(?:\(|\{)|\brequestConsentInfoUpdate\s*\(|"
         r"\bConsentInformation\b|\bUserMessagingPlatform\b|\bAppTrackingTransparency\b|"
-        r"\bATTrackingManager\b|\bIABTCF_\w+|\b__tcfapi\b|\bgooglefc\b)", re.I
+        r"\bATTrackingManager\b|\bIABTCF_\w+|\b__tcfapi\b|\bgooglefc\b|"
+        r"\bgatherConsent\s*\()", re.I
+    ),
+    "consent_state_hint": re.compile(
+        r"\b(?:canRequestAds|canRenderAds|requestNonPersonalizedAdsOnly|"
+        r"requestNonPersonalizedAds)\b"
+    ),
+    "ad_initialization_hint": re.compile(
+        r"\b(?:initializeAds\s*\(|mobileAds\s*\(\s*\)\s*\.\s*initialize\s*\()"
+    ),
+    "ad_script_hint": re.compile(
+        r"(?:googlesyndication\.com/pagead/|"
+        r"securepubads\.g\.doubleclick\.net/tag/|"
+        r"\b\w+\.src\s*=\s*[\x27\x22\x60]https?://ads\.[a-z0-9.-]+/)", re.I
+    ),
+    "ad_report_hint": re.compile(
+        r"(?:\b(?:submitAdViolationReport|submitAdReport|reportAd)\s*\(|"
+        r"/api/ads/report\b)", re.I
     ),
     "dynamic_flag": re.compile(
         r"\b(?:ads_enabled|ad_enabled|enable_ads|show_ads|adsEnabled|"
@@ -74,6 +93,25 @@ PATTERNS = {
     "remote_config_hint": re.compile(r"\b(?:remoteConfig|FirebaseRemoteConfig)\b"),
     "tier_gate": re.compile(r"\btier\b.*\b(?:free|pro)\b|\b(?:free|pro)\b.*\btier\b", re.I),
 }
+
+
+def without_js_line_comment(line: str) -> str:
+    """Remove a trailing JS line comment while preserving quoted URLs."""
+    quote = None
+    escaped = False
+    for index, char in enumerate(line):
+        if escaped:
+            escaped = False
+        elif quote and char == "\\":
+            escaped = True
+        elif quote:
+            if char == quote:
+                quote = None
+        elif char in ("'", '"', "`"):
+            quote = char
+        elif line[index:index + 2] == "//":
+            return line[:index]
+    return line
 
 
 def scan(root: Path) -> dict:
@@ -102,10 +140,10 @@ def scan(root: Path) -> dict:
                 if path.is_symlink() or not path.resolve().is_relative_to(root):
                     warnings.append(f"Skipped symlink or out-of-root file: {relative}")
                     continue
-                if path.stat().st_size > MAX_FILE_BYTES:
-                    warnings.append(f"Skipped oversized file: {relative}")
-                    continue
-                content = path.read_text(encoding="utf-8")
+                content = read_source(path, MAX_FILE_BYTES)
+            except SourceSkipped as error:
+                warnings.append(f"Skipped {error} file: {relative}")
+                continue
             except (OSError, UnicodeError):
                 warnings.append(f"Could not read file: {relative}")
                 continue
@@ -124,8 +162,16 @@ def scan(root: Path) -> dict:
                     text = text.split("*/", 1)[1].lstrip()
                 if text.startswith(("//", "#", "*", "<!--")):
                     continue
+                report_text = (
+                    without_js_line_comment(text)
+                    if path.suffix.lower() in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
+                    else text
+                )
                 for kind, pattern in PATTERNS.items():
-                    if pattern.search(text):
+                    candidate = (
+                        report_text if kind in {"ad_report_hint", "ad_script_hint"} else text
+                    )
+                    if pattern.search(candidate):
                         signals.append({"kind": kind, "file": relative, "line": number})
     return {
         "schema_version": 1,

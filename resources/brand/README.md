@@ -35,6 +35,9 @@ CHROME_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 node resources/brand/export.cjs
 ```
 
+To regenerate only the light-coloured icons for dark backgrounds, add
+`--dark-icons-only` to the export command.
+
 Actual fonts and rendering can vary across machines. Reinspect outputs after export.
 
 ## Usage
@@ -43,3 +46,26 @@ Use #141414 on #f6f6f1 or reverse the two colours for dark surfaces. Keep the
 mark proportions intact and leave at least one path thickness of space around
 it. Use the standalone favicon at small sizes. Avoid gradients, shadows and
 additional colours. Skill icons share the same single-colour treatment.
+
+## Exported marks
+
+- [Wordmark](wordmark.svg) and [dark-background wordmark](wordmark-dark.svg)
+  are 500 × 96 SVGs with matching PNG exports.
+- [Collection mark](mark.png), [TaskRudder icon](icon-taskrudder.png) and
+  [Ads Audit icon](icon-ads-audit.png) are transparent 512 × 512 PNGs.
+  Their editable vectors are `mark.svg`, `icon-taskrudder.svg` and
+  `icon-ads-audit.svg`. Use the matching `*-dark.png` exports on dark
+  backgrounds. The SVG paths use `currentColor` when embedded inline.
+- The wordmarks use system sans-serif fonts. Verify text rendering after
+  re-exporting on another machine.
+
+To export only the marks, run `node resources/brand/export.cjs --icons-only`
+with the same environment variables shown above. All artwork remains subject
+to owner review and trademark clearance before external use.
+
+## Public-file checks
+
+The repository checker inspects PNG structure and bounded text metadata.
+It reports other ancillary chunks for manual review. This check does not
+establish copyright or trademark clearance. Review asset provenance and
+permissions before publication.

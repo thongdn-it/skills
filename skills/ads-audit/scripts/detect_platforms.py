@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+from source_reader import SourceSkipped, read_source
+
 SKIP_DIRS = {
     ".git",
     ".venv",
@@ -57,10 +59,10 @@ def scan(root: Path) -> dict:
             if path.is_symlink() or not path.resolve().is_relative_to(root):
                 warnings.append(f"Skipped symlink or out-of-root file: {relative}")
                 return None
-            if path.stat().st_size > MAX_FILE_BYTES:
-                warnings.append(f"Skipped oversized file: {relative}")
-                return None
-            return path.read_text(encoding="utf-8")
+            return read_source(path, MAX_FILE_BYTES)
+        except SourceSkipped as error:
+            warnings.append(f"Skipped {error} file: {relative}")
+            return None
         except (OSError, UnicodeError):
             warnings.append(f"Could not read file: {relative}")
             return None

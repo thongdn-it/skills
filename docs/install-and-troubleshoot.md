@@ -1,6 +1,6 @@
 # Install and troubleshoot TaskRudder
 
-This guide covers the released TaskRudder skill and local Ads Audit candidate.
+This guide covers installing TaskRudder and Ads Audit.
 The repository was renamed to `thongdn-it/skills`. The old name redirects to
 the new repository. The default branch still contains the released TaskRudder. Installing a skill does not grant tracker permissions or validate output.
 Review the source and the skills CLI before running commands; the CLI is a separate
@@ -29,13 +29,12 @@ for actual host-version evidence and untested cases. Refer to the
 [CLI documentation](https://github.com/vercel-labs/skills/blob/main/README.md) for
 current syntax, installation scope, lock files and configuration.
 
-To try the local Ads Audit candidate, pass the absolute path to `skills/ads-audit`
+To try a local Ads Audit checkout, pass the absolute path to `skills/ads-audit`
 as the CLI source and select `--skill ads-audit`. Its scanner requires Python
 3.11+ and the standard library; the optional report renderer needs
 `scripts/requirements.txt`. From the installed skill directory run
 `python3 scripts/audit.py quick-audit --project PROJECT`. Redact paths before
-sharing output. The candidate has not been compared with the private original
-or released.
+sharing output. The released source is `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0`.
 
 ## Optional Python tools
 
@@ -110,3 +109,76 @@ file-installation and offline discovery-script check only: it did not test host 
 actual execution, a changed-version upgrade, or global scope. Independently run
 these tests on the candidate and record commit, host versions, expected/actual
 results and redacted evidence before acceptance. See [host-matrix.md](host-matrix.md).
+
+
+## Skill invocation
+
+Use `$ads-audit` in a prompt or `/skills` to browse skills in Codex CLI and
+the IDE extension. Typing `/ads-audit` does not invoke an installed skill in Codex. In
+Antigravity, type `/ads-audit` and select the skill from the menu. If it
+was just installed, start a new conversation and check
+`~/.gemini/config/skills/ads-audit/SKILL.md` or
+`~/.agents/skills/ads-audit/SKILL.md`.
+Antigravity's global skill directory is `~/.gemini/config/skills/`. Check that
+the file is readable and its frontmatter does not set
+`disable-slash-command: true`, which hides the skill from the slash menu.
+The [Antigravity skills guide](https://antigravity.google/docs/skills/) describes
+the supported locations. If the file is present, reload Antigravity and open a
+new conversation. You can also ask the agent to use Ads Audit by name.
+In ChatGPT, type `@` to select an available skill. Reload the host after
+installation if it has not refreshed its skill list.
+
+Trong Codex, dùng `$ads-audit` hoặc mở `/skills` để chọn kỹ năng. Trong
+Antigravity, gõ `/ads-audit` và chọn kỹ năng trong menu. Nếu chưa thấy, hãy
+mở cuộc trò chuyện mới, kiểm tra đường dẫn ở trên và tải lại ứng dụng.
+Tùy chọn `disable-slash-command: true` trong `SKILL.md` sẽ ẩn lệnh khỏi menu.
+
+For a project installation, check `.agents/skills/ads-audit/SKILL.md` in the
+project. For a user installation, check `~/.agents/skills/ads-audit/SKILL.md`.
+The frontmatter name must be `ads-audit`. Codex CLI discovery can be checked
+without a model turn using `python3 tools/eval_codex_discovery.py --skill ads-audit`
+from this repository. This isolated check does not prove that every UI picker
+has refreshed.
+
+## Verify release-tag installation
+
+Use a GitHub tree URL for a release tag. The shorthand `owner/repo@name` can
+select a skill and does not reliably pin a Git ref in the skills CLI.
+
+On 2026-12-21, skills CLI 1.11.0 installed both published tag URLs into
+isolated project and global homes. Installed files matched the tagged Git
+blobs byte for byte. The checks also covered separate installs and update
+checks. Reproduce with a local checkout containing the tags, a cached CLI
+package and network access to GitHub.
+
+```sh
+python tools/eval_skill_install.py --ref taskrudder-v0.2.0 --tag-source
+python tools/eval_skill_install.py --ref ads-audit-v1.1.0 --tag-source
+```
+
+Both tags pointed to the same commit during this check. When future tags
+diverge, compare each skill against its own release tag.
+
+Hai tag khi kiểm tra cùng trỏ tới một commit chứa cả hai skill. Khi các tag
+khác nhau, đối chiếu từng skill với tag phát hành tương ứng.
+
+### Host sign-in and activation
+
+If Claude Code lists the skill but cannot run a prompt, check
+`claude auth status` and the account's Claude Code entitlement. A browser
+session on Claude.ai may still show a plan selection screen. See the
+[setup guide](https://code.claude.com/docs/en/setup) for supported accounts.
+
+Google ended Gemini CLI serving for individual free and Google AI Pro/Ultra
+accounts on June 18, 2026. Check the
+[service announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
+for enterprise and API access options. Antigravity has its own skill picker.
+A successful local skill listing does not verify model access.
+
+### Đăng nhập và kích hoạt
+
+Kiểm tra `claude auth status` và quyền sử dụng Claude Code. Phiên Claude.ai
+có thể vẫn yêu cầu chọn gói khi đăng nhập CLI. Google đã ngừng phục vụ
+Gemini CLI cho tài khoản cá nhân miễn phí và Google AI Pro/Ultra từ
+18/06/2026. Xem các liên kết chính thức ở trên để biết lựa chọn hỗ trợ.
+Trong Antigravity, chọn skill từ menu sau khi gõ `/ads-audit`.

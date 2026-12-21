@@ -23,11 +23,16 @@ def git(*args: str) -> bytes:
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
-def run(repo: str, ref: str) -> dict:
+def run(repo: str, ref: str, tag_source: bool = False) -> dict:
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("Expected owner/repository")
-    sha = git("rev-parse", "--verify", f"{ref}^{{commit}}").decode().strip()
-    url = f"https://github.com/{repo}/tree/{sha}/skills"
+    if tag_source and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", ref):
+        raise ValueError("Expected a simple tag name")
+    target = f"refs/tags/{ref}" if tag_source else ref
+    sha = git("rev-parse", "--verify", f"{target}^{{commit}}").decode().strip()
+    url = f"https://github.com/{repo}/tree/{ref}" if tag_source else (
+        f"https://github.com/{repo}/tree/{sha}/skills"
+    )
     cache = os.path.expanduser("~/.npm")
     results = []
     with tempfile.TemporaryDirectory(prefix="skills-install-matrix-") as tmp:
@@ -86,8 +91,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default="thongdn-it/skills")
     parser.add_argument("--ref", default="HEAD", help="Locally available commit already on GitHub")
+    parser.add_argument("--tag-source", action="store_true", help="Install from the named tag URL")
     args = parser.parse_args()
-    print(json.dumps(run(args.repo, args.ref), indent=2))
+    print(json.dumps(run(args.repo, args.ref, args.tag_source), indent=2))
 
 
 if __name__ == "__main__":

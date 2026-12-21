@@ -18,5 +18,5 @@ current policies with appropriate reviewers. No production changes are included.
 ## Install
 
 ```sh
-npx skills add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex
 ```

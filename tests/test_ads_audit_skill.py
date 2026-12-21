@@ -64,6 +64,46 @@ class AdsAuditSkillTests(unittest.TestCase):
             self.assertTrue({"network_sdk", "consent_hint", "dynamic_flag",
                              "mediation_adapter"}.issubset(kinds))
 
+    def test_ad_report_hints_do_not_claim_delivery(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "banner.tsx").write_text(
+                "await submitAdViolationReport(payload);\n"
+                "fetch('/api/ads/report', options);\n"
+                "// reportAd(payload);\n"
+                "const status = 'success'; // reportAd(payload);\n"
+                "fetch('https://example.invalid/api/ads/report', options); // reportAd();\n"
+            )
+            report = self.call("quick-audit", "--project", root)
+            hints = [h for h in report["hints"] if h["kind"] == "ad_report_hint"]
+            self.assertEqual({h["line"] for h in hints}, {1, 2, 5})
+            self.assertEqual(report["assessment"], "INCOMPLETE")
+            self.assertEqual(report["compliance"], "UNKNOWN")
+
+    def test_report_hint_js_extensions_and_quoted_comments(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            lines = [
+                "fetch('https://example.invalid/ok'); // reportAd();",
+                'fetch("https://example.invalid/ok"); // reportAd();',
+                "fetch(`https://example.invalid/ok`); // reportAd();",
+                r"""const label = "escaped \" quote"; // reportAd();""",
+                "fetch('https://example.invalid/api/ads/report'); // reportAd();",
+                'fetch("https://example.invalid/api/ads/report");',
+                "fetch(`https://example.invalid/api/ads/report`);",
+            ]
+            extensions = ("js", "jsx", "ts", "tsx", "mjs", "cjs")
+            for extension in extensions:
+                (root / f"banner.{extension}").write_text("\n".join(lines))
+            report = self.call("quick-audit", "--project", root)
+            hints = [h for h in report["hints"] if h["kind"] == "ad_report_hint"]
+            for extension in extensions:
+                with self.subTest(extension=extension):
+                    self.assertEqual(
+                        {h["line"] for h in hints if h["file"] == f"banner.{extension}"},
+                        {5, 6, 7},
+                    )
+
     def test_web_manifest_without_start_url(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -75,6 +115,29 @@ class AdsAuditSkillTests(unittest.TestCase):
             (root / "manifest.json").write_text(json.dumps({"name": "Extension", "display": []}))
             report = self.call("quick-audit", "--project", root)
             self.assertNotIn("PWA", {p["framework"] for p in report["platforms"]})
+
+    def test_consent_and_script_lifecycle_hints_are_only_leads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "app.ts").write_text(
+                "const allowed = consent.canRequestAds;\n"
+                "await consent.gatherConsent();\n"
+                "await mobileAds().initialize();\n"
+                "const render = canRenderAds;\n"
+                "const options = {requestNonPersonalizedAdsOnly: true};\n"
+                "const src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';\n"
+                "// initializeAds();\n"
+            )
+            report = self.call("quick-audit", "--project", root)
+            by_kind = {}
+            for hint in report["hints"]:
+                by_kind.setdefault(hint["kind"], set()).add(hint["line"])
+            self.assertEqual(by_kind["consent_state_hint"], {1, 4, 5})
+            self.assertIn(2, by_kind["consent_hint"])
+            self.assertEqual(by_kind["ad_initialization_hint"], {3})
+            self.assertEqual(by_kind["ad_script_hint"], {6})
+            self.assertEqual(report["compliance"], "UNKNOWN")
+            self.assertFalse(report["release_approved"])
 
 
 if __name__ == "__main__":

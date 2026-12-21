@@ -1,5 +1,9 @@
 # Platform detection prototype
 
+These historical prototypes are retained for reference. The distributable
+implementation and current usage instructions live in `skills/ads-audit/`.
+Prototype behavior may differ from the packaged skill.
+
 This is a standalone, read-only prototype, not the original Ads Audit skill and
 not a release artifact. Run it with Python 3.11+:
 
@@ -27,8 +31,8 @@ compiled, shipped or running application.
 
 Synthetic tests cover React, Next.js, Vue, Nuxt, PWA, Flutter, React Native, Expo,
 Android and iOS manifest hints. They do not prove detection for every version or
-project structure. Integrate only after obtaining the original Ads Audit skill and
-reviewing compatibility, privacy, behavior and the full acceptance criteria.
+project structure. Review compatibility, privacy, behavior and acceptance criteria
+before reusing any prototype code.
 
 ## Static ad-signal prototype
 
@@ -48,9 +52,7 @@ review the real code privately. A missing hit is not proof of absence.
 
 The synthetic answer key covers a small set of static cases, including a clean
 negative control and a consent call. Exact matching on that set is useful regression
-evidence only; it does not estimate accuracy on real projects or other SDKs. The
-original personal Ads Audit skill remains unavailable, so the prototype is not yet
-integrated or independently tested.
+evidence only; it does not estimate accuracy on real projects or other SDKs.
 
 Run `python resources/prototypes/ads-audit/evaluate_signals.py` to compare the prototype with
 the curated fixture answer key and report true positives, false positives and false
