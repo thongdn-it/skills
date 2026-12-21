@@ -25,24 +25,30 @@ Nếu cần Ads Audit, cài riêng:
 npx skills@1.11.0 add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex -p --no-config --no-telemetry
 ```
 
-## Demo Ads Audit với dữ liệu giả
-
-Sau khi cài trong thư mục dự án, chạy ví dụ chỉ đọc sau:
-
-```sh
-demo=$(mktemp -d)
-printf "const adUnitId = 'synthetic';\n" > "$demo/AdSlot.tsx"
-python3 .agents/skills/ads-audit/scripts/audit.py quick-audit --project "$demo"
-```
-
-Kết quả dự kiến có `assessment: INCOMPLETE`, `compliance: UNKNOWN` và
-`external_writes: false`. Một tín hiệu vị trí quảng cáo xuất hiện trong
-`hints`. Ví dụ chưa kiểm tra quảng cáo thực tế.
+## Sử dụng trong Codex
 
 Gõ `$taskrudder` hoặc `$ads-audit` để chọn kỹ năng trong Codex. Dùng
 `/skills` để xem danh sách. Ví dụ với TaskRudder, hãy yêu cầu lập báo cáo
 sprint từ 5 việc đã lên kế hoạch, 3 đã nghiệm thu, 1 bị chặn và 1 đang làm.
 Chỉ dùng số liệu giả này và nêu bước tiếp theo.
+
+## Demo Ads Audit với dữ liệu giả
+
+Sau khi cài trong thư mục dự án, chạy ví dụ chỉ đọc sau:
+
+```sh
+(
+  set -eu
+  demo=$(mktemp -d)
+  trap 'rm -f -- "$demo/AdSlot.tsx"; rmdir -- "$demo"' EXIT
+  printf "const adUnitId = 'synthetic';\n" > "$demo/AdSlot.tsx"
+  python3 .agents/skills/ads-audit/scripts/audit.py quick-audit --project "$demo"
+)
+```
+
+Kết quả dự kiến có `assessment: INCOMPLETE`, `compliance: UNKNOWN` và
+`external_writes: false`. Một tín hiệu vị trí quảng cáo xuất hiện trong
+`hints`. Ví dụ chưa kiểm tra quảng cáo thực tế.
 
 ## Những điều đã được kiểm chứng
 
