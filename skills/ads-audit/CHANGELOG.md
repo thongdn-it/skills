@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Calculate realized LTV only for explicitly complete observed cohorts.
+- Clarify Codex skill selection and discovery troubleshooting.
+
 ## 1.0.0
 
 - Release the owner-approved Ads Audit implementation with eight review modes,

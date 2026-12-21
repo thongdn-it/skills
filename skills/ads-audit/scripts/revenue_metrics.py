@@ -22,8 +22,8 @@ COUNT_FIELDS = {
     "cohort_users",
     "cohort_observed_days",
 }
-MONEY_FIELDS = {"ad_revenue", "affiliate_revenue", "cohort_revenue"}
-FIELDS = COUNT_FIELDS | MONEY_FIELDS | {"period_type"}
+MONEY_FIELDS = {"ad_revenue", "affiliate_revenue", "cohort_revenue", "cohort_net_revenue"}
+FIELDS = COUNT_FIELDS | MONEY_FIELDS | {"period_type", "cohort_lifetime_complete"}
 CURRENCY = re.compile(r"[A-Z]{3}\Z")
 MAX_MONEY = Decimal("1000000000000000000")
 
@@ -66,6 +66,10 @@ def parse_input(data: object) -> dict:
     if period is not None and period not in ("day", "other"):
         raise ValueError("period_type must be day, other or null")
     result["period_type"] = period
+    complete = data.get("cohort_lifetime_complete")
+    if complete is not None and type(complete) is not bool:
+        raise ValueError("cohort_lifetime_complete must be boolean or null")
+    result["cohort_lifetime_complete"] = complete
     return result
 
 
@@ -112,6 +116,10 @@ def calculate(data: object) -> dict:
         "observed_cohort_revenue_per_user": monetary("cohort_revenue", "cohort_users")
         if values["cohort_observed_days"] not in (None, 0)
         else {"value": None, "reason": "requires_observed_cohort_window", "currency": None},
+        "realized_ltv": monetary("cohort_net_revenue", "cohort_users")
+        if values["cohort_lifetime_complete"] is True
+        and values["cohort_observed_days"] not in (None, 0)
+        else {"value": None, "reason": "requires_complete_observed_lifetime", "currency": None},
     }
     warnings = []
     for numerator, denominator in (

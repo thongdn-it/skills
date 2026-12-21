@@ -24,6 +24,11 @@ $ads-audit Run quick-audit on this project. Read only, cite files and lines,
 and identify unverified findings. Do not change code.
 ```
 
+In Codex CLI or the IDE extension, type `$` to select the skill or run
+`/skills` to browse available skills. `/ads-audit` is not the skill invocation
+syntax. If the skill is missing, check its `SKILL.md` installation location
+and reload Codex. In ChatGPT, use `@` to select an available skill.
+
 For a full review, specify the product, markets, audience, Free/Pro tiers,
 ad networks and available test evidence. For changes, approve finding IDs,
 allowed paths, branch and exclusions. Ask for a re-audit after the patch.
@@ -85,6 +90,11 @@ Gửi cho tác nhân yêu cầu sau
 $ads-audit Kiểm tra quảng cáo ở chế độ quick-audit. Chỉ đọc mã,
 nêu tệp và dòng, ghi rõ điểm chưa xác minh. Không sửa mã.
 ```
+
+Trong Codex CLI hoặc tiện ích IDE, gõ `$` để chọn skill hoặc dùng `/skills`
+để xem danh sách. Nếu chưa thấy, kiểm tra vị trí `SKILL.md` và tải lại Codex.
+Trong ChatGPT, dùng `@` để chọn skill có sẵn.
+
 
 Với bản kiểm tra đầy đủ, cung cấp thị trường, đối tượng, mạng quảng cáo,
 gói miễn phí hoặc trả phí và bằng chứng thử nghiệm hiện có.

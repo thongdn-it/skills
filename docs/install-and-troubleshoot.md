@@ -29,13 +29,12 @@ for actual host-version evidence and untested cases. Refer to the
 [CLI documentation](https://github.com/vercel-labs/skills/blob/main/README.md) for
 current syntax, installation scope, lock files and configuration.
 
-To try the local Ads Audit candidate, pass the absolute path to `skills/ads-audit`
+To try a local Ads Audit checkout, pass the absolute path to `skills/ads-audit`
 as the CLI source and select `--skill ads-audit`. Its scanner requires Python
 3.11+ and the standard library; the optional report renderer needs
 `scripts/requirements.txt`. From the installed skill directory run
 `python3 scripts/audit.py quick-audit --project PROJECT`. Redact paths before
-sharing output. The candidate has not been compared with the private original
-or released.
+sharing output. The released source is `thongdn-it/skills@ads-audit-v1.0.0`.
 
 ## Optional Python tools
 
@@ -110,3 +109,18 @@ file-installation and offline discovery-script check only: it did not test host 
 actual execution, a changed-version upgrade, or global scope. Independently run
 these tests on the candidate and record commit, host versions, expected/actual
 results and redacted evidence before acceptance. See [host-matrix.md](host-matrix.md).
+
+
+## Skill invocation in Codex
+
+Use `$ads-audit` in a prompt or `/skills` to browse skills in Codex CLI and
+the IDE extension. Typing `/ads-audit` does not invoke an installed skill.
+In ChatGPT, type `@` to select an available skill. Reload the host after
+installation if it has not refreshed its skill list.
+
+For a project installation, check `.agents/skills/ads-audit/SKILL.md` in the
+project. For a user installation, check `~/.agents/skills/ads-audit/SKILL.md`.
+The frontmatter name must be `ads-audit`. Codex CLI discovery can be checked
+without a model turn using `python3 tools/eval_codex_discovery.py --skill ads-audit`
+from this repository. This isolated check does not prove that every UI picker
+has refreshed.
