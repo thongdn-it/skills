@@ -16,8 +16,8 @@ with Jira and Confluence.
 | [Ads Audit](skills/ads-audit/SKILL.md) | Local review candidate for advertising evidence | `--skill ads-audit` |
 
 Ads Audit is a clean implementation candidate. The private original has not been
-located or compared. Its source is local until a release is approved. The repository
-rename to `skills` is pending; the installation source below is the existing repository.
+located or compared. The candidate is available in the review PR and awaits release
+approval. The repository has been renamed to `skills`.
 
 ### Install
 
@@ -91,7 +91,7 @@ làm việc với Jira và Confluence.
 | [Ads Audit](skills/ads-audit/SKILL.md) | Bản nháp rà bằng chứng quảng cáo | `--skill ads-audit` |
 
 Ads Audit là bản triển khai mới, chưa đối chiếu với bản cá nhân gốc và chưa phát hành.
-Việc đổi tên repository thành `skills` vẫn đang chờ; nguồn cài bên dưới là repository hiện có.
+Repository đã đổi tên thành `skills`. Bản nháp Ads Audit đang chờ duyệt phát hành.
 
 ### Cài đặt
 
