@@ -155,3 +155,20 @@ temporary project and home directory.
 
 References include [Claude setup](https://code.claude.com/docs/en/setup)
 and [Gemini skill discovery](https://geminicli.com/docs/cli/skills/).
+
+## Authentication and service availability · 2026-12-21
+
+Claude Code's `claude auth status` reported `loggedIn: false`. The official
+browser sign-in flow recognized the account and displayed “Choose a plan to
+use Claude Code”. No plan was purchased and the login was stopped. Claude.ai
+web login alone does not establish Claude Code access. See the
+[Claude Code setup guide](https://code.claude.com/docs/en/setup) for supported
+account types. Discovery results above remain valid for the tested CLI version;
+authenticated activation remains NOT RUN.
+
+Google announced that on June 18, 2026, Gemini CLI stopped serving individual
+free and Google AI Pro/Ultra requests. Enterprise Code Assist and paid API
+access have separate availability. The earlier local skill listing does not
+prove model access. See the [Google announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
+Antigravity GUI skill execution was tested separately. Its result does not
+establish Gemini CLI activation.

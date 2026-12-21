@@ -161,3 +161,24 @@ diverge, compare each skill against its own release tag.
 
 Hai tag khi kiểm tra cùng trỏ tới một commit chứa cả hai skill. Khi các tag
 khác nhau, đối chiếu từng skill với tag phát hành tương ứng.
+
+### Host sign-in and activation
+
+If Claude Code lists the skill but cannot run a prompt, check
+`claude auth status` and the account's Claude Code entitlement. A browser
+session on Claude.ai may still show a plan selection screen. See the
+[setup guide](https://code.claude.com/docs/en/setup) for supported accounts.
+
+Google ended Gemini CLI serving for individual free and Google AI Pro/Ultra
+accounts on June 18, 2026. Check the
+[service announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
+for enterprise and API access options. Antigravity has its own skill picker.
+A successful local skill listing does not verify model access.
+
+### Đăng nhập và kích hoạt
+
+Kiểm tra `claude auth status` và quyền sử dụng Claude Code. Phiên Claude.ai
+có thể vẫn yêu cầu chọn gói khi đăng nhập CLI. Google đã ngừng phục vụ
+Gemini CLI cho tài khoản cá nhân miễn phí và Google AI Pro/Ultra từ
+18/06/2026. Xem các liên kết chính thức ở trên để biết lựa chọn hỗ trợ.
+Trong Antigravity, chọn skill từ menu sau khi gõ `/ads-audit`.
