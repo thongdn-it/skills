@@ -1,27 +1,53 @@
-# Nháp giới thiệu Thong Dang Skills
+# Nháp cập nhật bài TaskRudder trên TVT.Technology
 
-## Bộ skill cho công việc với AI agent
+Bài hiện tại: https://tvt.technology/post/taskrudder-ai-agent-jira-confluence
 
-Thong Dang Skills cung cấp các skill cài độc lập. TaskRudder hỗ trợ lập kế
-hoạch, bàn giao và báo cáo theo bằng chứng. Ads Audit hỗ trợ rà soát mã tích
-hợp quảng cáo và ghi rõ những điểm cần kiểm tra thực tế.
+Giữ URL bài và tiêu đề hiện tại. Các đoạn dưới đây đề xuất thay phần cài đặt,
+xác minh và liên kết mã nguồn, cùng một đoạn giới thiệu bộ skill. Chưa đăng.
 
-Mã nguồn và hướng dẫn tại https://github.com/thongdn-it/skills
+## Bổ sung sau phần giới thiệu
 
-## Thử trong dự án Codex
+TaskRudder hiện nằm trong Thong Dang Skills, bộ kỹ năng có thể cài riêng
+cho từng tác nhân AI. Bộ này còn có Ads Audit để rà mã tích hợp quảng cáo,
+ghi nhận bằng chứng và xác định những điểm cần kiểm tra trên thiết bị.
+
+## Cài đặt trong Codex
+
+Trong thư mục dự án, cài TaskRudder từ bản phát hành:
 
 ```sh
 npx skills@1.11.0 add thongdn-it/skills@taskrudder-v0.2.0 --skill taskrudder -a codex -p --no-config --no-telemetry
+```
+
+Nếu cần Ads Audit, cài riêng:
+
+```sh
 npx skills@1.11.0 add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex -p --no-config --no-telemetry
 ```
 
-Trong Codex, dùng `$taskrudder` hoặc `$ads-audit` để chọn skill.
-Ví dụ với dữ liệu giả: “Rà soát nhanh mã quảng cáo của dự án, chỉ đọc và
-liệt kê các điểm cần xác minh.” Cài skill không tự cấp quyền truy cập Jira
-hoặc xác nhận tuân thủ chính sách quảng cáo.
+Gõ `$taskrudder` hoặc `$ads-audit` để chọn kỹ năng trong Codex. Dùng
+`/skills` để xem danh sách. Ví dụ với TaskRudder, hãy yêu cầu lập báo cáo
+sprint từ 5 việc đã lên kế hoạch, 3 đã nghiệm thu, 1 bị chặn và 1 đang làm.
+Chỉ dùng số liệu giả này và nêu bước tiếp theo.
+
+## Những điều đã được kiểm chứng
+
+Các bản phát hành đã được kiểm tra cài riêng và cài chung. Codex đã nhận diện
+cả hai skill trong project thử. Kết quả chạy phụ thuộc phiên bản host và công
+cụ sẵn có. Jira hoặc Confluence cần connector và quyền phù hợp. Chính sách
+riêng của workspace nên lưu ngoài Git tại
+`.taskrudder/workspace.toml`.
+
+## Mã nguồn và hướng dẫn
+
+[Thong Dang Skills](https://github.com/thongdn-it/skills) có hướng dẫn cài
+đặt và mã nguồn cho cả hai skill. Xem
+[TaskRudder 0.2.0](https://github.com/thongdn-it/skills/releases/tag/taskrudder-v0.2.0)
+và [Ads Audit 1.0.0](https://github.com/thongdn-it/skills/releases/tag/ads-audit-v1.0.0)
+để biết chi tiết từng bản.
 
 ## Ghi chú biên tập
 
-Đây là bản nháp giới thiệu. Chưa đối chiếu bài TaskRudder hiện có trên
-TVT.Technology. Cần đọc bài gốc, giữ các liên kết còn phù hợp và xin duyệt
-đăng riêng. Chỉ dùng hình và dữ liệu đã được phép chia sẻ.
+Đã đối chiếu bài hiện tại ngày 2026-12-21. Giữ phần hỏi đáp và nội dung còn
+phù hợp của bài gốc. Cần chủ dự án duyệt bản cập nhật và hình ảnh trước khi
+đăng. Chỉ dùng dữ liệu giả trong demo.
