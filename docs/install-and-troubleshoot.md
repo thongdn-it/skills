@@ -119,8 +119,19 @@ Antigravity, type `/ads-audit` and select the skill from the menu. If it
 was just installed, start a new conversation and check
 `~/.gemini/config/skills/ads-audit/SKILL.md` or
 `~/.agents/skills/ads-audit/SKILL.md`.
+Antigravity's global skill directory is `~/.gemini/config/skills/`. Check that
+the file is readable and its frontmatter does not set
+`disable-slash-command: true`, which hides the skill from the slash menu.
+The [Antigravity skills guide](https://antigravity.google/docs/skills/) describes
+the supported locations. If the file is present, reload Antigravity and open a
+new conversation. You can also ask the agent to use Ads Audit by name.
 In ChatGPT, type `@` to select an available skill. Reload the host after
 installation if it has not refreshed its skill list.
+
+Trong Codex, dùng `$ads-audit` hoặc mở `/skills` để chọn kỹ năng. Trong
+Antigravity, gõ `/ads-audit` và chọn kỹ năng trong menu. Nếu chưa thấy, hãy
+mở cuộc trò chuyện mới, kiểm tra đường dẫn ở trên và tải lại ứng dụng.
+Tùy chọn `disable-slash-command: true` trong `SKILL.md` sẽ ẩn lệnh khỏi menu.
 
 For a project installation, check `.agents/skills/ads-audit/SKILL.md` in the
 project. For a user installation, check `~/.agents/skills/ads-audit/SKILL.md`.
