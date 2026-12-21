@@ -13,10 +13,11 @@ with Jira and Confluence.
 | Skill | Purpose | Install selection |
 | --- | --- | --- |
 | [TaskRudder](skills/taskrudder/SKILL.md) | Planning, delivery, handoffs and reporting | `--skill taskrudder` |
+| [Ads Audit](skills/ads-audit/SKILL.md) | Local review candidate for advertising evidence | `--skill ads-audit` |
 
-This checkout currently contains one installable skill. The Ads Audit work under
-`prototypes/` is experimental and is not an installable skill. The repository rename
-to `skills` is pending; the installation source below is the existing repository.
+Ads Audit is a clean implementation candidate. The private original has not been
+located or compared. Its source is local until a release is approved. The repository
+rename to `skills` is pending; the installation source below is the existing repository.
 
 ### Install
 
@@ -87,10 +88,10 @@ làm việc với Jira và Confluence.
 | Skill | Mục đích | Lựa chọn khi cài |
 | --- | --- | --- |
 | [TaskRudder](skills/taskrudder/SKILL.md) | Lập kế hoạch, delivery, bàn giao và báo cáo | `--skill taskrudder` |
+| [Ads Audit](skills/ads-audit/SKILL.md) | Bản nháp rà bằng chứng quảng cáo | `--skill ads-audit` |
 
-Checkout này hiện có một skill cài được. Phần Ads Audit trong `prototypes/` chỉ là
-thử nghiệm, chưa phải skill cài được. Việc đổi tên repository thành `skills` vẫn
-đang chờ; nguồn cài bên dưới là repository hiện có.
+Ads Audit là bản triển khai mới, chưa đối chiếu với bản cá nhân gốc và chưa phát hành.
+Việc đổi tên repository thành `skills` vẫn đang chờ; nguồn cài bên dưới là repository hiện có.
 
 ### Cài đặt
 

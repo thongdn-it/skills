@@ -4,10 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       skill:
-        description: Skill to validate (more skills require their own checks)
+        description: Skill to validate
         type: choice
         options:
           - taskrudder
+          - ads-audit
         required: true
       candidate_version:
         description: Proposed semantic version, without the v prefix
@@ -35,9 +36,15 @@ jobs:
           python -m pytest -q
           ruff check .
       - name: Build and smoke-test candidate
+        env:
+          SKILL: ${{ inputs.skill }}
         run: |
-          python tools/package_skill.py --output dist/taskrudder.zip
-          python tools/smoke_package.py dist/taskrudder.zip
+          python tools/package_skill.py --skill "$SKILL" --output "dist/$SKILL.zip"
+          if [ "$SKILL" = taskrudder ]; then
+            python tools/smoke_package.py dist/taskrudder.zip
+          else
+            python tools/check_ads_package.py dist/ads-audit.zip
+          fi
       - name: Verify missing release evidence is rejected
         shell: bash
         run: |

@@ -1,7 +1,7 @@
 # Install and troubleshoot TaskRudder
 
-This guide covers the currently available TaskRudder skill. Ads Audit prototypes in
-this checkout are not installable skills. The repository rename is pending; use the
+This guide covers the released TaskRudder skill and local Ads Audit candidate.
+The repository rename is pending; use the
 existing `thongdn-it/taskrudder` source until the migration has been completed and
 verified. Installing a skill does not grant tracker permissions or validate output.
 Review the source and the skills CLI before running commands; the CLI is a separate
@@ -29,6 +29,14 @@ relevant prompt and an unrelated control prompt. Consult the [host matrix](host-
 for actual host-version evidence and untested cases. Refer to the
 [CLI documentation](https://github.com/vercel-labs/skills/blob/main/README.md) for
 current syntax, installation scope, lock files and configuration.
+
+To try the local Ads Audit candidate, pass the absolute path to `skills/ads-audit`
+as the CLI source and select `--skill ads-audit`. Its scanner requires Python
+3.11+ and the standard library; the optional report renderer needs
+`scripts/requirements.txt`. From the installed skill directory run
+`python3 scripts/audit.py quick-audit --project PROJECT`. Redact paths before
+sharing output. The candidate has not been compared with the private original
+or released.
 
 ## Optional Python tools
 
