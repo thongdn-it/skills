@@ -33,6 +33,12 @@ def main():
                     raise ValueError("Unsafe archive entry")
             if archive.testzip() is not None:
                 raise ValueError("Corrupt archive")
+            for name in FILES:
+                member = f"ads-audit/references/policies/{name}"
+                if member not in archive.namelist():
+                    raise ValueError(f"Missing archived policy: {name}")
+                if archive.read(member) != (POLICIES / name).read_bytes():
+                    raise ValueError(f"Archived policy differs: {name}")
             archive.extractall(root)
         project = root / "project"
         project.mkdir()

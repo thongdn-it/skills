@@ -83,17 +83,24 @@ that require separate applicability review. Do not report coverage or PASS for
 any jurisdiction, host, user or application on the basis of these drafts.
 
 See [store-review.md](store-review.md) for a source-linked Apple/Google Play
-review checklist and an explicitly unexecuted runtime test protocol.
+review checklist. Operational device evidence still requires authorized tests.
 
-See [network-review.md](network-review.md) for a source-linked network-specific
-review and an unexecuted category and fallback test plan.
+See [network-review.md](network-review.md) for network-specific review. Run
+`python tools/evaluate_network_review_cases.py` to exercise the synthetic
+network, category and branch matrix. Real account settings and delivery remain
+unverified.
 
 See [affiliate-review.md](affiliate-review.md) for separate regulatory and
-program-source review and an unexecuted synthetic campaign test plan.
+program-source review. The browser exercise above uses synthetic offers.
 
-See [eu-review.md](eu-review.md) for EU scope questions and unexecuted
-applicability cases; national implementation needs separate review.
+See [vietnam-review.md](vietnam-review.md) for Vietnam scope and role questions.
+Run `python tools/evaluate_vietnam_review_cases.py` for stipulated cases.
+After `npm ci` and `npx playwright-core install chromium`, run
+`npm run test:vietnam` for the local desktop and mobile browser exercise.
+Operational responses and legal applicability require separate review.
 
-See [us-review.md](us-review.md) for US federal, California and Colorado
-scope questions, and [uk-ch-review.md](uk-ch-review.md) for separate UK and
-Swiss review and network CMP questions. Remaining jurisdictions are unverified.
+See [eu-review.md](eu-review.md) for EU scope questions and the evaluator above.
+National implementation needs separate review. See [us-review.md](us-review.md)
+for US federal, California and Colorado scope questions, and
+[uk-ch-review.md](uk-ch-review.md) for separate UK and Swiss review and network
+CMP questions. Remaining jurisdictions are unverified.
