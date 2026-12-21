@@ -22,8 +22,12 @@ not prove legal compliance, and static code alone cannot verify runtime ad behav
   rely solely on the earlier Decree 13/2023/ND-CP without checking current status.
 - [Law 51/2026/QH16](https://vanban.chinhphu.vn/?docid=220664&pageid=27160)
   is listed as effective 2027-03-01 and amends several laws including advertising.
-  Its precise impact on these rules is **not yet assessed**. Recheck applicable
-  amendments, transitional provisions and current text at the time of each audit.
+  Article 6 changes broadcasting, licensing and outdoor-advertising provisions.
+  Article 8 provides staged commencement, including specified Article 6 changes
+  on 2027-01-01 and the general date of 2027-03-01. The text reviewed does not
+  amend Article 23 directly. Check implementing instruments and applicability
+  with a qualified reviewer before relying on this reading. See the
+  [published text, Articles 6 and 8](https://baocaotaichinh.vn/tintuc/loadfile?file=22438068luat-so-51_2026-qh16.pdf).
 
 ## Proposed synthetic cases
 

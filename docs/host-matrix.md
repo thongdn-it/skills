@@ -47,13 +47,13 @@ Gemini CLI and Antigravity selected. Its list, current-version update check and
 removal completed; see [installation guide](install-and-troubleshoot.md). These are
 installer results, not evidence that those hosts loaded or activated the skill.
 Claude Code and Gemini CLI executables were not found on PATH in this session;
-Antigravity independent review is pending. No host is marked PASS for activation
+Antigravity independent review has since completed; see [results](antigravity-results.md). No host is marked PASS for activation
 or sample execution without an actual run. Record host/version, exact candidate,
 prompt, expected/actual output and redacted evidence for every remaining test.
 
 Kết quả trên chỉ chứng minh discovery của TaskRudder trong Codex và thao tác cài
 file bằng CLI; chưa chứng minh host tự chọn hoặc chạy skill. Bản Ads Audit gốc và
-kiểm thử độc lập Antigravity vẫn đang chờ.
+kết quả kiểm thử độc lập Antigravity có trong [báo cáo](antigravity-results.md).
 
 ## Conditional UI fallback / Phương án UI có điều kiện
 
