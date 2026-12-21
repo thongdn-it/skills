@@ -22,6 +22,11 @@ Python tools for use within a project.
 
 [Brand assets](resources/brand/README.md) include the logo, skill icons and social previews.
 
+### Frontend Engineering
+
+The [Frontend Engineering skills](docs/frontend/README.md) cover React, Next.js,
+UI, testing, review, CI, previews and containers. Install each skill by name.
+
 ### Installation
 
 Install Node.js with `npx`, then run these commands from your project directory.
@@ -104,6 +109,11 @@ Python tùy chọn để sử dụng trong dự án.
 | --- | --- | --- |
 | **TaskRudder** | Lập kế hoạch, theo dõi tiến độ, phối hợp bàn giao giữa con người và AI, kiểm tra chất lượng và soạn báo cáo Jira hoặc Confluence. | [Bắt đầu nhanh](skills/taskrudder/references/quickstart.md) · [Hướng dẫn kỹ năng](skills/taskrudder/SKILL.md) |
 | **Ads Audit** | Rà soát bộ công cụ quảng cáo, sự đồng ý của người dùng, vị trí hiển thị, trải nghiệm, doanh thu và bằng chứng chính sách. Hỗ trợ lập phương án và kiểm tra lại. | [Hướng dẫn sử dụng](skills/ads-audit/README.md) · [Hướng dẫn kỹ năng](skills/ads-audit/SKILL.md) |
+
+### Frontend Engineering
+
+[Bộ skill Frontend Engineering](docs/frontend/README.md) hỗ trợ React, Next.js,
+UI, kiểm thử, review, CI, preview và container. Cài riêng theo tên skill.
 
 ### Cài đặt
 

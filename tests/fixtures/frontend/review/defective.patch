@@ -1,0 +1,11 @@
+--- a/shared/FilterPanel.tsx
++++ b/shared/FilterPanel.tsx
+@@ -15,7 +15,7 @@
+     let current = true;
+     setState({ kind: 'loading' });
+     fetchItems(query, controller.signal).then(
+-      items => { if (current) setState({ kind: 'ready', items }); },
++      items => { setState({ kind: 'ready', items }); },
+       () => { if (current) setState({ kind: 'error' }); },
+     );
+     return () => { current = false; controller.abort(); };
