@@ -65,7 +65,7 @@ for an observed and appropriately reviewed case, FAIL for a supported mismatch,
 UNKNOWN for insufficient evidence and NOT RUN when not executed. A test result is
 not a whole-campaign legal conclusion. The source repository includes
 `tools/check_affiliate_fixture.cjs` for a browser exercise using fictional
-desktop and mobile cards, commission events and intercepted destinations.
+desktop and mobile cards, commission events and loopback destinations.
 It checks visibility, a hidden disclosure, price and claim evidence, a reversed
 commission and a mismatched redirect. It does not assess actual campaigns,
 contract terms or legal sufficiency. Real campaign evidence and owner acceptance

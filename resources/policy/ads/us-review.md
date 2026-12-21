@@ -18,6 +18,29 @@ state statutes and regulators before claiming US coverage. Review effective
 dates and amendments again before use. None of these sources establishes
 applicability to a specific product by itself.
 
+The [COPPA final rule](https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule)
+was effective June 23, 2025, with an April 22, 2026 compliance date except for
+the provisions identified in its dates section. Check the actual audience,
+collection and disclosure facts and the rule's exceptions.
+
+California's [2026 regulations](https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf)
+include opt-out signal and request handling in sections 7025–7026. The
+[December 2026 OOPS proposal](https://cppa.ca.gov/regulations/oops.html)
+remains proposed as of the review date. Track the rulemaking before treating
+its changes as effective. The [Colorado minors amendment](https://www.leg.colorado.gov/bills/SB24-041)
+has an October 1, 2025 effective date. Review its separate scope, heightened
+risk, consent and assessment provisions, including where general volume
+thresholds do not resolve applicability.
+
+States not reviewed in this checklist are Alabama, Alaska, Arizona, Arkansas,
+Connecticut, Delaware, Florida, Georgia, Hawaii, Idaho, Illinois, Indiana, Iowa,
+Kansas, Kentucky, Louisiana, Maine, Maryland, Massachusetts, Michigan,
+Minnesota, Mississippi, Missouri, Montana, Nebraska, Nevada, New Hampshire,
+New Jersey, New Mexico, New York, North Carolina, North Dakota, Ohio,
+Oklahoma, Oregon, Pennsylvania, Rhode Island, South Carolina, South Dakota,
+Tennessee, Texas, Utah, Vermont, Virginia, Washington, West Virginia,
+Wisconsin and Wyoming. DC and US territories also require separate review.
+
 ## Synthetic checks (not executed)
 
 For a fictional publisher above a California threshold, inspect collection

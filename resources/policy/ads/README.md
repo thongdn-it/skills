@@ -31,11 +31,11 @@ data. The fixture rejects contradictory facts.
 
 ## Affiliate browser exercise
 
-From the repository root run `node tools/check_affiliate_fixture.cjs` with
-`playwright-core` available and a Chromium installation. Set
-`PLAYWRIGHT_CORE_PATH` to the installed package directory and
-`CHROME_EXECUTABLE` to the browser executable when needed. The fixture uses
-intercepted fictional URLs and synthetic evidence. It checks desktop and mobile
+From the repository root run `npm ci`, then
+`npx playwright-core install chromium` and `npm run test:affiliate`.
+Set `PLAYWRIGHT_CORE_PATH` and `CHROME_EXECUTABLE` to use an existing
+installation. The fixture uses a loopback server and synthetic evidence.
+It checks desktop and mobile
 disclosure visibility, prices, claims, commission reversal and redirect mismatch.
 The exercise does not visit real offers or establish legal compliance.
 

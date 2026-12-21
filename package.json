@@ -1,0 +1,10 @@
+{
+  "name": "thong-dang-skills-review-tests",
+  "private": true,
+  "scripts": {
+    "test:affiliate": "node tools/check_affiliate_fixture.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  }
+}

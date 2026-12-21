@@ -5,19 +5,24 @@
       "price": "USD 20.00",
       "claim": "Includes 100 pages.",
       "claim_source": "Synthetic product specification",
+      "fees": "Shipping: USD 2.00",
       "valid_through": "2026-12-31",
-      "destination": "https://merchant.test/product"
+      "destination": "/merchant/product"
     },
     "stale": {
       "price": "USD 15.00",
       "claim": "Best in the market.",
       "claim_source": null,
       "valid_through": "2026-11-30"
+    },
+    "hidden": {
+      "destination": "/merchant/sponsored"
     }
   },
   "commission_events": [
-    {"kind": "click", "amount": null, "currency": "USD"},
-    {"kind": "confirmed", "amount": "2.00", "currency": "USD"},
-    {"kind": "reversed", "amount": "-2.00", "currency": "USD"}
-  ]
+    {"offer": "clear", "kind": "click", "amount_minor": null, "currency": "USD", "at": "2026-12-18"},
+    {"offer": "clear", "kind": "confirmed", "amount_minor": 200, "currency": "USD", "at": "2026-12-19"},
+    {"offer": "clear", "kind": "reversed", "amount_minor": -200, "currency": "USD", "at": "2026-12-20"}
+  ],
+  "attribution": {"start": "2026-12-01", "end": "2026-12-31", "window_days": 7}
 }
