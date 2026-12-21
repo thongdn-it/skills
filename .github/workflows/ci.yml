@@ -14,6 +14,7 @@ jobs:
       - run: npm ci
       - run: npx playwright-core install --with-deps chromium
       - run: npm run test:affiliate
+      - run: npm run test:vietnam
   checks:
     runs-on: ubuntu-latest
     strategy:

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic Vietnam advertising review</title>
+<style>
+  body { margin: 16px; font: 16px system-ui; }
+  #content { min-height: 180vh; background: #eee; }
+  #slot { height: 80px; border: 1px solid; }
+  #overlay { position: fixed; inset: 15% 8%; background: white; border: 2px solid; }
+  button, a { margin: 8px; }
+  [hidden] { display: none !important; }
+</style>
+<main id="content"><h1>Example article</h1><div id="slot">Fixed ad slot</div></main>
+<section id="overlay" hidden aria-label="Synthetic ad">
+  <p>Advertisement</p>
+  <button id="close">Close ad</button>
+  <button id="report">Report ad</button>
+  <button id="decline">Decline ad</button>
+  <a id="landing" href="#expected">Example offer</a>
+  <p id="feedback" role="status"></p>
+</section>
+<script>
+  let timer;
+  window.mount = (mode) => {
+    clearTimeout(timer);
+    const overlay = document.querySelector('#overlay');
+    const close = document.querySelector('#close');
+    const feedback = document.querySelector('#feedback');
+    overlay.hidden = false;
+    close.disabled = mode === 'video';
+    feedback.textContent = '';
+    document.querySelector('#landing').href = mode === 'redirect' ? '#unexpected' : '#expected';
+    close.onclick = () => { if (mode !== 'fake') overlay.hidden = true; };
+    document.querySelector('#report').onclick = () => {
+      feedback.textContent = mode === 'no-feedback' ? 'Report received' : 'Report handled and result shown';
+    };
+    document.querySelector('#decline').onclick = () => { overlay.hidden = true; };
+    if (mode === 'video') timer = setTimeout(() => { close.disabled = false; }, 5000);
+  };
+</script>
+</html>

@@ -38,6 +38,7 @@ jobs:
           npm ci
           npx playwright-core install --with-deps chromium
           npm run test:affiliate
+          npm run test:vietnam
       - name: Validate catalog and TaskRudder
         run: |
           python tools/validate_skills.py

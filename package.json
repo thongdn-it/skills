@@ -2,7 +2,8 @@
   "name": "thong-dang-skills-review-tests",
   "private": true,
   "scripts": {
-    "test:affiliate": "node tools/check_affiliate_fixture.cjs"
+    "test:affiliate": "node tools/check_affiliate_fixture.cjs",
+    "test:vietnam": "node tools/check_vietnam_fixture.cjs"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"

@@ -65,3 +65,9 @@ uses reviewer-supplied scope and role facts and cannot establish legal
 applicability or compliance. It does not simulate an actual authority request,
 run a device, or verify an operational response. Collect the evidence above
 and obtain specialist review where needed.
+
+The repository also provides `npm ci`, `npx playwright-core install chromium`
+and `npm run test:vietnam` for a local browser exercise at desktop and mobile
+widths. It checks a fictional fixed slot and overlay, static and video close
+controls, a fake close control, report feedback and destination mismatch using
+a controlled clock. No live ad or authority service is contacted.
