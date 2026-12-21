@@ -24,7 +24,7 @@ taskrudder_core = ["schemas/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["skills/taskrudder/scripts"]
+pythonpath = [".", "skills/taskrudder/scripts"]
 
 [tool.ruff]
 target-version = "py311"

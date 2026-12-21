@@ -3,9 +3,18 @@
 Source check: 2026-12-21. This research checklist is not legal advice, a verified
 rule database, or a finding about an actual product. Establish current consolidated
 law, national implementation, regulator guidance and product facts with a qualified
-reviewer. The UK and Switzerland require separate analysis. The original Ads Audit
-skill is unavailable; nothing here automatically labels a project compliant or
-changes consent settings.
+reviewer. The UK and Switzerland require separate analysis. This guidance does
+not label a project compliant or change consent settings.
+
+The 2026-12-21 source review also consulted the
+[EDPB territorial-scope guidance](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-32018-territorial-scope-gdpr-article-3-version_en),
+[EDPB technical-scope guidance](https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-22023-technical-scope-art-53-eprivacy-directive_en),
+[European Commission guidance on children](https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/legal-grounds-processing-data/are-there-any-specific-safeguards-data-about-children_en)
+and [DSA questions and answers](https://digital-strategy.ec.europa.eu/en/faqs/digital-services-act-questions-and-answers).
+The ePrivacy technical guidance addresses scope and leaves exemptions for
+separate assessment. Check the relevant national implementation.
+Assess DSA Article 2 recipient scope separately from GDPR Article 3. Determine
+controller, joint-controller and processor roles for each processing activity.
 
 ## Questions and sources
 
@@ -23,7 +32,7 @@ protection requirements. Article 26(3) addresses advertisements based on profili
 using GDPR Article 9(1) special categories under its scope. These provisions have
 separate tests; do not conflate profiling, contextual ads, consent and platform role.
 
-## Synthetic applicability cases: NOT RUN
+## Synthetic applicability cases
 
 These cases identify the next review question, not a legal conclusion or a universal
 exception. A reviewer must record exact applicable version, provision, jurisdiction,
@@ -44,4 +53,9 @@ ad request and vendor behavior, role and contractual information, and age or loc
 assumptions without sharing personal identifiers. For each case record NOT RUN,
 UNKNOWN, PASS or FAIL only at the level supported by evidence and independent expert
 review. No actual app, network, legal opinion or user consent flow was tested here.
-Antigravity testing and owner acceptance remain outstanding.
+The repository's `tools/evaluate_eu_review_cases.py` exercises a separate
+synthetic routing fixture for these questions. Its outputs request human review,
+record unknown facts or indicate no trigger in the stipulated scenario.
+They do not establish actual applicability or compliance. The fixture is
+available in `resources/policy/ads/eu-review-cases.json` in the source repository.
+Runtime product tests and owner acceptance remain outstanding.

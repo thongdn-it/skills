@@ -16,3 +16,22 @@ for supplied metrics. Other steps require agent review and evidence. For
 revenue-review use `python3 scripts/audit.py revenue-review --metrics FILE`.
 For policy-update run the source review described in policy.md; no network
 retrieval is performed by the scanner.
+
+
+## Historical revenue inputs
+
+The local revenue calculator accepts monetary amounts as decimal strings with
+a three-letter currency and counts as non-negative integers. Use matching
+periods and populations. Missing values and zero denominators produce explicit
+reasons. JSON objects must not contain duplicate keys. The CLI rejects
+ambiguous inputs before calculating metrics. Currency conversion and
+forecasting are never performed.
+
+For realized LTV, supply `cohort_net_revenue` (amount and currency),
+`cohort_users`, a positive `cohort_observed_days`, and
+`cohort_lifetime_complete: true` only when the entire cohort lifetime has
+actually been observed. The result divides net revenue by the original cohort
+size. A partial observation window yields no realized LTV. The caller must
+verify cohort completeness and net revenue accounting.
+Net cohort revenue may be negative after refunds or costs. Other monetary
+inputs remain non-negative.

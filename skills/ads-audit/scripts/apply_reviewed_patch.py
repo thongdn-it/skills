@@ -12,11 +12,52 @@ import subprocess
 import sys
 from pathlib import Path
 
-from change_scope import Edit, TrustedScope, assess, safe_relative_path
+from change_scope import ID, Edit, TrustedScope, assess, safe_relative_path
 from scan_signals import scan
 
 MAX_PATCH = 1_000_000
 PORTABLE_PATH = re.compile(r"[A-Za-z0-9_./ -]+\Z")
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate scope key")
+        result[key] = value
+    return result
+
+
+def validate_scope(spec):
+    """Reject malformed scope data before converting collections to sets."""
+    if not isinstance(spec, dict):
+        raise ValueError("scope must be an object")
+    for key in ("branch", "base_commit"):
+        if not isinstance(spec.get(key), str) or not spec[key]:
+            raise ValueError("invalid scope revision")
+    for key in ("approved_ids", "excluded_ids"):
+        values = spec.get(key)
+        if not isinstance(values, list) or any(
+            not isinstance(value, str) or not ID.fullmatch(value) for value in values
+        ):
+            raise ValueError("invalid scope IDs")
+        if len(values) != len(set(values)):
+            raise ValueError("duplicate scope IDs")
+    for key in ("approved_pairs", "edits"):
+        values = spec.get(key)
+        if not isinstance(values, list) or not values:
+            raise ValueError("invalid scope pairs")
+        for value in values:
+            if (
+                not isinstance(value, dict)
+                or set(value) != {"finding_id", "path"}
+                or not isinstance(value["finding_id"], str)
+                or not ID.fullmatch(value["finding_id"])
+                or not safe_relative_path(value["path"])
+            ):
+                raise ValueError("invalid scope pair")
+        if len(values) != len({(value["finding_id"], value["path"]) for value in values}):
+            raise ValueError("duplicate scope pairs")
 
 
 def git(root, *args, data=None, check=True):
@@ -28,6 +69,7 @@ def git(root, *args, data=None, check=True):
 
 
 def prepare(root: Path, patch: bytes, spec: dict):
+    validate_scope(spec)
     root = root.resolve()
     if not root.is_dir() or not patch or len(patch) > MAX_PATCH or b"\0" in patch:
         raise ValueError("invalid project or patch")
@@ -87,7 +129,7 @@ def main():
     args = parser.parse_args()
     try:
         patch = args.patch.read_bytes()
-        spec = json.loads(args.scope.read_text(encoding="utf-8"))
+        spec = json.loads(args.scope.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         root, branch, commit, paths = prepare(args.project, patch, spec)
         result = {"branch": branch, "base_commit": commit, "paths": paths, "applied": False}
         if args.apply:

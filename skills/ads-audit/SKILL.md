@@ -5,8 +5,7 @@ description: Audit advertising integration, consent, placements, user experience
 
 # Ads Audit
 
-Respond in the user's language. This is a clean implementation candidate;
-its relationship to the private original has not been verified. Read
+Respond in the user's language. Read
 [workflow](references/workflow.md) and [modes](references/modes.md) before
 starting. Use [policy review](references/policy.md) for legal and network checks.
 Use [report format](references/reports.md) to prepare the final evidence record.

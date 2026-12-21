@@ -1,80 +1,87 @@
-# Social copy — drafts for review
+# Social copy
 
-Not published. The repository rename, Ads Audit public release and full host tests are
-pending. The local candidate contains a new Ads Audit implementation whose
-parity with the private original is unverified. URLs below point to the existing TaskRudder repository. Before posting,
-verify the final install source, commands, images and claims; obtain separate
-publication approval and follow each community's current rules.
+Drafts for owner review. Check each community's posting rules and obtain approval
+before publishing. The installation examples refer to the released tags.
 
-## Facebook — tiếng Việt
+## Facebook — English
 
-Mình đang tổ chức các hướng dẫn làm việc với AI agent thành từng skill. TaskRudder
-là skill hiện có, dành cho lập kế hoạch, bàn giao và báo cáo dựa trên bằng chứng.
+I maintain Thong Dang Skills, a collection of skills for AI agents.
 
-Bạn có thể xem mã nguồn, chọn skill để cài và thử bằng dữ liệu mẫu. Việc cài skill
-không tự cấp quyền Jira hay Confluence; kết quả vẫn cần người xem lại.
+TaskRudder helps structure plans, handoffs and reports around evidence. Ads
+Audit helps review advertising integrations and identify checks that need
+runtime evidence. The README includes installation steps and example prompts.
 
-Mã nguồn và cách cài: https://github.com/thongdn-it/taskrudder
+https://github.com/thongdn-it/skills#installation
+
+If you'd like to support maintenance, you can visit
+https://buymeacoffee.com/thongdn.it
+
+### Vietnamese alternative
+
+Mình chia sẻ Thong Dang Skills, bộ kỹ năng có thể cài riêng cho AI agent.
+TaskRudder hỗ trợ lập kế hoạch, bàn giao và báo cáo theo bằng chứng. Ads Audit
+giúp rà mã tích hợp quảng cáo và ghi rõ những điểm cần xác minh.
+
+https://github.com/thongdn-it/skills#installation
+
+Nếu muốn ủng hộ việc duy trì dự án, bạn có thể ghé
+https://buymeacoffee.com/thongdn.it
 
 ## LinkedIn — English
 
-I'm organizing reusable agent guidance as individual skills. TaskRudder is the
-current skill in the repository: it helps structure planning, handoffs and reporting
-around evidence and scoped permissions.
+I maintain Thong Dang Skills, a collection of independently installable agent
+skills. TaskRudder supports planning and evidence-based handoffs. Ads Audit
+helps review advertising integrations and identify checks that need runtime
+evidence.
 
-The repository includes an offline synthetic example. Access to Jira or Confluence
-still depends on the host's connector and your permissions. I would welcome
-feedback on where the instructions or installation could be clearer.
+The repository includes installation steps and synthetic examples. I'd welcome
+feedback on the setup and review workflow.
 
-Source and installation: https://github.com/thongdn-it/taskrudder
+https://github.com/thongdn-it/skills#installation
 
 ## X — English
 
-TaskRudder is an agent skill for planning, handoffs and evidence-based reporting.
-The repo includes a synthetic offline example; tracker access still needs a host
-connector and permission. Source and install: https://github.com/thongdn-it/taskrudder
+TaskRudder helps structure plans and handoffs. Ads Audit reviews ad integration
+evidence. Explore both agent skills and their setup examples:
+https://github.com/thongdn-it/skills#installation
 
 ## Reddit — English
 
-**Title:** Sharing TaskRudder: an agent skill for planning and handoffs
+**Title:** Sharing two reusable agent skills for delivery and ad reviews
 
-I have been working on a portable skill that gives an agent a workflow for planning,
-reporting and handoffs. It separates a draft from an authorized tracker action and
-includes a small offline example using synthetic records.
+I maintain TaskRudder and Ads Audit. The first structures planning and handoffs
+around evidence. The second helps inspect ad-related source and record checks
+that need runtime verification. The README includes installation commands and
+sample prompts. I'd appreciate feedback on the review boundaries and setup.
 
-I'm interested in feedback on the instructions, particularly where the evidence or
-permission boundaries are unclear. The repository and installation instructions
-are at https://github.com/thongdn-it/taskrudder. I maintain the project; please
-check the community's self-promotion rules before this draft is posted.
+https://github.com/thongdn-it/skills#installation
 
 ## Dev.to — English
 
-**Title:** A small agent skill for evidence-aware project work
+**Title:** Reviewing agent work with reusable skills
 
-Project updates often combine facts from several sources. An agent can help draft
-an update, but it should be clear which facts it has seen and whether it has
-permission to change anything.
+Thong Dang Skills includes TaskRudder for planning and reporting and Ads Audit
+for reviewing advertising integrations. Here is a read-only example using
+synthetic data in a Codex project.
 
-TaskRudder packages guidance for planning, handoffs and reporting as an agent skill.
-The repository also contains an offline example with synthetic records. For real
-Jira or Confluence work, the host must provide a connector and suitable access;
-installing the skill alone does not create those permissions.
-
-Read the source and install instructions: https://github.com/thongdn-it/taskrudder
-
-**Optional author support line, subject to platform rules:** If the project is
-useful to you, you can [buy me a coffee](https://buymeacoffee.com/thongdn.it).
-
-## Candidate links for release review
-
-The intended repository is https://github.com/thongdn-it/skills. It is not
-available yet. After the rename and approved release, verify the following
-command in a clean project before replacing the existing links in these drafts.
+Install the released skills from the project directory.
 
 ```sh
-npx skills@1.11.0 add thongdn-it/skills --skill taskrudder -a codex -p --no-config --no-telemetry
+npx skills@1.11.0 add https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0 --skill taskrudder -a codex -p --no-config --no-telemetry
+npx skills@1.11.0 add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex -p --no-config --no-telemetry
 ```
 
-The local Ads Audit candidate has not been compared with the private original.
-Do not advertise it as an approved release until its scope and distribution
-have been reviewed.
+In Codex, ask `$taskrudder Draft a sprint report for 5 planned items, 3 accepted,
+1 blocked and 1 in progress. List the next actions.` Review the draft for the
+supplied counts and blocker.
+
+For Ads Audit, ask `$ads-audit Run a read-only quick audit on a synthetic
+project and list evidence gaps.` A static scan cannot establish live ad
+delivery or legal compliance.
+
+https://github.com/thongdn-it/skills#installation
+
+## Review notes
+
+Include the optional support link only where community rules and owner approval
+allow. Review each destination's current rules before posting.

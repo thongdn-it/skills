@@ -10,7 +10,13 @@ actual ad delivery.
 Install the pinned version in your project:
 
 ```sh
-npx skills add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex
+```
+
+To make the skill available across projects, install it globally instead:
+
+```sh
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex --global
 ```
 
 For Claude Code, Gemini CLI or Antigravity, replace `codex` with
@@ -23,6 +29,39 @@ Use `--skill taskrudder --skill ads-audit` to install both skills.
 $ads-audit Run quick-audit on this project. Read only, cite files and lines,
 and identify unverified findings. Do not change code.
 ```
+
+In Codex CLI or the IDE extension, type `$` to select the skill or run
+`/skills` to browse available skills. `/ads-audit` is not the skill invocation
+syntax. If the skill is missing, check its `SKILL.md` installation location
+and reload Codex. In Antigravity, type `/ads-audit` and select the skill from
+the menu. Start a new conversation if it was installed during the session.
+In ChatGPT, use `@` to select an available skill.
+
+In Claude Code, type `/ads-audit` to invoke the installed skill. If it is
+missing, check the project’s `.claude/skills/ads-audit/SKILL.md` or the
+personal `~/.claude/skills/ads-audit/SKILL.md` and start a new session.
+Claude Code authentication is separate from the Claude browser session.
+
+In Gemini CLI, use `/skills list` to check discovery and `/skills reload`
+after installation. Ask Gemini to use the `ads-audit` skill for the review
+and approve activation when prompted. Check `.gemini/skills/ads-audit/SKILL.md`
+or `~/.gemini/skills/ads-audit/SKILL.md` if it is missing. Gemini CLI also
+discovers skills in `.agents/skills/` and `~/.agents/skills/`.
+
+### Claude and Gemini in the browser
+
+Web accounts have their own skill libraries. Installing a local CLI skill
+does not add it to the web library. In Claude, open **Plugins**, choose
+**Add → Upload plugin**, and upload a ZIP of the skill folder. Code execution
+must be enabled in Settings → Capabilities for skills to work.
+[Claude help](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+In Gemini, open **Customize → Skills → Create → Upload**, select a folder or
+ZIP with `SKILL.md` in its main folder, review it and choose **Create**.
+Type `/` in a new chat to browse available skills. The web skill cannot
+automatically scan a local repository. Provide approved files or findings as
+context. Scripts that require internet access are unsupported.
+[Gemini help](https://support.google.com/gemini/answer/17094296)
 
 For a full review, specify the product, markets, audience, Free/Pro tiers,
 ad networks and available test evidence. For changes, approve finding IDs,
@@ -71,8 +110,10 @@ test environment. See [workflow](references/workflow.md),
 Trong thư mục dự án, chạy
 
 ```sh
-npx skills add thongdn-it/skills@ads-audit-v1.0.0 --skill ads-audit -a codex
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0 --skill ads-audit -a codex
 ```
+
+Để dùng trong mọi dự án, thêm `--global` vào lệnh cài đặt.
 
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` nếu dùng
 host tương ứng. Tải lại ứng dụng nếu kỹ năng chưa xuất hiện.
@@ -85,6 +126,37 @@ Gửi cho tác nhân yêu cầu sau
 $ads-audit Kiểm tra quảng cáo ở chế độ quick-audit. Chỉ đọc mã,
 nêu tệp và dòng, ghi rõ điểm chưa xác minh. Không sửa mã.
 ```
+
+Trong Codex CLI hoặc tiện ích IDE, gõ `$` để chọn skill hoặc dùng `/skills`
+để xem danh sách. Nếu chưa thấy, kiểm tra vị trí `SKILL.md` và tải lại Codex.
+Trong Antigravity, gõ `/ads-audit` và chọn skill trong menu. Nếu vừa cài,
+hãy mở cuộc trò chuyện mới. Trong ChatGPT, dùng `@` để chọn skill có sẵn.
+
+Trong Claude Code, gõ `/ads-audit`. Nếu chưa thấy, kiểm tra
+`.claude/skills/ads-audit/SKILL.md` trong dự án hoặc
+`~/.claude/skills/ads-audit/SKILL.md` rồi mở phiên mới. Phiên đăng nhập
+Claude Code độc lập với phiên Claude trên trình duyệt.
+
+Trong Gemini CLI, dùng `/skills list` để kiểm tra và `/skills reload`
+sau khi cài. Yêu cầu Gemini dùng skill `ads-audit` và xác nhận kích hoạt
+khi được hỏi. Nếu chưa thấy, kiểm tra `.gemini/skills/ads-audit/SKILL.md`
+hoặc `~/.gemini/skills/ads-audit/SKILL.md`. Gemini CLI cũng tìm trong
+`.agents/skills/` và `~/.agents/skills/`.
+
+### Claude và Gemini trên trình duyệt
+
+Tài khoản web có thư viện skill riêng. Cài skill cho CLI không tự thêm vào
+thư viện web. Trong Claude, mở **Plugins → Add → Upload plugin** và tải ZIP
+thư mục skill. Bật thực thi mã trong Settings → Capabilities để dùng skill.
+[Hướng dẫn Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+Trong Gemini, mở **Customize → Skills → Create → Upload**, chọn thư mục hoặc
+ZIP có `SKILL.md` ở thư mục chính, kiểm tra rồi chọn **Create**. Gõ `/`
+trong chat mới để xem skill. Skill trên web không tự quét repo local. Cung cấp
+tệp hoặc kết quả được phép chia sẻ làm ngữ cảnh. Gemini không hỗ trợ script
+cần truy cập Internet.
+[Hướng dẫn Gemini](https://support.google.com/gemini/answer/17094296)
+
 
 Với bản kiểm tra đầy đủ, cung cấp thị trường, đối tượng, mạng quảng cáo,
 gói miễn phí hoặc trả phí và bằng chứng thử nghiệm hiện có.

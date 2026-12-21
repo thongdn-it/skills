@@ -27,10 +27,27 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -e '.[dev]'
+      - uses: actions/setup-node@v6
+        if: inputs.skill == 'ads-audit'
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Check review browser fixtures
+        if: inputs.skill == 'ads-audit'
+        run: |
+          npm ci
+          npx playwright-core install --with-deps chromium
+          npm run test:affiliate
+          npm run test:vietnam
       - name: Validate catalog and TaskRudder
         run: |
           python tools/validate_skills.py
           python skills/taskrudder/scripts/check_skill.py skills/taskrudder
+          python tools/validate_policy_rules.py
+          python tools/check_public_files.py
+          python tools/evaluate_eu_review_cases.py
+          python tools/evaluate_vietnam_review_cases.py
+          python tools/evaluate_network_review_cases.py
       - name: Run tests and lint
         run: |
           python -m pytest -q
@@ -45,6 +62,23 @@ jobs:
           else
             python tools/check_ads_package.py dist/ads-audit.zip
           fi
+      - name: Verify standalone candidate dependencies
+        env:
+          SKILL: ${{ inputs.skill }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          isolated="$RUNNER_TEMP/$SKILL-release-isolated"
+          python -m venv "$isolated/venv"
+          unzip -q "dist/$SKILL.zip" -d "$isolated/archive"
+          "$isolated/venv/bin/python" -m pip install -r "$isolated/archive/$SKILL/scripts/requirements.txt"
+          if [ "$SKILL" = taskrudder ]; then
+            check=tools/smoke_package.py
+          else
+            check=tools/check_ads_package.py
+          fi
+          env -u PYTHONPATH -u PYTHONHOME PYTHONNOUSERSITE=1 \
+            "$isolated/venv/bin/python" "$check" "dist/$SKILL.zip"
       - name: Verify missing release evidence is rejected
         shell: bash
         run: |

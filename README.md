@@ -1,5 +1,10 @@
 # Thong Dang Skills
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="resources/brand/wordmark-dark.svg">
+  <img src="resources/brand/wordmark.svg" alt="Thong Dang Skills" width="400">
+</picture>
+
 [English](#english) · [Tiếng Việt](#tiếng-việt) · [GitHub Sponsors](https://github.com/sponsors/thongdn-it) · [Buy Me a Coffee](https://buymeacoffee.com/thongdn.it)
 
 ## English
@@ -15,6 +20,8 @@ Python tools for use within a project.
 | **TaskRudder** | Plan work, track delivery, coordinate human and AI handoffs, check quality and draft Jira or Confluence reports. | [Quickstart](skills/taskrudder/references/quickstart.md) · [Skill instructions](skills/taskrudder/SKILL.md) |
 | **Ads Audit** | Review advertising SDKs, consent, placements, user experience, revenue and policy evidence. Plan changes and re-audit them. | [Usage guide](skills/ads-audit/README.md) · [Skill instructions](skills/ads-audit/SKILL.md) |
 
+[Brand assets](resources/brand/README.md) include the logo, skill icons and social previews.
+
 ### Installation
 
 Install Node.js with `npx`, then run these commands from your project directory.
@@ -24,13 +31,15 @@ npx skills add thongdn-it/skills --skill taskrudder -a codex
 npx skills add thongdn-it/skills --skill ads-audit -a codex
 ```
 
+Add `--global` to install for your user across projects.
+
 Replace `codex` with `claude-code`, `gemini-cli` or `antigravity` for the
 corresponding host. Reload the host if needed. See the
 [installation guide](docs/install-and-troubleshoot.md) and
 [host compatibility matrix](docs/host-matrix.md) for tested capabilities.
 
-To pin a release, use `thongdn-it/skills@taskrudder-v0.2.0` or
-`thongdn-it/skills@ads-audit-v1.0.0` as the source.
+To pin a release, use `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0` or
+`https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0` as the source.
 
 ### Usage
 
@@ -105,12 +114,14 @@ npx skills add thongdn-it/skills --skill taskrudder -a codex
 npx skills add thongdn-it/skills --skill ads-audit -a codex
 ```
 
+Thêm `--global` để cài cho người dùng và dùng trong mọi dự án.
+
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` theo ứng dụng
 đang dùng. Tải lại ứng dụng nếu cần. Xem [hướng dẫn cài đặt](docs/install-and-troubleshoot.md)
 và [bảng tương thích](docs/host-matrix.md) để biết phạm vi đã kiểm thử.
 
-Để cố định phiên bản, dùng `thongdn-it/skills@taskrudder-v0.2.0` hoặc
-`thongdn-it/skills@ads-audit-v1.0.0` làm nguồn cài đặt.
+Để cố định phiên bản, dùng `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0` hoặc
+`https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0` làm nguồn cài đặt.
 
 ### Sử dụng
 
