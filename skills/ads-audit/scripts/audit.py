@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -47,7 +48,7 @@ PROJECT_MODES = set(CHECKS) - {"revenue-review", "policy-update"}
 
 def hint_id(signal):
     key = f'{signal["kind"]}\0{signal["file"]}\0{signal["line"]}'
-    return hashlib.sha256(key.encode()).hexdigest()[:16]
+    return "HINT-" + hashlib.sha256(key.encode()).hexdigest()[:16].upper()
 
 
 def compare(previous, current):
@@ -58,7 +59,10 @@ def compare(previous, current):
         for hint in hints:
             if not isinstance(hint, dict) or not isinstance(hint.get("id"), str):
                 raise ValueError("invalid hint")
-            result.add(hint["id"])
+            value = hint["id"]
+            if re.fullmatch(r"[0-9a-f]{16}", value):
+                value = "HINT-" + value.upper()
+            result.add(value)
         return result
     before, after = ids(previous["hints"]), ids(current)
     return {

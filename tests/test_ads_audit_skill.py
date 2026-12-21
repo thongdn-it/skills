@@ -64,6 +64,18 @@ class AdsAuditSkillTests(unittest.TestCase):
             self.assertTrue({"network_sdk", "consent_hint", "dynamic_flag",
                              "mediation_adapter"}.issubset(kinds))
 
+    def test_web_manifest_without_start_url(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / "manifest.webmanifest"
+            manifest.write_text(json.dumps({"name": "App", "display": "standalone"}))
+            report = self.call("quick-audit", "--project", root)
+            self.assertIn("PWA", {p["framework"] for p in report["platforms"]})
+            manifest.unlink()
+            (root / "manifest.json").write_text(json.dumps({"name": "Extension", "display": []}))
+            report = self.call("quick-audit", "--project", root)
+            self.assertNotIn("PWA", {p["framework"] for p in report["platforms"]})
+
 
 if __name__ == "__main__":
     unittest.main()

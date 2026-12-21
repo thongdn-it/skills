@@ -127,9 +127,18 @@ def scan(root: Path) -> dict:
                 try:
                     manifest = json.loads(content)
                 except (json.JSONDecodeError, RecursionError):
+                    if filename == "manifest.webmanifest":
+                        relative = path.relative_to(root).as_posix()
+                        warnings.append(f"Invalid web manifest: {relative}")
                     continue
-                if isinstance(manifest, dict) and "start_url" in manifest and "display" in manifest:
-                    line = next((i for i, text in enumerate(lines, 1) if '"start_url"' in text), 1)
+                display = manifest.get("display") if isinstance(manifest, dict) else None
+                if display in ("standalone", "fullscreen", "minimal-ui") and (
+                    filename == "manifest.webmanifest"
+                    or "start_url" in manifest
+                    or "name" in manifest
+                    or "short_name" in manifest
+                ):
+                    line = next((i for i, text in enumerate(lines, 1) if '"display"' in text), 1)
                     add("PWA", path, line, "web-app-manifest")
             elif filename == "pubspec.yaml":
                 for i, text in enumerate(lines, 1):

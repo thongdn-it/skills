@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/ads-audit/scripts/apply_reviewed_patch.py"
+AUDIT = SCRIPT.with_name("audit.py")
 
 
 class ScopedPatchTests(unittest.TestCase):
@@ -33,10 +34,16 @@ class ScopedPatchTests(unittest.TestCase):
             patch = base / "change.patch"
             patch.write_bytes(git("diff", "--", "app.ts"))
             git("restore", "--", "app.ts")
-            pair = {"finding_id": "AD-001", "path": "app.ts"}
+            report = subprocess.run(
+                [sys.executable, str(AUDIT), "quick-audit", "--project", str(project)],
+                capture_output=True, text=True, check=True,
+            )
+            finding_id = json.loads(report.stdout)["hints"][0]["id"]
+            self.assertRegex(finding_id, r"^HINT-[A-F0-9]{16}$")
+            pair = {"finding_id": finding_id, "path": "app.ts"}
             spec = {
                 "branch": "feature/audit", "base_commit": commit,
-                "approved_ids": ["AD-001"], "excluded_ids": [],
+                "approved_ids": [finding_id], "excluded_ids": [],
                 "approved_pairs": [pair], "edits": [pair],
             }
             scope = base / "scope.json"
@@ -53,7 +60,7 @@ class ScopedPatchTests(unittest.TestCase):
             self.assertEqual(check.returncode, 0, check.stderr)
             self.assertFalse(json.loads(check.stdout)["applied"])
             self.assertEqual(git("status", "--porcelain"), b"")
-            spec["excluded_ids"] = ["AD-001"]
+            spec["excluded_ids"] = [finding_id]
             self.assertNotEqual(run("--apply").returncode, 0)
             self.assertEqual(git("status", "--porcelain"), b"")
             spec["excluded_ids"] = []

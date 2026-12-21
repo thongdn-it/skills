@@ -70,6 +70,12 @@ The validator checks YAML metadata, names, duplicate names, and local Markdown
 links and images within each skill. It does not execute scripts, verify external
 URLs or anchors, or interpret paths shown as code examples.
 
+The TaskRudder CLI commands above use the bundled files in
+`skills/taskrudder/assets/`. The fixture `tests/fixtures/domain-v1.json`
+exercises the domain schema directly and is not a CLI bundle. Use
+`assets/example.json` for CLI validation and `assets/report-example.json` for
+report generation.
+
 ## Kiểm tra danh mục skill
 
 Cài dependencies phát triển bằng `python -m pip install -e ".[dev]"`, rồi chạy
