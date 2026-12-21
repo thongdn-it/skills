@@ -51,3 +51,25 @@ chỉ vì không thấy thông báo. Bản Ads Audit cá nhân gốc chưa có �
 dùng code scanner trong repo và liên kết nguồn chính thức; cần rà quyền trước phát hành. Archive
 TaskRudder có kèm license của skill; các gói dependency cài riêng không nằm trong
 archive do công cụ đóng gói tạo.
+
+## Brand assets and license checks · 2026-12-21
+
+The geometric marks, wordmarks and preview layouts in `resources/brand` were
+created for this repository. The exports use system sans-serif fonts. No font
+files, stock images or third-party logos are bundled. The MIT notice applies
+to repository-authored material. Trademark similarity and rights clearance
+remain subject to owner review before external use.
+
+The root, TaskRudder and Ads Audit MIT license files were compared byte for
+byte for this candidate. The tracked-text check covers selected credential and
+local-path patterns. It skips binary assets and cannot establish that every
+file is free of sensitive information.
+
+## Tài sản thương hiệu và giấy phép
+
+Các dấu hiệu hình học, wordmark và bố cục preview trong `resources/brand`
+được tạo cho repo. Bản xuất dùng font sans-serif của hệ thống, không kèm file
+font, ảnh stock hoặc logo bên thứ ba. Chủ dự án cần rà quyền và mức tương đồng
+thương hiệu trước khi dùng bên ngoài. Ba file MIT ở gốc và hai skill đã được
+so sánh từng byte. Công cụ chỉ kiểm tra một số mẫu trong văn bản và bỏ qua
+file nhị phân.

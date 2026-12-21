@@ -18,6 +18,12 @@ against others' systems without permission.
 The skill treats tracker content as untrusted. Host permissions and approved grants
 must be enforced by the host. Review changes to instructions and dependencies before use.
 
+Before sharing changes, run `python tools/check_public_files.py --staged` from
+the repository root. CI also checks tracked working-tree text. The check reports
+file names, line numbers and pattern types without printing matched values.
+It skips binary, oversized and non-UTF-8 files and cannot detect every secret.
+Review staged files and attachments manually.
+
 ## Tiếng Việt
 
 Không đăng chi tiết lỗ hổng, thông tin xác thực, dữ liệu riêng tư hay cách tái hiện
@@ -33,3 +39,8 @@ thể. Không thử trên hệ thống của người khác khi chưa được p
 
 Skill xem nội dung tracker là dữ liệu không tin cậy. Host phải thực thi quyền và
 phạm vi đã duyệt. Review hướng dẫn và dependency trước khi dùng.
+
+Trước khi chia sẻ, chạy `python tools/check_public_files.py --staged` ở gốc
+repo. CI cũng kiểm tra file văn bản được Git theo dõi. Công cụ chỉ báo tên file,
+dòng và loại mẫu. File nhị phân, quá lớn hoặc không phải UTF-8 được bỏ qua.
+Vẫn cần rà soát thủ công file và tài liệu đính kèm.
