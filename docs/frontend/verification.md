@@ -8,7 +8,7 @@ local evidence only. GitHub CI remains pending.
 | Source inventory | 18 skills, 766 tracked files at the pinned source SHA |
 | Catalog validator | PASS |
 | TaskRudder discovery | PASS |
-| Python pytest | 562 passed, 13 subtests passed |
+| Python pytest | 564 passed, 13 subtests passed |
 | Ruff | PASS |
 | Selective install | PASS: single, group and global; repeated install and existing sentinel |
 | React and Next lint, typecheck, build | PASS |
@@ -18,14 +18,18 @@ local evidence only. GitHub CI remains pending.
 | Mutation | Filter fault detected, restored tests passed twice |
 | Review exercise | Stale response defect detected in isolated copy; clean control passed |
 | Preview preflight | Missing permission and production target rejected |
-| Docker | Local image build succeeded with an isolated Colima runtime. Health, restart and missing configuration checks are in the Docker verification script |
+| Docker | PASS on commit a1adedc3f46f7d7c30a162462b32dee1ae75e49c using isolated Colima. Health, restart, non root user, route reload and missing configuration verified |
 | Vercel / Cloudflare | Local Vercel, Pages and Workers runtime checks passed for route reload, filtering and missing configuration. Hosted deployments await authorized targets |
 | GitHub Actions | Workflow prepared; no remote run yet |
+| Release archives | PASS for eight deterministic archives and version plans |
+| Dependency audit | npm audit reported zero vulnerabilities after updating Wrangler |
 | Release and legacy navigation | Await separate approval, remote checks and human acceptance |
 
 Screenshots of the new synthetic UI: [React narrow](screenshots/react-narrow.png),
 [React wide](screenshots/react-wide.png), [Next narrow](screenshots/next-narrow.png),
-[Next wide](screenshots/next-wide.png). There was no prior UI for a before image.
+[Next wide](screenshots/next-wide.png). The synthetic starting screen is shown
+at [narrow](screenshots/react-before-narrow.png) and
+[wide](screenshots/react-before-wide.png) widths.
 The browser tests use development servers; the production builds were checked
 separately. Vite's static output requires an API host for the filter endpoint.
 The browser checks do not establish full accessibility conformance.
@@ -38,6 +42,17 @@ python tools/check_frontend_review.py
 
 The review script uses an isolated temporary copy and requires Chromium.
 No hosted environment, public release, merge or production operation was run.
+
+The Docker image was tagged with the tested commit. Its local image ID was
+sha256:4183d9041afb16a4253fbe397287e781c259ce4af6bd02557ef504971140fb83.
+The isolated runtime was stopped after testing. An initial restart test used
+the old dynamically allocated port. The script now reads the port after each
+restart and passed on the listed commit.
+
+Vercel CLI 59.3.0 and Wrangler 4.176.2 served the local React fixture.
+Each runtime passed browser navigation, filtering and the missing configuration
+retry case. The Next app also builds and passes the local container check.
+Automatic skill activation during feature implementation remains unverified.
 
 After building the fixture, run `python tools/check_frontend_providers.py` for
 local provider checks. Vercel CLI must be installed for the Vercel check.

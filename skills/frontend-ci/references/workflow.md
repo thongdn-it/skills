@@ -39,3 +39,11 @@ A preview job must depend on checks and use a separately configured protected
 environment. Restrict secrets to trusted events and authorized branches.
 Do not run untrusted PR code with deployment credentials. Verify environment
 protection in GitHub before relying on it. Production requires separate approval.
+
+The complete gated example is in [app-ci.yml](app-ci.yml). Copy it into the application
+repository after reviewing its scripts and configuring the protected preview
+environment. Set the repository variable PREVIEW_ENABLED only after authorizing
+the project and branch.
+Configure the Vercel project variables and token in that environment. The job
+requires successful checks and a push to develop. Verify the actual deployment
+SHA and URL after a permitted run. Missing configuration fails before deployment.

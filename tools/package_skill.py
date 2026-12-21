@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from taskrudder_core.security import scan_file  # noqa: E402
 
 SKIP = {"__pycache__", ".venv", ".pytest_cache", ".ruff_cache"}
-EXTENSIONS = {".md", ".py", ".json", ".toml", ".txt"}
+EXTENSIONS = {".md", ".py", ".json", ".toml", ".txt", ".yml"}
 FRONTEND_SKILLS = (
     "react-engineering", "nextjs-engineering", "frontend-ui", "frontend-testing",
     "frontend-review", "frontend-ci", "frontend-preview", "frontend-container",
