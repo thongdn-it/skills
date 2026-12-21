@@ -386,3 +386,45 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 3. **`docs/ci-release-dry-run.md`**: **PASS** — Bilingual documentation accurately reflects per-skill candidate archives/checksums and notes that local rehearsals are not GitHub Actions runs.
 4. **Remote GitHub Actions CI run**: **NOT RUN** (no push or PR opened; local checks only).
 5. **Remaining open boundaries (`DEV-503`–`DEV-510`)**: Unchanged from Sections `8.3`, `9.2`, and `10.2`.
+
+
+---
+
+## 12. Independent Retest for Draft PR `thongdn-it/skills#4` at `84039b16048ff8313fd52f629bd25d0f873b67e1`
+
+- **Reviewer / Agent**: `antigravity-mini` (Antigravity family, registry `PP-13`)
+- **Review date**: `2026-12-21` (`+07:00`)
+- **PR**: `https://github.com/thongdn-it/skills/pull/4` (draft, `open`, `feature/ads-audit-cleanroom-candidate` -> `develop`)
+- **Exact head commit**: `84039b16048ff8313fd52f629bd25d0f873b67e1`
+- **Local review branch**: `review/antigravity-dev-503-510-84039b1`
+- **Safety boundaries honored**: Did not switch main checkout branch, did not merge, release, publish posts, or change production.
+
+### 12.1 Remote Head & GitHub Actions CI Verification
+
+| Check | Source / Command | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| Remote & PR head | `git ls-remote origin` + GitHub API `repos/thongdn-it/skills/pulls/4` | `head_sha` matches `84039b16048ff8313fd52f629bd25d0f873b67e1`, `v0.1.0` intact | `origin` = `git@github.com:thongdn-it/skills.git`; `refs/pull/4/head` & `refs/heads/feature/ads-audit-cleanroom-candidate` = `84039b16048ff8313fd52f629bd25d0f873b67e1`; `refs/tags/v0.1.0` = `b0865c7396551539e7348b6239f0998b002a4a3d`; `draft: True`, `state: open`, `base_ref: develop` | **PASS** |
+| GitHub Actions CI | GitHub API `commits/84039b16048ff8313fd52f629bd25d0f873b67e1/check-runs` | All matrix jobs (`3.11`, `3.12`, `3.13`) pass | 6 check runs (`checks (3.11)`, `checks (3.12)`, `checks (3.13)` across runs `50725085499` and `50725186614`): all `status=completed`, `conclusion=success` | **PASS** |
+
+### 12.2 Local Suite & Package Smoke Checks (`84039b1`)
+
+| Check | Command | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| Skill catalog | `python tools/validate_skills.py` | Exit 0, catalog OK | `Skill catalog OK: <worktree>/skills` (exit 0) | **PASS** |
+| Policy structure | `python tools/validate_policy_rules.py` | Structure valid | `Policy record structure OK; factual and legal verification is separate` (exit 0) | **PASS** |
+| Unit & integration tests | `python -m pytest -q` | All 267 tests pass | `267 passed in 8.62s` (exit 0) | **PASS** |
+| Linter | `ruff check .` | Zero lint errors | `All checks passed!` (exit 0) | **PASS** |
+| Package TaskRudder | `python tools/package_skill.py --output <scratch>/taskrudder-84039b1.zip` + `smoke_package.py` | Valid archive + discovery + 4 formats | SHA256 `f7df22181b9b3cee4f9deb172f47833b4413d2f6bc9b917d6a09147978a17e3a`, `Skill discovery OK`, formats `["csv", "html", "json", "markdown"]` | **PASS** |
+| Package Ads Audit | `python tools/package_skill.py --skill ads-audit --output <scratch>/ads-84039b1.zip` + `check_ads_package.py` | Valid archive + policy copies OK | SHA256 `c6591cb9f64ff1844840a12b135640beea4b52e1bb2d57770408ecfbf8bafd1d`, `Ads Audit archive and policy copies OK` | **PASS** |
+| Release dry-run | `python tools/plan_skill_release.py ads-audit 0.1.0-alpha.1` & `taskrudder 0.2.0` | Dry-run JSON, `changes_made: false`, `release_approved: false` | Returned expected JSON for both skills without modifying repo | **PASS** |
+
+### 12.3 Epic Summary (`DEV-503`–`DEV-510`) & Remaining Human Gates
+
+- **DEV-503**: Repo rename to `thongdn-it/skills`, `origin` update, and `v0.1.0` tag preservation verified; old-URL redirect (`thongdn-it/taskrudder` -> `thongdn-it/skills`) and owner acceptance remain **human-gated / NOT RUN** in this session.
+- **DEV-504**: **PASS** (pending owner acceptance).
+- **DEV-505**: **PASS** on cleanroom code, scoped patch, and packaging; **NOT RUN** for parity comparison against the unavailable private original Ads Audit (`DEV-523`).
+- **DEV-506**: **PARTIAL / NOT RUN** — Local & GitHub Actions CI checks pass; `eval_codex_discovery.py` / `eval_extra_host_discovery.py` / `eval_codex_activation.py` not executed on this machine (`codex`/`claude`/`gemini` not on `PATH`), live test ads on TVT.Technology / Ngày Việt / QRKit and live Jira writes **NOT RUN**.
+- **DEV-507**: Structural check **PASS**; qualified legal/policy expert review (`LAW-01`–`LAW-08`) **NOT RUN** (human gate).
+- **DEV-508**: Synthetic revenue & viewport geometry **PASS**; live browser rendering (consent, slow/offline, no-fill with test ads) **NOT RUN**.
+- **DEV-509**: Brand & marketing drafts **PASS**; trademark/font clearance and separate owner approval for public posting remain **human-gated**.
+- **DEV-510**: Local suite, packaging, and GitHub Actions CI on PR #4 (`84039b1`) **PASS**; PR merge, owner acceptance, Jira Done transitions, and separate release approval (`taskrudder-v0.2.0`, `ads-audit-v1.0.0`) remain **human-gated**.
