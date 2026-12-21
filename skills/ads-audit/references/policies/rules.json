@@ -215,13 +215,13 @@
     "subject": "Device storage or access provider",
     "region": "United Kingdom",
     "condition": "Assess storage or access under PECR and current amendments.",
-    "exceptions": "Exceptions have specific conditions; verify applicable commencement and purpose.",
-    "official_url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/",
-    "effective_on": null,
+    "exceptions": "Schedule A1 covers transmission, strict necessity, statistics, website appearance and emergency assistance with distinct conditions.",
+    "official_url": "https://www.legislation.gov.uk/ukpga/2025/18/schedule/12/2025-06-19?view=plain+extent",
+    "effective_on": "2026-02-05",
     "last_checked": "2026-12-21",
     "detection": "Observe storage before choice, refusal and withdrawal.",
     "remediation": "Obtain consent where required or demonstrate all conditions of an exception.",
-    "limitations": "Research draft; verify current provisions, exceptions, effective dates and factual applicability with qualified review. No product runtime tested."
+    "limitations": "Date is commencement of DUAA section 112 amendments under SI 2026/82 regulation 2(w). Verify purpose, conditions and actual applicability. Advertising does not qualify as statistical improvement."
   },
   {
     "id": "DRAFT-CH-FADP-001",
@@ -229,12 +229,26 @@
     "subject": "Personal-data controller",
     "region": "Switzerland",
     "condition": "Assess personal data processing and infringements of personality rights.",
-    "exceptions": "Review justification, proportionality and specific consent conditions; assess separate telecommunications rules.",
+    "exceptions": "Articles 30 and 31 address personality-rights infringement and justification. Assess proportionality and when express consent is required.",
     "official_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
-    "effective_on": null,
+    "effective_on": "2023-09-01",
     "last_checked": "2026-12-21",
     "detection": "Map tracking purposes, recipients, notice and choices.",
     "remediation": "Review justification and implement applicable transparency and consent controls.",
-    "limitations": "Fedlex English translation is for information only. Verify authoritative language versions, provisions, effective dates and factual applicability with qualified review. No product runtime tested."
+    "limitations": "Date is commencement of revised FADP. Fedlex English translation is for information only. Verify authoritative language versions and facts with qualified review. No product runtime tested."
+  },
+  {
+    "id": "DRAFT-CH-TCA-001",
+    "status": "UNVERIFIED",
+    "subject": "External equipment data processor",
+    "region": "Switzerland",
+    "condition": "Assess processing on external equipment under Telecommunications Act article 45c.",
+    "exceptions": "Telecommunications service or charging, or information about processing and purpose with notice of the right to refuse.",
+    "official_url": "https://www.fedlex.admin.ch/eli/cc/1997/2187_2187_2187/en?version=20230901",
+    "effective_on": "2007-04-01",
+    "last_checked": "2026-12-21",
+    "detection": "Inspect cookie purposes, notice prominence and ability to refuse.",
+    "remediation": "Provide applicable notice and refusal controls and assess FADP justification separately.",
+    "limitations": "Date refers to insertion of article 45c. FDPIC guidance addresses high-risk and unexpected processing; verify authoritative language text and actual facts."
   }
 ]

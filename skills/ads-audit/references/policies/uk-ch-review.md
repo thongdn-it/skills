@@ -14,15 +14,28 @@ tested. UK, Swiss and EU requirements require separate scope assessments.
   parental authorization below it. [ICO children's guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/childrens-information/children-and-the-uk-gdpr/).
 - [ICO PECR storage and access guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/cookies-and-similar-technologies/):
   identify device storage/access, including relevant SDKs and identifiers,
-  its purpose and the applicable exception or consent. Review amendments under
-  the Data (Use and Access) Act and their commencement; [ICO summary](https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/the-data-use-and-access-act-2025-duaa-summary-of-the-changes/privacy-and-electronic-communications)
-  describes changed exceptions. Some exceptions have conditions such as
-  information and an opportunity to object. Do not classify ad tracking as
-  essential merely because the service is ad funded.
+  its purpose and the applicable exception or consent. [Section 112 and
+  Schedule 12 of the Data (Use and Access) Act](https://www.legislation.gov.uk/ukpga/2025/18/schedule/12/2025-06-19?view=plain+extent)
+  amended PECR regulation 6 and inserted Schedule A1. [Commencement
+  regulation 2(w)](https://www.legislation.gov.uk/uksi/2026/82/regulation/2/made?view=plain)
+  brought section 112 into force on 5 February 2026.
+- Schedule A1 paragraphs 3–7 cover transmission, strict necessity,
+  statistics for service improvement, website appearance or functionality,
+  and requested emergency assistance. The statistics exception requires a
+  service provider, a sole statistical improvement purpose, limited sharing
+  for that improvement, clear information and a free simple objection
+  mechanism with no objection. The appearance exception also requires a
+  sole qualifying purpose, information and a free simple objection mechanism
+  with no objection. [ICO guidance](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/what-are-the-exceptions/)
+  explains why advertising use does not qualify as statistical improvement.
+  Review consent for non-exempt advertising storage or access.
 
 ## Switzerland
 
 - [Swiss Federal Act on Data Protection (FADP)](https://www.fedlex.admin.ch/eli/cc/2022/491/en):
+  the revised act commenced on 1 September 2023. Articles 6 and 19 address
+  processing principles and information duties. Articles 30 and 31 address
+  personality-rights infringements and justification.
   use the authoritative language versions for legal review. The English
   translation is provided for information only.
 - [FDPIC tracking guidance](https://www.edoeb.admin.ch/en/tracking-personality-profiles-can-emerge-from-seemingly-irrelevant-data)
@@ -33,6 +46,12 @@ tested. UK, Swiss and EU requirements require separate scope assessments.
   profiling or sensitive data can require express consent where consent is
   required. Evaluate actual tracking and interests; do not assume a blanket
   EU style consent rule or that a cookie banner alone suffices.
+- [Telecommunications Act article 45c](https://www.fedlex.admin.ch/eli/cc/1997/2187_2187_2187/en?version=20230901)
+  separately addresses processing on external equipment for telecom services
+  or charging, or where users are informed of processing and its purpose and
+  told they can refuse. FDPIC guidance calls for a prominent, usable opt-out
+  for nonessential cookies. Unexpected or high-risk processing may require
+  prior express consent. Assess the facts and justification with a reviewer.
 - Identify controller, recipients, cross-border disclosures, retention and
   user choices. Confirm the current official text and guidance and whether
   other laws apply to the service.
@@ -45,7 +64,7 @@ for that network and region separately. A CMP certificate does not establish
 legal compliance; legal applicability does not itself prove a network requires
 a particular CMP.
 
-## Synthetic checks (not executed)
+## Synthetic review cases
 
 1. UK marketing SDK: inspect storage/access before choice, after refusal and
    after withdrawal. Record purpose, exception or consent and actual requests.
@@ -57,4 +76,7 @@ a particular CMP.
 4. Network requiring a CMP: verify the product, territory and current policy,
    then independently review legal obligations. Record UNKNOWN for missing facts.
 
-Use test ads and redacted evidence. No runtime or legal PASS is established.
+Repository tests in `tests/test_uk_ch_review.py` exercise stipulated purposes,
+objections, scope and missing facts. They route questions for review and do
+not establish compliance. Use test ads and redacted evidence for product
+checks. No runtime or legal PASS is established.
