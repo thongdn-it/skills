@@ -37,8 +37,25 @@ def test_wordmarks_and_transparent_exports():
         assert root.find(SVG + "text").text == "Thong Dang Skills"
         data = (ASSETS / f"{name}.png").read_bytes()
         assert struct.unpack(">II", data[16:24]) == (500, 96)
-    for name in ("mark", "icon-taskrudder", "icon-ads-audit"):
+    for name in (
+        "mark", "icon-taskrudder", "icon-ads-audit",
+        "mark-dark", "icon-taskrudder-dark", "icon-ads-audit-dark",
+    ):
         data = (ASSETS / f"{name}.png").read_bytes()
         assert data[:8] == b"\x89PNG\r\n\x1a\n"
         assert struct.unpack(">II", data[16:24]) == (512, 512)
         assert data[25] in (4, 6)  # PNG grayscale-alpha or RGBA
+
+def test_vectors_do_not_reference_external_assets():
+    for path in ASSETS.glob("*.svg"):
+        root = ET.parse(path).getroot()
+        for element in root.iter():
+            assert element.tag != SVG + "script"
+            for key, value in element.attrib.items():
+                assert not key.endswith("href") or value.startswith("#")
+                assert "url(" not in value.lower()
+
+
+def test_dark_exports_are_distinct():
+    for name in ("mark", "icon-taskrudder", "icon-ads-audit"):
+        assert (ASSETS / f"{name}.png").read_bytes() != (ASSETS / f"{name}-dark.png").read_bytes()

@@ -4,7 +4,10 @@ import json
 import re
 import subprocess
 import sys
+import zlib
 from pathlib import Path
+
+from png_metadata import inspect_png
 
 PATTERNS = {
     "private_key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
@@ -31,6 +34,7 @@ def check(root: Path, staged: bool = False) -> dict:
     paths = [p.decode("utf-8", errors="surrogateescape") for p in raw.split(b"\0") if p]
     findings = []
     skipped = []
+    inspected_png = []
     for name in paths:
         path = root / name
         if staged:
@@ -43,6 +47,20 @@ def check(root: Path, staged: bool = False) -> dict:
                 skipped.append({"file": name, "reason": "oversized"})
                 continue
             data = path.read_bytes()
+        if len(data) <= MAX_BYTES and Path(name).suffix.lower() == ".png":
+            try:
+                image = inspect_png(data)
+            except (ValueError, UnicodeError, zlib.error):
+                findings.append({"file": name, "kind": "invalid_png"})
+                continue
+            inspected_png.append({"file": name, "dimensions": image["dimensions"]})
+            for chunk, text in image["text"]:
+                for kind, pattern in PATTERNS.items():
+                    if pattern.search(text):
+                        findings.append({"file": name, "chunk": chunk, "kind": kind})
+            for chunk in image["opaque"]:
+                skipped.append({"file": name, "reason": "png_ancillary_review:" + chunk})
+            continue
         if len(data) > MAX_BYTES or b"\0" in data:
             skipped.append({"file": name, "reason": "oversized_or_binary"})
             continue
@@ -55,7 +73,8 @@ def check(root: Path, staged: bool = False) -> dict:
             for kind, pattern in PATTERNS.items():
                 if pattern.search(line):
                     findings.append({"file": name, "line": number, "kind": kind})
-    return {"findings": findings, "skipped": skipped, "files_considered": len(paths)}
+    return {"findings": findings, "skipped": skipped, "inspected_png": inspected_png,
+            "files_considered": len(paths)}
 
 
 def main() -> int:
