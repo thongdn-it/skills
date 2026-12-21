@@ -17,10 +17,14 @@
    enqueue requests or insert scripts. Measure the slot and its clipping
    ancestors, including sticky containers. Verify consent signals separately
    for each format and record the actual viewability events.
-   For embedded third-party content, inspect iframe sandbox permissions and
-   origin boundaries. In an isolated test with synthetic data, verify whether
-   the embedded script can access the parent document or storage. Check the
-   referrer policy and distinguish simulated access from observed disclosure.
+   For embedded third-party content, record the frame's effective origin
+   and sandbox permissions. A same-origin srcdoc frame with both
+   allow-scripts and allow-same-origin can access the parent. A cross-origin
+   frame retains its own origin with allow-same-origin. In an isolated test,
+   use synthetic parent DOM and storage markers to check access. Review
+   postMessage origin validation and verify referrer policy using synthetic
+   URLs and request headers. Distinguish simulated access from observed
+   disclosure.
    For ad-reporting controls, test successful delivery, server failure and
    offline behavior with synthetic reports. Compare the response, local
    persistence, visible feedback and banner state. Local storage alone does
