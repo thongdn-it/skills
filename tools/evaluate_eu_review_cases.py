@@ -14,6 +14,7 @@ FIELDS = frozenset(
     {
         "personal_data",
         "determines_purposes_means",
+        "jointly_determines_purposes_means",
         "processes_on_instructions",
         "establishment_context",
         "eu_offer",
@@ -27,6 +28,7 @@ FIELDS = frozenset(
         "direct_child_service",
         "below_national_consent_age",
         "online_platform",
+        "dsa_eu_recipient",
         "section3_exempt",
         "very_large_platform",
         "ad_display",
@@ -59,6 +61,8 @@ def review(facts: dict) -> dict[str, str]:
     if any(value is not None and type(value) is not bool for value in facts.values()):
         raise ValueError("facts must be true, false or null")
     f = {name: facts.get(name) for name in FIELDS}
+    if f["personal_data"] is False and (f["profiling"] is True or f["special_category"] is True):
+        raise ValueError("profiling and special-category data require personal data")
     gdpr = all_of(
         f["personal_data"],
         any_of(
@@ -67,16 +71,21 @@ def review(facts: dict) -> dict[str, str]:
         ),
     )
     dsa = all_of(
+        f["dsa_eu_recipient"],
         f["online_platform"],
         any_of(negate(f["section3_exempt"]), f["very_large_platform"]),
         f["ad_display"],
     )
+    controller = all_of(
+        gdpr, any_of(f["determines_purposes_means"], f["jointly_determines_purposes_means"])
+    )
     checks = {
         "gdpr_scope": gdpr,
-        "controller_role": all_of(gdpr, f["determines_purposes_means"]),
+        "controller_role": controller,
+        "joint_controller_role": all_of(gdpr, f["jointly_determines_purposes_means"]),
         "processor_role": all_of(gdpr, f["processes_on_instructions"]),
         "gdpr_child_consent": all_of(
-            gdpr, f["consent_basis"], f["direct_child_service"],
+            controller, f["consent_basis"], f["direct_child_service"],
             f["below_national_consent_age"],
         ),
         "terminal_consent": all_of(
@@ -84,8 +93,12 @@ def review(facts: dict) -> dict[str, str]:
             negate(f["strictly_necessary"]),
         ),
         "dsa_ad_transparency": dsa,
-        "dsa_sensitive_profiling": all_of(dsa, f["profiling"], f["special_category"]),
-        "dsa_minor_profiling": all_of(dsa, f["profiling"], f["minor_reasonable_certainty"]),
+        "dsa_sensitive_profiling": all_of(
+            dsa, f["personal_data"], f["profiling"], f["special_category"]
+        ),
+        "dsa_minor_profiling": all_of(
+            dsa, f["personal_data"], f["profiling"], f["minor_reasonable_certainty"]
+        ),
     }
     return {
         name: "REVIEW" if value is True else "UNKNOWN" if value is None else "NO_TRIGGER_ON_FACTS"
@@ -96,6 +109,10 @@ def review(facts: dict) -> dict[str, str]:
 def load_cases() -> list[dict]:
     fixture = json.loads(CASES.read_text(encoding="utf-8"))
     defaults = fixture["defaults"]
+    if not isinstance(defaults, dict) or not isinstance(fixture["cases"], list):
+        raise ValueError("invalid fixture")
+    if any(type(case.get("use_defaults", True)) is not bool for case in fixture["cases"]):
+        raise ValueError("use_defaults must be boolean")
     return [
         {
             **case,

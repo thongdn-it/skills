@@ -13,6 +13,8 @@ The 2026-12-21 source review also consulted the
 and [DSA questions and answers](https://digital-strategy.ec.europa.eu/en/faqs/digital-services-act-questions-and-answers).
 The ePrivacy technical guidance addresses scope and leaves exemptions for
 separate assessment. Check the relevant national implementation.
+Assess DSA Article 2 recipient scope separately from GDPR Article 3. Determine
+controller, joint-controller and processor roles for each processing activity.
 
 ## Questions and sources
 

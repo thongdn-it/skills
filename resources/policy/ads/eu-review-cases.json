@@ -20,7 +20,9 @@
     "special_category": false,
     "minor_reasonable_certainty": false,
     "determines_purposes_means": false,
-    "processes_on_instructions": false
+    "processes_on_instructions": false,
+    "jointly_determines_purposes_means": false,
+    "dsa_eu_recipient": false
   },
   "cases": [
     {
@@ -30,7 +32,8 @@
         "establishment_context": true,
         "consent_basis": true,
         "direct_child_service": true,
-        "below_national_consent_age": true
+        "below_national_consent_age": true,
+        "determines_purposes_means": true
       },
       "expected": {
         "gdpr_scope": "REVIEW",
@@ -39,8 +42,9 @@
         "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-        "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "controller_role": "REVIEW",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -54,7 +58,8 @@
         "dsa_sensitive_profiling": "UNKNOWN",
         "dsa_minor_profiling": "UNKNOWN",
         "controller_role": "UNKNOWN",
-        "processor_role": "UNKNOWN"
+        "processor_role": "UNKNOWN",
+        "joint_controller_role": "UNKNOWN"
       },
       "use_defaults": false
     },
@@ -72,7 +77,8 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -89,7 +95,8 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -106,7 +113,8 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -124,7 +132,8 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -142,7 +151,8 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -151,17 +161,22 @@
         "online_platform": true,
         "ad_display": true,
         "profiling": true,
-        "special_category": true
+        "special_category": true,
+        "personal_data": true,
+        "eu_monitoring": true,
+        "determines_purposes_means": true,
+        "dsa_eu_recipient": true
       },
       "expected": {
-        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_scope": "REVIEW",
         "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
         "terminal_consent": "NO_TRIGGER_ON_FACTS",
         "dsa_ad_transparency": "REVIEW",
         "dsa_sensitive_profiling": "REVIEW",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-        "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "controller_role": "REVIEW",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -170,17 +185,22 @@
         "online_platform": true,
         "ad_display": true,
         "profiling": true,
-        "minor_reasonable_certainty": true
+        "minor_reasonable_certainty": true,
+        "personal_data": true,
+        "eu_monitoring": true,
+        "determines_purposes_means": true,
+        "dsa_eu_recipient": true
       },
       "expected": {
-        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_scope": "REVIEW",
         "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
         "terminal_consent": "NO_TRIGGER_ON_FACTS",
         "dsa_ad_transparency": "REVIEW",
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "REVIEW",
-        "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "controller_role": "REVIEW",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -190,17 +210,22 @@
         "section3_exempt": true,
         "ad_display": true,
         "profiling": true,
-        "special_category": true
+        "special_category": true,
+        "personal_data": true,
+        "eu_monitoring": true,
+        "determines_purposes_means": true,
+        "dsa_eu_recipient": true
       },
       "expected": {
-        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_scope": "REVIEW",
         "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
         "terminal_consent": "NO_TRIGGER_ON_FACTS",
         "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-        "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "controller_role": "REVIEW",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -209,7 +234,8 @@
         "online_platform": true,
         "section3_exempt": true,
         "very_large_platform": true,
-        "ad_display": true
+        "ad_display": true,
+        "dsa_eu_recipient": true
       },
       "expected": {
         "gdpr_scope": "NO_TRIGGER_ON_FACTS",
@@ -219,7 +245,8 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -229,7 +256,8 @@
         "establishment_context": true,
         "consent_basis": true,
         "direct_child_service": true,
-        "below_national_consent_age": null
+        "below_national_consent_age": null,
+        "determines_purposes_means": true
       },
       "expected": {
         "gdpr_scope": "REVIEW",
@@ -238,8 +266,9 @@
         "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-        "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "controller_role": "REVIEW",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -249,17 +278,22 @@
         "ad_display": true,
         "profiling": true,
         "special_category": true,
-        "minor_reasonable_certainty": true
+        "minor_reasonable_certainty": true,
+        "personal_data": true,
+        "eu_monitoring": true,
+        "determines_purposes_means": true,
+        "dsa_eu_recipient": true
       },
       "expected": {
-        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_scope": "REVIEW",
         "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
         "terminal_consent": "NO_TRIGGER_ON_FACTS",
         "dsa_ad_transparency": "UNKNOWN",
         "dsa_sensitive_profiling": "UNKNOWN",
         "dsa_minor_profiling": "UNKNOWN",
-        "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "controller_role": "REVIEW",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -267,17 +301,22 @@
       "facts": {
         "ad_display": true,
         "profiling": true,
-        "special_category": true
+        "special_category": true,
+        "personal_data": true,
+        "eu_monitoring": true,
+        "determines_purposes_means": true,
+        "dsa_eu_recipient": true
       },
       "expected": {
-        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_scope": "REVIEW",
         "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
         "terminal_consent": "NO_TRIGGER_ON_FACTS",
         "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-        "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "controller_role": "REVIEW",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -295,7 +334,8 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -313,7 +353,8 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "REVIEW",
-        "processor_role": "NO_TRIGGER_ON_FACTS"
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -331,7 +372,8 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "NO_TRIGGER_ON_FACTS",
-        "processor_role": "REVIEW"
+        "processor_role": "REVIEW",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
       }
     },
     {
@@ -350,7 +392,219 @@
         "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
         "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
         "controller_role": "UNKNOWN",
-        "processor_role": "UNKNOWN"
+        "processor_role": "UNKNOWN",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS"
+      }
+    },
+    {
+      "id": "outside-eu-targeting-unknown",
+      "facts": {
+        "personal_data": true,
+        "eu_offer": null,
+        "eu_monitoring": null
+      },
+      "expected": {
+        "gdpr_scope": "UNKNOWN",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS"
+      }
+    },
+    {
+      "id": "public-international-law",
+      "facts": {
+        "personal_data": true,
+        "public_international_law": true,
+        "determines_purposes_means": true
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "controller_role": "REVIEW",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS"
+      }
+    },
+    {
+      "id": "outside-territorial-scope",
+      "facts": {
+        "personal_data": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS"
+      }
+    },
+    {
+      "id": "joint-controller",
+      "facts": {
+        "personal_data": true,
+        "eu_offer": true,
+        "jointly_determines_purposes_means": true
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "controller_role": "REVIEW",
+        "joint_controller_role": "REVIEW",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS"
+      }
+    },
+    {
+      "id": "processor-child-consent",
+      "facts": {
+        "personal_data": true,
+        "eu_offer": true,
+        "processes_on_instructions": true,
+        "consent_basis": true,
+        "direct_child_service": true,
+        "below_national_consent_age": true
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "REVIEW",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS"
+      }
+    },
+    {
+      "id": "necessary-storage-personal-data",
+      "facts": {
+        "personal_data": true,
+        "establishment_context": true,
+        "determines_purposes_means": true,
+        "terminal_access": true,
+        "epd_service_context": true,
+        "strictly_necessary": true
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "controller_role": "REVIEW",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS"
+      }
+    },
+    {
+      "id": "dsa-outside-eu",
+      "facts": {
+        "personal_data": true,
+        "online_platform": true,
+        "ad_display": true,
+        "profiling": true,
+        "special_category": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS"
+      }
+    },
+    {
+      "id": "dsa-exemption-unknown",
+      "facts": {
+        "personal_data": true,
+        "online_platform": true,
+        "dsa_eu_recipient": true,
+        "ad_display": true,
+        "profiling": true,
+        "special_category": true,
+        "minor_reasonable_certainty": true,
+        "section3_exempt": null
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "UNKNOWN",
+        "dsa_sensitive_profiling": "UNKNOWN",
+        "dsa_minor_profiling": "UNKNOWN"
+      }
+    },
+    {
+      "id": "dsa-designation-unknown",
+      "facts": {
+        "personal_data": true,
+        "online_platform": true,
+        "dsa_eu_recipient": true,
+        "ad_display": true,
+        "profiling": true,
+        "special_category": true,
+        "minor_reasonable_certainty": true,
+        "section3_exempt": true,
+        "very_large_platform": null
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "UNKNOWN",
+        "dsa_sensitive_profiling": "UNKNOWN",
+        "dsa_minor_profiling": "UNKNOWN"
+      }
+    },
+    {
+      "id": "dsa-minor-unknown",
+      "facts": {
+        "personal_data": true,
+        "online_platform": true,
+        "dsa_eu_recipient": true,
+        "ad_display": true,
+        "profiling": true,
+        "special_category": false,
+        "minor_reasonable_certainty": null
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "joint_controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "REVIEW",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "UNKNOWN"
       }
     }
   ]

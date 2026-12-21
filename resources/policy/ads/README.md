@@ -16,11 +16,18 @@ more evidence and `NO_TRIGGER_ON_FACTS` applies only to the specific check.
 The reviewer must establish the meaning of each fact before using the exercise.
 For example, `eu_offer` and `eu_monitoring` refer to relevant processing
 connected with offering goods or services to people in the EU or monitoring
-their behavior there. `section3_exempt` reflects the applicable DSA Article 19
+their behavior there. `dsa_eu_recipient` records whether the service is offered
+to recipients in the EU under DSA Article 2. Establish this separately from GDPR
+territorial scope. `section3_exempt` reflects the applicable DSA Article 19
 exclusion, including its timing conditions. `strictly_necessary` refers to the
 requested service and the applicable ePrivacy exception. A child's national
 consent age requires the relevant Member State's law. The exercise cannot
 establish these facts, resolve national law or certify compliance.
+
+Controller and joint-controller facts refer to determining purposes and means
+for the specific processing activity. Processor facts refer to processing on
+behalf of a controller. Profiling and special-category data require personal
+data. The fixture rejects contradictory facts.
 
 ## Affiliate browser exercise
 
