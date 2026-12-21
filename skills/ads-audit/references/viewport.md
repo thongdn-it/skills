@@ -29,3 +29,14 @@ coverage and control overlap. An empty list means you observed no rectangles
 in that group. If data is unavailable, record it as unknown in the audit and
 do not substitute an empty list. Assess accessibility, timing and applicable
 rules separately using runtime evidence.
+
+The tool clips only to the viewport. It cannot detect scroll containers,
+fixed navigation, overlapping layers or whether a creative has loaded. Record
+whether coordinates describe the full ad section, the creative or a fallback.
+When measuring visible area, account for scroll-container boundaries and
+confirmed opaque overlays before entering rectangles. Split a visible region
+into separate rectangles if necessary and give each a unique ID. Keep the
+original bounds and clipping method in the audit. Split rectangles count
+separately in the output, so retain their shared slot identity in the audit.
+For translucent or unknown layers, report the uncertainty and check visual and
+pointer behavior separately.
