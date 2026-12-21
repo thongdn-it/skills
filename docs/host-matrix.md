@@ -172,3 +172,25 @@ access have separate availability. The earlier local skill listing does not
 prove model access. See the [Google announcement](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/).
 Antigravity GUI skill execution was tested separately. Its result does not
 establish Gemini CLI activation.
+
+## Installed skill sample · 2026-12-21
+
+On the local Mac, Codex CLI 0.179.0-alpha.5.1 listed the user-level
+`ads-audit` skill as enabled and ran a read-only synthetic sample with
+`$ads-audit`. After adding a generic `ads.*` script URL hint, the second
+sample reported one scanner hint. The project discovery positive and
+negative controls passed with zero host errors.
+
+Gemini CLI 0.74.1 listed the installed skill as enabled. Its model sample
+timed out after 150 seconds. Claude Code 2.1.353 returned an expired OAuth
+session error when running the sample. Browser sign-in does not establish
+CLI authentication. Neither sample is marked passed.
+
+Antigravity independently ran the new script-host test successfully.
+The installer also reported a Snyk medium-risk warning for the released
+skill. Its details were unavailable during this review. Review the warning
+before installing and keep runtime findings separate from static hints.
+
+Trong Codex, chọn `$ads-audit` hoặc mở `/skills`. Trong Antigravity, chọn
+`/ads-audit` từ menu. Gemini đã tìm thấy skill, nhưng lượt chạy mẫu chưa
+hoàn tất. Claude Code cần phiên OAuth còn hiệu lực để kiểm thử mẫu.
