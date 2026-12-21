@@ -22,6 +22,16 @@ requested service and the applicable ePrivacy exception. A child's national
 consent age requires the relevant Member State's law. The exercise cannot
 establish these facts, resolve national law or certify compliance.
 
+## Affiliate browser exercise
+
+From the repository root run `node tools/check_affiliate_fixture.cjs` with
+`playwright-core` available and a Chromium installation. Set
+`PLAYWRIGHT_CORE_PATH` to the installed package directory and
+`CHROME_EXECUTABLE` to the browser executable when needed. The fixture uses
+intercepted fictional URLs and synthetic evidence. It checks desktop and mobile
+disclosure visibility, prices, claims, commission reversal and redirect mismatch.
+The exercise does not visit real offers or establish legal compliance.
+
 This directory is a research draft. Corresponding records are bundled in Ads Audit
 for review. It is not a complete legal or network-policy database.
 The current records are intentionally `UNVERIFIED`: reading an official source is

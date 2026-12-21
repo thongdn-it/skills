@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fictional affiliate review</title>
+<style>
+  body { font: 16px system-ui; margin: 1rem; }
+  article { border: 1px solid #777; padding: 1rem; margin-bottom: 1rem; }
+</style>
+<main>
+  <article id="clear">
+    <p class="disclosure">Ad · We earn a commission from this link.</p>
+    <h2>Example notebook</h2>
+    <p class="price">USD 20.00</p>
+    <p class="claim">Includes 100 pages.</p>
+    <a href="https://affiliate.test/go/valid">View offer</a>
+  </article>
+  <article id="hidden">
+    <h2>Sponsored example</h2>
+    <details><summary>More</summary><p class="disclosure">Paid sponsorship.</p></details>
+    <a href="https://affiliate.test/go/mismatch">View offer</a>
+  </article>
+  <article id="owned">
+    <p class="disclosure">Our own product</p>
+    <h2>Publisher's notebook</h2>
+  </article>
+  <article id="stale">
+    <h2>Old example offer</h2>
+    <p class="price">USD 15.00</p>
+    <p class="claim">Best in the market.</p>
+  </article>
+</main>
+</html>

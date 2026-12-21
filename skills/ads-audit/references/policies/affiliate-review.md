@@ -48,7 +48,7 @@ Do not follow a suspicious link to investigate it, submit personal or payment da
 or interact with live ads. A locally simulated redirect tests the UI but does not
 validate a real landing page or every affiliate hop.
 
-## Synthetic review cases: NOT RUN
+## Synthetic review cases
 
 | Case | Setup and expected review observation | Evidence gap / decision |
 | --- | --- | --- |
@@ -63,5 +63,10 @@ For actual tests, record case ID, exact version, preconditions, expected behavio
 observed behavior, redacted evidence, applicable source and reviewer. Mark PASS only
 for an observed and appropriately reviewed case, FAIL for a supported mismatch,
 UNKNOWN for insufficient evidence and NOT RUN when not executed. A test result is
-not a whole-campaign legal conclusion. Independent Antigravity testing and owner
-acceptance remain outstanding; the original Ads Audit skill is not yet available.
+not a whole-campaign legal conclusion. The source repository includes
+`tools/check_affiliate_fixture.cjs` for a browser exercise using fictional
+desktop and mobile cards, commission events and intercepted destinations.
+It checks visibility, a hidden disclosure, price and claim evidence, a reversed
+commission and a mismatched redirect. It does not assess actual campaigns,
+contract terms or legal sufficiency. Real campaign evidence and owner acceptance
+remain outstanding.

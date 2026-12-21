@@ -1,0 +1,23 @@
+{
+  "as_of": "2026-12-21",
+  "offers": {
+    "clear": {
+      "price": "USD 20.00",
+      "claim": "Includes 100 pages.",
+      "claim_source": "Synthetic product specification",
+      "valid_through": "2026-12-31",
+      "destination": "https://merchant.test/product"
+    },
+    "stale": {
+      "price": "USD 15.00",
+      "claim": "Best in the market.",
+      "claim_source": null,
+      "valid_through": "2026-11-30"
+    }
+  },
+  "commission_events": [
+    {"kind": "click", "amount": null, "currency": "USD"},
+    {"kind": "confirmed", "amount": "2.00", "currency": "USD"},
+    {"kind": "reversed", "amount": "-2.00", "currency": "USD"}
+  ]
+}
