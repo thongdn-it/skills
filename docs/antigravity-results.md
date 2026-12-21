@@ -353,3 +353,36 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 2. **Real vendor CLIs (`Claude Code 2.1.353`, `Gemini CLI 0.74.1`)**: **NOT RUN** in this review (executables not on `PATH`; no software installed and no paid models run).
 3. **`docs/host-matrix.md` evidence review**: **PASS** — Accurately separates offline discovery (`Claude Code 2.1.353`, `Gemini CLI 0.74.1`) from model activation and sample execution (`NOT RUN` for both) and documents the dummy key / trusted-folder setup.
 4. **Remaining open boundaries (`DEV-503`–`DEV-510`)**: Unchanged from Sections `8.3` and `9.2`.
+
+
+---
+
+## 11. Independent Review on Candidate `e9f350d3d7a175959e0e0090f6a3710987281919`
+
+- **Reviewer / Agent**: `antigravity-mini` (Antigravity family, registry `PP-13`)
+- **Review date**: `2026-12-21` (`+07:00`)
+- **Candidate branch**: `feature/ads-audit-cleanroom-candidate`
+- **Candidate commit**: `e9f350d3d7a175959e0e0090f6a3710987281919` (`e9f350d`)
+- **Review branch**: `review/antigravity-dev-503-510-e9f350d`
+- **Diff scope (`7383581..e9f350d`)**: `.github/workflows/ci.yml` (+12/-1), `tests/test_ci_artifacts.py` (+21), `docs/ci-release-dry-run.md` (+6/-9), `docs/antigravity-results.md` (+35).
+- **Safety boundaries honored**: Did not switch the main checkout branch, did not push, publish, run paid models, or access `private-audits`.
+
+### 11.1 Automated Checks (`e9f350d`)
+
+| Check | Command | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| Skill catalog | `python tools/validate_skills.py` | Exit 0, catalog OK | `Skill catalog OK: <worktree>/skills` (exit 0) | **PASS** |
+| Policy structure | `python tools/validate_policy_rules.py` | Structure valid | `Policy record structure OK; factual and legal verification is separate` (exit 0) | **PASS** |
+| Unit & integration tests | `python -m pytest -q` | All 267 tests pass | `267 passed in 7.66s` (exit 0) | **PASS** |
+| CI artifact workflow test | `python -m pytest -v tests/test_ci_artifacts.py` | 1 passed | `1 passed in 0.03s` (exit 0) | **PASS** |
+| Linter | `ruff check .` | Zero lint errors | `All checks passed!` (exit 0) | **PASS** |
+
+### 11.2 CI Artifact/Checksum & Documentation Review
+
+1. **`.github/workflows/ci.yml`**: **PASS**
+   - `Write archive checksum` (`matrix.python == '3.11'`, `working-directory: dist`) generates both `taskrudder.zip.sha256` and `ads-audit.zip.sha256`.
+   - Separate upload steps `taskrudder-candidate` and `ads-audit-candidate` each upload `dist/<skill>.zip` and `dist/<skill>.zip.sha256` with `if-no-files-found: error` and `permissions: contents: read`.
+2. **`tests/test_ci_artifacts.py`**: **PASS** — Parses `.github/workflows/ci.yml` via `yaml.safe_load` and asserts checksum generation, Python `3.11` condition, `if-no-files-found: error`, and exact artifact paths for both `taskrudder` and `ads-audit`.
+3. **`docs/ci-release-dry-run.md`**: **PASS** — Bilingual documentation accurately reflects per-skill candidate archives/checksums and notes that local rehearsals are not GitHub Actions runs.
+4. **Remote GitHub Actions CI run**: **NOT RUN** (no push or PR opened; local checks only).
+5. **Remaining open boundaries (`DEV-503`–`DEV-510`)**: Unchanged from Sections `8.3`, `9.2`, and `10.2`.
