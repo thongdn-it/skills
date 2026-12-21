@@ -70,7 +70,7 @@ def run(provider: str, enabled: bool, base: Path) -> None:
     env = {
         "PATH": os.environ["PATH"], "HOME": str(home), "CI": "1", "NO_COLOR": "1",
         "WRANGLER_SEND_METRICS": "false", "VERCEL_TELEMETRY_DISABLED": "1",
-        "npm_config_cache": os.path.expanduser("~/.npm"),
+        "npm_config_cache": os.environ.get("npm_config_cache", os.path.expanduser("~/.npm")),
         "npm_config_legacy_peer_deps": "true",
     }
     port = available_port()
