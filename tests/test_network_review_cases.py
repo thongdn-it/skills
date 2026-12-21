@@ -51,3 +51,12 @@ def test_unreviewed_redirect_is_unknown():
         )
         == "UNKNOWN"
     )
+
+
+@pytest.mark.parametrize(
+    "category,facts",
+    [("redirect", {"effective_block": True}), ("adult", {"redirect_reviewed": True})],
+)
+def test_unrelated_facts_rejected(category, facts):
+    with pytest.raises(ValueError, match="does not apply"):
+        evaluate({"network": "GAM", "category": category, "branch": "fallback", "facts": facts})

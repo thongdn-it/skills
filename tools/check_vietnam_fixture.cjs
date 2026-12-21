@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
-const { chromium } = require("playwright-core");
+const { chromium } = require(process.env.PLAYWRIGHT_CORE_PATH || "playwright-core");
 const html = fs.readFileSync(path.join(__dirname, "../tests/fixtures/vietnam-review.html"), "utf8");
 
 async function main() {

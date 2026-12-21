@@ -72,7 +72,7 @@ ALLOWED_FIELDS = {
         "handling_observed",
         "feedback_observed",
     },
-    "takedown": AUTHORITY_FIELDS | {"national_security", "removed_or_blocked", "response_hours"},
+    "takedown": AUTHORITY_FIELDS | {"removed_or_blocked", "response_hours"},
     "urgent_takedown": AUTHORITY_FIELDS
     | {"national_security", "removed_or_blocked", "response_hours", "timely_response"},
     "children": {"child_audience"},

@@ -28,6 +28,13 @@ def evaluate(case: dict) -> str:
     facts = case.get("facts")
     if not isinstance(facts, dict) or not set(facts) <= FACTS:
         raise ValueError("invalid facts")
+    allowed = (
+        {"destination_matches", "redirect_reviewed"}
+        if case["category"] == "redirect"
+        else {"block_expected", "effective_block", "category_delivered"}
+    )
+    if not set(facts) <= allowed:
+        raise ValueError("fact does not apply to this category")
     if any(v is not None and type(v) is not bool for v in facts.values()):
         raise ValueError("facts must be boolean or null")
     if case["category"] == "redirect":

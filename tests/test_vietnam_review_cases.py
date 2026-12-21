@@ -111,3 +111,8 @@ def test_product_classification_requires_evidence():
     assert (
         evaluate("restricted", {**scope, "prohibited_product": True}) == "PROHIBITED_PRODUCT_REVIEW"
     )
+
+
+def test_urgent_facts_require_urgent_check():
+    with pytest.raises(ValueError, match="does not apply"):
+        evaluate("takedown", {"national_security": True})

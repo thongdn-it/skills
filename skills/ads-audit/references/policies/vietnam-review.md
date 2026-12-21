@@ -53,8 +53,8 @@ Article 4(2–3). Verify the applicable date and any subsequent changes.
 | VN-06 | Child-facing content; advertiser/publisher | Review synthetic creative, age context and potential impact; assess child-protection and data rules separately. | Specialist review needed |
 | VN-07 | Potentially prohibited vs specially regulated product; advertiser/provider/publisher | Identify the exact product, check the prohibited list and sector-specific conditions and supporting documents; do not equate all regulated products with prohibited products. | Specialist review needed |
 | VN-08 | Ad with a synthetic landing page and redirect; advertising service provider/publisher | Inspect destination and redirection, document monitoring/control by each role, and avoid visiting unsafe or real ad URLs during a test. | Unverified |
-| VN-10 | Online ad identification; applicable participant | Check whether the rendered ad is clearly distinguishable from surrounding content. | Unverified |
 | VN-09 | Personal-data processing in ad delivery; controller/processor roles | Map purpose, fields, recipients, basis, notices and user rights; do not infer the legal basis or compliance solely from consent UI. | Specialist review needed |
+| VN-10 | Online ad identification; applicable participant | Check whether the rendered ad is clearly distinguishable from surrounding content. | Unverified |
 
 ## Synthetic test conditions
 

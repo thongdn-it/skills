@@ -55,7 +55,7 @@ def main():
         example = root / "ads-audit/assets/report-example.json"
         for format_name in ("json", "markdown"):
             subprocess.run(
-                [sys.executable, str(renderer), str(example), "--format", format_name],
+                [sys.executable, "-E", "-s", str(renderer), str(example), "--format", format_name],
                 cwd=root, capture_output=True, text=True, check=True,
             )
     print("Ads Audit archive and policy copies OK")

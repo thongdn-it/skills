@@ -369,7 +369,6 @@
         "authority_verified": true,
         "request_received": true,
         "request_channel_valid": true,
-        "national_security": true,
         "removed_or_blocked": false,
         "response_hours": 2
       },
