@@ -3,6 +3,10 @@
 Outputs describe a test condition or a question for a reviewer. They do not
 establish legal applicability or compliance. All facts must come from the
 reviewer, including jurisdiction and role applicability.
+
+The takedown check models Decree 342 Article 18(2), including the verified
+request channel. The takedown_law check models the separate Article 23(7)
+authority trigger. Neither establishes that an actual request is valid.
 """
 
 from __future__ import annotations
@@ -47,6 +51,7 @@ CHECKS = {
     "close_video",
     "report",
     "takedown",
+    "takedown_law",
     "children",
     "restricted",
     "landing",
@@ -73,6 +78,9 @@ ALLOWED_FIELDS = {
         "feedback_observed",
     },
     "takedown": AUTHORITY_FIELDS | {"removed_or_blocked", "response_hours"},
+    "takedown_law": {
+        "authority_verified", "request_received", "removed_or_blocked", "response_hours"
+    },
     "urgent_takedown": AUTHORITY_FIELDS
     | {"national_security", "removed_or_blocked", "response_hours", "timely_response"},
     "children": {"child_audience"},
@@ -122,6 +130,7 @@ def evaluate(check: str, facts: dict) -> str:
         "close_video": nonfixed,
         "report": nonfixed,
         "takedown": trigger,
+        "takedown_law": conjunction(f("authority_verified"), f("request_received")),
         "urgent_takedown": conjunction(trigger, f("national_security")),
         "children": f("child_audience"),
         "restricted": restricted,
@@ -158,7 +167,7 @@ def evaluate(check: str, facts: dict) -> str:
             f("handling_observed"),
             f("feedback_observed"),
         )
-    elif check in {"takedown", "urgent_takedown"}:
+    elif check in {"takedown", "takedown_law", "urgent_takedown"}:
         hours = f("response_hours")
         result = conjunction(
             f("removed_or_blocked"),

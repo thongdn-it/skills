@@ -43,6 +43,10 @@ def test_unknown_and_false_propagation():
             {"authority_verified": True, "request_received": True, "request_channel_valid": True},
         ),
         (
+            "takedown_law",
+            {"authority_verified": True, "request_received": True},
+        ),
+        (
             "urgent_takedown",
             {
                 "authority_verified": True,
@@ -116,3 +120,18 @@ def test_product_classification_requires_evidence():
 def test_urgent_facts_require_urgent_check():
     with pytest.raises(ValueError, match="does not apply"):
         evaluate("takedown", {"national_security": True})
+
+def test_decree_channel_does_not_resolve_statutory_trigger():
+    facts = {
+        "in_vietnam_scope": True,
+        "role_in_scope": True,
+        "authority_verified": True,
+        "request_received": True,
+        "removed_or_blocked": True,
+        "response_hours": 1,
+    }
+    assert evaluate("takedown_law", facts) == "MEETS_TEST_CONDITION"
+    assert evaluate("takedown", {**facts, "request_channel_valid": False}) == "OUTSIDE_TEST_SCOPE"
+    assert evaluate("takedown", facts) == "UNKNOWN"
+    with pytest.raises(ValueError, match="does not apply"):
+        evaluate("takedown_law", {**facts, "request_channel_valid": False})

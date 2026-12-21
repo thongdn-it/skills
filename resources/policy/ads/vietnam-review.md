@@ -37,7 +37,16 @@ moving images or video, and reporting or declining unsuitable ads. Article 18(2)
 infringements. Review timeliness as well as the outer 24-hour limit. Article
 23(7) of the consolidated Advertising Law addresses removal or blocking within
 24 hours of a competent authority's request. Establish the applicable role
-and trigger before using either test. Article 8 of Law 51 specifies
+and trigger before using either test. Article 18(2) specifies a written or
+electronic request from the Ministry of Culture, Sports and Tourism or a
+competent authority under specialized law. Check this channel for the decree
+test. Article 23(7) states the competent-authority trigger without that
+channel wording. A failed or unknown decree-channel check does not resolve
+the separate statutory test. For national-security content, assess timely
+action as well as the 24-hour outer limit. Participants may act or coordinate
+effective removal under Article 18(2). In the evaluator, `takedown` and
+`urgent_takedown` use the decree channel check; `takedown_law` reviews the
+separate statutory trigger. Article 8 of Law 51 specifies
 2027-01-01 for Article 6(2) and 6(3)(đ, e, g, h, i), and 2027-07-01 for
 Article 4(2–3). Verify the applicable date and any subsequent changes.
 
@@ -49,7 +58,7 @@ Article 4(2–3). Verify the applicable date and any subsequent changes.
 | VN-02 | Non-fixed static image; publisher | With test ads, measure whether a recognizable close control works with one interaction and without a waiting period. | Unverified |
 | VN-03 | Non-fixed moving image/video; publisher | Measure time until effective close; compare with the five-second maximum and test one interaction, false controls and accessibility. | Unverified |
 | VN-04 | Viewer reports or declines an unsuitable non-fixed ad; platform/provider | Check the visible route, instructions, intake, handling and response; a close button alone does not prove the reporting journey. | Unverified |
-| VN-05 | Competent authority issues a synthetic takedown request; participants in online advertising | Check verified request, receipt timestamp, applicable role, block/removal timestamp and 24-hour requirement. Review the urgent national-security provision separately. An ordinary viewer report is not the same trigger. | Unverified |
+| VN-05 | Competent authority issues a synthetic takedown request; participants in online advertising | Check the competent authority and receipt timestamp under Article 23(7). For Article 18(2), separately verify the written/electronic request channel and authority, role, action or coordination, and removal timestamp. Review the urgent national-security provision separately. An ordinary viewer report is not the same trigger. | Unverified |
 | VN-06 | Child-facing content; advertiser/publisher | Review synthetic creative, age context and potential impact; assess child-protection and data rules separately. | Specialist review needed |
 | VN-07 | Potentially prohibited vs specially regulated product; advertiser/provider/publisher | Identify the exact product, check the prohibited list and sector-specific conditions and supporting documents; do not equate all regulated products with prohibited products. | Specialist review needed |
 | VN-08 | Ad with a synthetic landing page and redirect; advertising service provider/publisher | Inspect destination and redirection, document monitoring/control by each role, and avoid visiting unsafe or real ad URLs during a test. | Unverified |
@@ -59,7 +68,7 @@ Article 4(2–3). Verify the applicable date and any subsequent changes.
 ## Synthetic test conditions
 
 In the repository, run `python tools/evaluate_vietnam_review_cases.py` and
-`python -m pytest tests/test_vietnam_review_cases.py`. The 37 stipulated cases
+`python -m pytest tests/test_vietnam_review_cases.py`. The 41 stipulated cases
 exercise classification, close timing and interactions, report handling,
 authority-request timing, urgent national-security handling, ad identification,
 and specialist routing for children, products,

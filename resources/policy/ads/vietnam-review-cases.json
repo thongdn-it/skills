@@ -482,6 +482,59 @@
         "ad_displayed": true
       },
       "expected": "UNKNOWN"
+    },
+    {
+      "id": "VN-05-law-channel-independent",
+      "check": "takedown_law",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "authority_verified": true,
+        "request_received": true,
+        "removed_or_blocked": true,
+        "response_hours": 24
+      },
+      "expected": "MEETS_TEST_CONDITION"
+    },
+    {
+      "id": "VN-05-law-late",
+      "check": "takedown_law",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "authority_verified": true,
+        "request_received": true,
+        "removed_or_blocked": true,
+        "response_hours": 24.1
+      },
+      "expected": "MISSES_TEST_CONDITION"
+    },
+    {
+      "id": "VN-05-law-authority-unknown",
+      "check": "takedown_law",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "authority_verified": null,
+        "request_received": true,
+        "removed_or_blocked": true,
+        "response_hours": 1
+      },
+      "expected": "UNKNOWN"
+    },
+    {
+      "id": "VN-05-decree-channel-invalid",
+      "check": "takedown",
+      "facts": {
+        "in_vietnam_scope": true,
+        "role_in_scope": true,
+        "authority_verified": true,
+        "request_received": true,
+        "request_channel_valid": false,
+        "removed_or_blocked": true,
+        "response_hours": 1
+      },
+      "expected": "OUTSIDE_TEST_SCOPE"
     }
   ]
 }
