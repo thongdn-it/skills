@@ -1,7 +1,7 @@
 # Frontend source review
 
 Source: https://github.com/thongdn-it/react-agent-skills/tree/22b5ec4e4a1077e213bcf368bb2b6ed26c91d8e9
-Destination baseline: develop dd7c30cee81f0eb95914c368bb2b6ed26c91d8e.
+Destination baseline: develop dd7c30cee81f0eb95914c1c33ffa4b187e680e1c.
 The source README advertises 19 skills. Its table and tracked tree each contain
 18 SKILL.md files. References, AGENTS.md and metadata are support files, not
 additional installable skills. The source has 766 tracked files at this SHA.

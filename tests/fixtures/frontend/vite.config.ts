@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import { filterItems } from './shared/items';
+import { filterItems } from './shared/items.ts';
 
 export default defineConfig({
   plugins: [{

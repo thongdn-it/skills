@@ -1,7 +1,7 @@
 # Candidate verification
 
 Local execution on the current workspace, 2026-12-21 UTC. This report records
-local evidence only. GitHub CI and independent Antigravity review remain pending.
+local evidence only. GitHub CI remains pending.
 
 | Check | Result |
 | --- | --- |
@@ -38,3 +38,18 @@ python tools/check_frontend_review.py
 
 The review script uses an isolated temporary copy and requires Chromium.
 No hosted environment, public release, merge or production operation was run.
+
+## Independent review and rework
+
+Antigravity reviewed commit 14abe627fbebe0ebf440cdb83fc25b70c71b7b17.
+Its focused install, mutation, review, frontend lint, types, build and 10
+browser checks passed. Its system Python lacked PyYAML, so it did not run the
+catalog validator or Python suite. The author ran those checks in an isolated
+Python environment as recorded above.
+
+The reviewer found a truncated baseline SHA and a Vite config import warning.
+The follow-up corrects the SHA and uses an explicit TypeScript extension.
+Frontend lint, typecheck, unit tests, builds and all 10 browser tests passed
+after the fix. The isolated review exercise also passed. Antigravity noted a
+redundant loading assignment; it is retained to show loading immediately on
+input before the effect runs.
