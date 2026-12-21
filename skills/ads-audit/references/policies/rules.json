@@ -230,11 +230,11 @@
     "region": "Switzerland",
     "condition": "Assess personal data processing and infringements of personality rights.",
     "exceptions": "Review justification, proportionality and specific consent conditions; assess separate telecommunications rules.",
-    "official_url": "https://www.edoeb.admin.ch/en/tracking-personality-profiles-can-emerge-from-seemingly-irrelevant-data",
+    "official_url": "https://www.fedlex.admin.ch/eli/cc/2022/491/en",
     "effective_on": null,
     "last_checked": "2026-12-21",
     "detection": "Map tracking purposes, recipients, notice and choices.",
     "remediation": "Review justification and implement applicable transparency and consent controls.",
-    "limitations": "Research draft; verify current provisions, exceptions, effective dates and factual applicability with qualified review. No product runtime tested."
+    "limitations": "Fedlex English translation is for information only. Verify authoritative language versions, provisions, effective dates and factual applicability with qualified review. No product runtime tested."
   }
 ]
