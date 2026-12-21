@@ -14,8 +14,8 @@ original reference files, templates and metadata after extracting topic scope.
 The new CI, preview and container skills are original additions. The source
 README, changelog and license are superseded or retained as indicated.
 
-The source root is MIT, copyright 2026 Thong Dang. Its notice is retained in
-each new skill LICENSE. Source changelog credits Vercel Labs for the web design
+The source root is MIT, copyright 2026 Thong Dang. The destination MIT license is included in each skill. The five skills
+based on source topics also include the original notice in NOTICE.txt. Source changelog credits Vercel Labs for the web design
 and Vercel patterns topics, and Pedro Proença (@pproenca) for nextjs,
 typescript, vitest, shadcn, tailwind and tanstack-query. The Vercel pattern
 entries declare MIT; web-design-guidelines points to an external live document.
