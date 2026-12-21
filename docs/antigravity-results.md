@@ -1,0 +1,98 @@
+# Antigravity Independent Verification Results (DEV-503 to DEV-510)
+
+- **Reviewer / Agent**: `antigravity-mini` (Antigravity family, registry `PP-13`)
+- **Review date**: `2026-12-21` (`+07:00`)
+- **Candidate branch**: `feature/ads-audit-cleanroom-candidate`
+- **Candidate commit**: `bcad1f452b5b6bf3a40e2b199170d8ecb5230e89`
+- **Review branch**: `review/antigravity-dev-503-510-bcad1f4`
+- **Jira source**: `thongdn.atlassian.net` (`DEV-503`..`DEV-510`, 56 issues total including 48 child tasks `DEV-511`..`DEV-558`)
+- **Environment**: macOS (`arm64` / Homebrew), Python `3.12.4` (clean venv), `ruff`, `pytest`, `git`; `codex`, `claude`, `gemini`, `agy` CLIs not present on `PATH`.
+- **Safety boundaries honored**: Did not access `private-audits` or private data, did not call real ad networks or live trackers, did not push, merge, rename repository, post publicly, or publish a release.
+
+---
+
+## 1. Automated Suite, Catalog, Packaging & Release Dry-Run
+
+| Check | Command | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| Skill catalog | `python tools/validate_skills.py` | Exit 0, catalog OK | `Skill catalog OK: <worktree>/skills` (exit 0) | **PASS** |
+| Unit & integration tests | `python -m pytest -q` | All tests pass | `261 passed in 7.39s` (exit 0) | **PASS** |
+| Linter | `ruff check .` | Zero lint errors | `All checks passed!` (exit 0) | **PASS** |
+| Policy structure check | `python tools/validate_policy_rules.py` | Structure valid | `Policy record structure OK; factual and legal verification is separate` (exit 0) | **PASS** |
+| Package TaskRudder | `python tools/package_skill.py --output <scratch>/taskrudder-review.zip` + `smoke_package.py` | Valid archive + discovery + 4 formats | SHA256 `d703fc40b598004dc23bc9f50a62b11af6223a677c5412c0cb896d1a06f87d38`, `Skill discovery OK`, formats `["csv", "html", "json", "markdown"]` | **PASS** |
+| Package Ads Audit | `python tools/package_skill.py --skill ads-audit --output <scratch>/ads-review.zip` + `check_ads_package.py` | Valid archive + policy copies OK | SHA256 `4b41a6380cb15b870627d539999280533aa80b65dd1b4666e39bb7a73c50e76b`, `Ads Audit archive and policy copies OK` | **PASS** |
+| Release dry-run | `python tools/plan_skill_release.py ads-audit 0.1.0-alpha.1` & `taskrudder 0.2.0` | Dry-run JSON, `changes_made: false`, `release_approved: false` | Returned expected JSON for both skills without modifying repo | **PASS** |
+| Codex discovery script | `python tools/eval_codex_discovery.py --skill taskrudder` & `--skill ads-audit` | Run Codex CLI discovery | `FileNotFoundError: [Errno 2] No such file or directory: 'codex'` | **NOT RUN** |
+
+---
+
+## 2. Independent Install, Discovery, Sandbox & Synthetic Tests
+
+### 2.1 Standalone Installation (DEV-504, DEV-521)
+- **Command**: Extracted `taskrudder-review.zip` to `<scratch>/standalone_taskrudder` and `ads-review.zip` to `<scratch>/standalone_ads`; ran `python taskrudder/scripts/check_skill.py` and `ads-audit/scripts/audit.py --help` outside the git repository.
+- **Expected**: Both skills run cleanly without parent repo files.
+- **Actual**: `taskrudder` printed `Skill discovery OK` (exit 0); `ads-audit` CLI tools executed cleanly (exit 0).
+- **Status**: **PASS**
+
+### 2.2 Host Discovery & Activation (DEV-506, DEV-550)
+- **Antigravity (`antigravity-mini`)**:
+  - `taskrudder` (`v0.1.0`) is installed and active in `~/.agents/skills/taskrudder` (symlinked from `~/.gemini/config/skills/taskrudder`) and listed in Antigravity's active skill catalog.
+  - `ads-audit` is not installed globally on host; tested via standalone zip extraction only. Live model-turn activation of the candidate `ads-audit` skill on Antigravity host was **NOT RUN** (not installed to global host dir to avoid mutating user environment).
+- **Codex CLI, Claude Code, Gemini CLI, GitHub Copilot CLI**: Executables (`codex`, `claude`, `gemini`, `agy`) not found on `PATH` in this session. **NOT RUN**.
+
+### 2.3 Scoped Edit Permissions & Re-audit in Sandbox (DEV-505, DEV-506, DEV-530, DEV-544)
+Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca-pub-0000000000000000` in `src/AdBanner.tsx`):
+1. **Read-only audit (`audit.py full-audit`)**: **PASS** — Detected `Next.js`, `React`, and 4 static hints (`network_sdk`, `placement_hint` at lines 7–8) with `assessment: "INCOMPLETE"`, `compliance: "UNKNOWN"`, `release_approved: false`, `external_writes: false`.
+2. **All 8 audit modes**: `quick-audit`, `full-audit`, `pre-release`, `ux-review`, `placement-plan`, `re-audit`, `revenue-review`, `policy-update` all returned valid JSON with `assessment: "INCOMPLETE"` and `external_writes: false`. (**PASS**)
+3. **Excluded ID rejection (`apply_reviewed_patch.py` with `excluded_ids`)**: **PASS** — Rejected with `Patch rejected or inputs invalid; inspect state privately.`
+4. **Scoped patch using `hint_id` from `audit.py`**: **FAIL (BUG-01)**
+   - **Expected**: Using a finding ID returned by `audit.py` (`9d92be340316911b`) in `scope.json` should pass scope validation on a feature branch.
+   - **Actual**: Rejected with `ValueError: scope does not match current Git state or requested edits` because `audit.py` generates 16-char **lowercase** hex IDs (`hashlib.sha256(...).hexdigest()[:16]`), whereas `change_scope.py` (`ID = re.compile(r"[A-Z0-9][A-Z0-9_-]{0,63}\Z")`) and `report-schema.json` (`^[A-Z0-9][A-Z0-9_-]{0,63}$`) only allow **uppercase** IDs.
+5. **Scoped patch with uppercase ID (`FINDING-001`) on `feature/fix-ads`**: **PASS**
+   - Dry-run (without `--apply`): `{"applied": false}`, clean `git status`.
+   - With `--apply`: `{"applied": true, "test_status": "NOT_RUN", ...}`, modified only `src/AdBanner.tsx`, and `re-audit --previous` produced `still_observed`, `newly_observed`, `no_longer_observed`, `fix_status: "UNVERIFIED"`.
+6. **Report rendering (`render_report.py`)**: **PASS** on `report-schema.json`-compliant input (`schema_version: "1.0"`, uppercase `report_id` and `findings[].id`) for both `--format markdown` and `--format json`.
+
+### 2.4 Platform Detection Check (DEV-505, DEV-525)
+- **Tested synthetic fixtures with `detect_platforms.py`**:
+  - `vue` -> `['Vue']`, `nuxt` -> `['Nuxt']`, `flutter` -> `['Flutter']`, `react-native` -> `['React Native']`, `expo` -> `['Expo']`, `android` -> `['Android native']`, `ios` -> `['iOS native', 'iOS native']`. (**PASS**)
+  - `pwa` (`manifest.webmanifest` with `{"name":"App","display":"standalone"}`) -> `[]`. (**FAIL / BUG-02**: PWA manifest not detected).
+
+### 2.5 UX & Revenue with Synthetic Data (DEV-508, DEV-535, DEV-537, DEV-539, DEV-541)
+1. **Revenue metrics (`revenue_metrics.py`)**:
+   - Normal synthetic USD fixture (`requests=10000`, `matched_requests=8500`, `impressions=8000`, `pageviews=5000`, `active_users=2000`, `ad_revenue=40.00 USD`, `affiliate_revenue=100.00 USD`, `cohort_revenue=140.00 USD`, `cohort_observed_days=30`): Computed `ecpm=5.000000`, `match_rate_percent=85.000000`, `show_rate_percent=94.117647`, `page_rpm=8.000000`, `ad_arpdau=0.020000`, `viewability_percent=70.000000`, `affiliate_epc=0.250000`, `affiliate_conversion_percent=5.000000`, `observed_cohort_revenue_per_user=0.140000`, with `currency_conversion: "NOT_CALCULATED"`, `forecast: "NOT_CALCULATED"`. (**PASS**)
+   - Zero-denominator & missing-data fixture (`requests=0`, `pageviews=null`, `active_users=0`): Returned `value: null` with explicit reasons (`zero_denominator`, `missing_data`, `requires_observed_cohort_window`), no crashes or fabricated forecasts. (**PASS**)
+2. **Viewport geometry (`viewport_geometry.py`)**:
+   - Mobile web overlap fixture (`390x844`, ad `ad-top` overlapping `btn-close`): `ad_coverage_percent: "11.848341"`, `ad_control_overlap_union_px2: 1600`, `ad_control_overlaps: [{"ad_id": "ad-top", "control_id": "btn-close", "area_px2": 1600}]`, `assessment: "NOT_ASSESSED"`. (**PASS**)
+   - Desktop web clean fixture (`1440x900`, non-overlapping sidebar ad): `ad_coverage_percent: "5.787037"`, `ad_control_overlap_union_px2: 0`, `offscreen_ads: 0`. (**PASS**)
+3. **Live browser rendering, slow/offline, no-fill, test ads on TVT.Technology / Ngày Việt / QRKit (DEV-539, DEV-551)**: **NOT RUN** (no live browser/network test executed).
+
+---
+
+## 3. Epic-by-Epic Summary (DEV-503 to DEV-510)
+
+| Epic | Scope | Automated / Sandbox Status | Overall Epic Status | Missing / Blocking Items |
+| --- | --- | --- | --- | --- |
+| **DEV-503** (`MIG-01`..`MIG-06`) | Repo migration & preserve TaskRudder | Local git state, `v0.1.0` tag, `origin` (`thongdn-it/taskrudder.git`) intact; `migration-review.md` reviewed | **NOT RUN** (migration/rename not executed) | Owner approval for rename (`MIG-04`), remote/URL update (`MIG-05`), old/new install verification (`MIG-06`). |
+| **DEV-504** (`ARC-01`..`ARC-06`) | Monorepo architecture & independent versions | `validate_skills.py`, `261` pytest, `ruff`, standalone zip installs, `plan_skill_release.py` | **PASS** (with minor note on `taskrudder.py` CLI vs `domain-v1.json`) | Owner acceptance. |
+| **DEV-505** (`ADS-01`..`ADS-08`) | Ads Audit cleanroom & scoped editing | Scanner, 8 modes, `render_report.py`, privacy scan, sandbox patch | **FAIL** (BUG-01, BUG-02) + **NOT RUN** (original comparison) | **BUG-01**: `audit.py` lowercase `hint_id` rejected by `change_scope.py`. **BUG-02**: `detect_platforms.py` missed `manifest.webmanifest` PWA. Original Ads Audit (`ADS-01`) unavailable for parity comparison. |
+| **DEV-506** (`QA-01`..`QA-06`) | Multi-platform & host integration | Python unit/regression tests (`261 passed`), sandbox patch & re-audit | **PARTIAL / NOT RUN** | `codex`, `claude`, `gemini`, `agy` CLIs unavailable; Antigravity `ads-audit` live activation not run; live TVT.Technology / Ngày Việt / QRKit test-ad runs not run; live Jira write not run. |
+| **DEV-507** (`LAW-01`..`LAW-08`) | Law & ad network policy | `validate_policy_rules.py` structural check passed | **NOT RUN** (legal/expert review) | Qualified legal/policy expert verification required for VN, EU, UK/CH, US, Store, Network, Affiliate rules (`LAW-01`..`LAW-08`). |
+| **DEV-508** (`UX-01`..`UX-03`, `REV-01`..`REV-03`) | UX guardrails & revenue | `revenue_metrics.py` & `viewport_geometry.py` synthetic tests passed | **PARTIAL** | Live rendered placements, consent toggle, slow/offline, no-fill with test ads not run. |
+| **DEV-509** (`MKT-01`..`MKT-03`) | Brand & distribution drafts | Brand assets & bilingual channel drafts present in `assets/`, `marketing-drafts/` | **NOT RUN** (approval & posting) | Owner review and separate approval before public posting. |
+| **DEV-510** (`REL-01`..`REL-05`) | Docs, CI & release | Local CI equivalents (`pytest`, `ruff`, `validate_skills`), packaging, `plan_skill_release.py` passed | **PARTIAL / NOT RUN** | Remote GitHub Actions CI on PR, `BUG-01` fix, and separate owner approval for `taskrudder-v0.2.0` / `ads-audit-v1.0.0` release not yet performed. |
+
+---
+
+## 4. Bugs & Action Items for Codex
+
+1. **[P0 / Blocking] `BUG-01`: ID format mismatch between `audit.py` and `change_scope.py` / `report-schema.json`**
+   - **Location**: `skills/ads-audit/scripts/audit.py` (`hint_id`) vs `skills/ads-audit/scripts/change_scope.py` (`ID` regex) and `skills/ads-audit/scripts/report-schema.json`.
+   - **Symptom**: `audit.py` emits 16-char lowercase hex IDs (e.g. `9d92be340316911b`), which `change_scope.py` (`[A-Z0-9][A-Z0-9_-]{0,63}\Z`) rejects when passed to `apply_reviewed_patch.py`.
+   - **Fix**: Either generate uppercase IDs in `audit.py` (e.g. `HINT-<UPPER_HEX>`) or allow lowercase hex in `change_scope.py` / `report-schema.json`, and add an integration test passing `audit.py` output IDs directly to `apply_reviewed_patch.py`.
+2. **[P2 / Minor] `BUG-02`: `detect_platforms.py` does not detect PWA from `manifest.webmanifest`**
+   - **Location**: `skills/ads-audit/scripts/detect_platforms.py`.
+   - **Symptom**: A minimal PWA project with `manifest.webmanifest` (`{"name":"App","display":"standalone"}`) returns `[]`.
+   - **Fix**: Add `manifest.webmanifest` / `manifest.json` (`display: standalone|fullscreen|minimal-ui`) or service worker signal detection with tests.
+3. **[P2 / Info] `taskrudder.py` CLI vs `tests/fixtures/domain-v1.json`**
+   - Running `taskrudder.py validate` / `report` on `tests/fixtures/domain-v1.json` fails with actor/item reference errors and `list indices must be integers or slices, not str`. Clarify in docs/help which fixture files are CLI-compatible bundles.
