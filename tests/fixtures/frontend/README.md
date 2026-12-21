@@ -25,7 +25,7 @@ For an authorized local Docker check, build with a commit tag and run locally:
 
 ~~~sh
 docker build -t frontend-fixture:local .
-docker run --rm -p 127.0.0.1:3000:3000 frontend-fixture:local
+docker run --rm -e FIXTURE_ENABLED=true -p 127.0.0.1:3000:3000 frontend-fixture:local
 curl --fail http://127.0.0.1:3000/api/health
 ~~~
 

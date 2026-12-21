@@ -18,8 +18,8 @@ local evidence only. GitHub CI remains pending.
 | Mutation | Filter fault detected, restored tests passed twice |
 | Review exercise | Stale response defect detected in isolated copy; clean control passed |
 | Preview preflight | Missing permission and production target rejected |
-| Docker | Dockerfile and health route prepared; runtime unavailable locally |
-| Vercel / Cloudflare | No authorized target or deployment evidence |
+| Docker | Local image build succeeded with an isolated Colima runtime. Health, restart and missing configuration checks are in the Docker verification script |
+| Vercel / Cloudflare | Local Vercel, Pages and Workers runtime checks passed for route reload, filtering and missing configuration. Hosted deployments await authorized targets |
 | GitHub Actions | Workflow prepared; no remote run yet |
 | Release and legacy navigation | Await separate approval, remote checks and human acceptance |
 
@@ -38,6 +38,18 @@ python tools/check_frontend_review.py
 
 The review script uses an isolated temporary copy and requires Chromium.
 No hosted environment, public release, merge or production operation was run.
+
+After building the fixture, run `python tools/check_frontend_providers.py` for
+local provider checks. Vercel CLI must be installed for the Vercel check.
+Use `--provider cloudflare` for Pages and Workers alone. The Docker check
+requires a running Docker engine and a committed fixture. Run
+`python tools/check_frontend_docker.py` to build a SHA tagged image, check
+health and restart, and verify the missing configuration response. The script
+removes its test containers and retains the image locally.
+
+Run `python tools/check_frontend_package.py` to verify deterministic archives
+for all eight skills. The manual release workflow packages a selected skill
+and plans its tag without publishing.
 
 ## Independent review and rework
 

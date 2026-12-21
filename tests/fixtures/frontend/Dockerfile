@@ -7,7 +7,7 @@ RUN npm run build:next
 
 FROM node:22-alpine@sha256:83d923b3c7447fd998cbada9d918d67f64efc7375a104f4ce681f0e8cd496400 AS runtime
 WORKDIR /app
-ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
+ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0 FIXTURE_REQUIRE_CONFIG=true
 COPY --from=build --chown=node:node /app/apps/next/.next/standalone ./
 COPY --from=build --chown=node:node /app/apps/next/.next/static ./apps/next/.next/static
 USER node

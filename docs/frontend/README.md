@@ -53,6 +53,8 @@ python skills/taskrudder/scripts/check_skill.py skills/taskrudder
 python tools/check_frontend_install.py
 python tools/check_frontend_mutation.py
 python tools/check_frontend_review.py
+python tools/check_frontend_package.py
+python tools/check_frontend_providers.py --provider cloudflare
 ~~~
 
 The install check requires skills CLI 1.11.0 in the npm cache. Populate it with
@@ -67,3 +69,7 @@ approval. Record the exact candidate SHA, CI runs and independent reviewer
 results before requesting human acceptance.
 
 See the [local verification report](verification.md) and [review exercise](review-fixture.md).
+The provider checks require the fixture build and browser installation.
+The Vercel check also requires its CLI. For Docker verification, commit
+the fixture and run `python tools/check_frontend_docker.py` with a running
+Docker engine. Each skill has an independent release tag and dry run.

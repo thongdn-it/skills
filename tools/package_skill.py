@@ -16,10 +16,14 @@ from taskrudder_core.security import scan_file  # noqa: E402
 
 SKIP = {"__pycache__", ".venv", ".pytest_cache", ".ruff_cache"}
 EXTENSIONS = {".md", ".py", ".json", ".toml", ".txt"}
+FRONTEND_SKILLS = (
+    "react-engineering", "nextjs-engineering", "frontend-ui", "frontend-testing",
+    "frontend-review", "frontend-ci", "frontend-preview", "frontend-container",
+)
 
 
 def package(output: Path, name: str = "taskrudder") -> str:
-    if name not in {"taskrudder", "ads-audit"}:
+    if name not in {"taskrudder", "ads-audit", *FRONTEND_SKILLS}:
         raise ValueError("unknown skill")
     skill = ROOT / "skills" / name
     if name == "taskrudder":
@@ -67,7 +71,9 @@ def package(output: Path, name: str = "taskrudder") -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--skill", choices=("taskrudder", "ads-audit"), default="taskrudder")
+    parser.add_argument(
+        "--skill", choices=("taskrudder", "ads-audit", *FRONTEND_SKILLS), default="taskrudder"
+    )
     args = parser.parse_args()
     print(package(args.output, args.skill))
     return 0

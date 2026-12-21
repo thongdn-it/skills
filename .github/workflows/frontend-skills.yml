@@ -6,6 +6,7 @@ on:
       - 'skills/frontend-*/**'
       - 'tests/fixtures/frontend/**'
       - 'tools/check_frontend_*.py'
+      - 'tools/package_skill.py'
       - 'tests/test_frontend_*.py'
       - 'docs/frontend/**'
       - '.github/workflows/frontend-skills.yml'
@@ -35,6 +36,9 @@ jobs:
       - run: npm run test:e2e
       - run: python ../../../tools/check_frontend_mutation.py
       - run: python ../../../tools/check_frontend_review.py
+      - run: python ../../../tools/check_frontend_providers.py --provider cloudflare
+      - run: python ../../../tools/check_frontend_package.py
+      - run: python ../../../tools/check_frontend_docker.py
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

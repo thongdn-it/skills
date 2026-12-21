@@ -7,3 +7,7 @@ node_modules
 **/.env*
 playwright-report
 test-results
+.wrangler
+.vercel
+**/AGENTS.md
+**/*.tsbuildinfo
