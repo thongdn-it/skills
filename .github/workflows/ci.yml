@@ -38,7 +38,9 @@ jobs:
       - name: Write archive checksum
         if: matrix.python == '3.11'
         working-directory: dist
-        run: sha256sum taskrudder.zip > taskrudder.zip.sha256
+        run: |
+          sha256sum taskrudder.zip > taskrudder.zip.sha256
+          sha256sum ads-audit.zip > ads-audit.zip.sha256
       - name: Upload candidate archive
         if: matrix.python == '3.11'
         uses: actions/upload-artifact@v7
@@ -47,4 +49,13 @@ jobs:
           path: |
             dist/taskrudder.zip
             dist/taskrudder.zip.sha256
+          if-no-files-found: error
+      - name: Upload Ads Audit candidate archive
+        if: matrix.python == '3.11'
+        uses: actions/upload-artifact@v7
+        with:
+          name: ads-audit-candidate
+          path: |
+            dist/ads-audit.zip
+            dist/ads-audit.zip.sha256
           if-no-files-found: error
