@@ -154,3 +154,52 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 - **DEV-509**: **NOT RUN** (owner review & separate approval for brand/channel drafts before public posting).
 - **DEV-510**: **PARTIAL / NOT RUN** (local checks & packaging **PASS**; remote GitHub Actions CI on PR and separate owner approval for `taskrudder-v0.2.0` / `ads-audit-v1.0.0` release pending).
 - **New code bugs found on `9b9b373`**: **None**.
+
+
+---
+
+## 6. Independent Verification on Candidate `7d3ba2877ca539e51a927b3c92598bc82efef760`
+
+- **Reviewer / Agent**: `antigravity-mini` (Antigravity family, registry `PP-13`)
+- **Review date**: `2026-12-21` (`+07:00`)
+- **Candidate branch**: `feature/ads-audit-cleanroom-candidate`
+- **Candidate commit**: `7d3ba2877ca539e51a927b3c92598bc82efef760`
+- **Review branch**: `review/antigravity-dev-503-510-7d3ba28`
+- **Safety boundaries honored**: Did not access `private-audits` or private data, did not call real ad networks or live trackers, did not push, merge, rename repository, post publicly, or publish a release.
+
+### 6.1 Automated Suite, Catalog, Policy & Packaging (`7d3ba28`)
+
+| Check | Command | Expected | Actual | Status |
+| --- | --- | --- | --- | --- |
+| Skill catalog | `python tools/validate_skills.py` | Exit 0, catalog OK | `Skill catalog OK: <worktree>/skills` (exit 0) | **PASS** |
+| Policy structure | `python tools/validate_policy_rules.py` | Structure valid | `Policy record structure OK; factual and legal verification is separate` (exit 0) | **PASS** |
+| Unit & integration tests | `python -m pytest -q` | All 264 tests pass | `264 passed in 7.52s` (exit 0) | **PASS** |
+| Linter | `ruff check .` | Zero lint errors | `All checks passed!` (exit 0) | **PASS** |
+| Package TaskRudder | `python tools/package_skill.py --output <scratch>/taskrudder-7d3ba28.zip` + `smoke_package.py` | Valid archive + discovery + 4 formats | SHA256 `d703fc40b598004dc23bc9f50a62b11af6223a677c5412c0cb896d1a06f87d38`, `Skill discovery OK`, formats `["csv", "html", "json", "markdown"]` | **PASS** |
+| Package Ads Audit | `python tools/package_skill.py --skill ads-audit --output <scratch>/ads-7d3ba28.zip` + `check_ads_package.py` | Valid archive + policy copies OK | SHA256 `79b77fe6f1abd728448d63b414f1e362f767ab156b02075c3ca6381ae3e6c893`, `Ads Audit archive and policy copies OK` | **PASS** |
+| Release dry-run | `python tools/plan_skill_release.py ads-audit 0.1.0-alpha.1` & `taskrudder 0.2.0` | Dry-run JSON, `changes_made: false`, `release_approved: false` | Returned expected JSON for both skills without modifying repo | **PASS** |
+| Standalone install | Extract both zips to `<scratch>` + `check_skill.py` + `taskrudder.py validate taskrudder/assets/example.json` | Independent execution | `Skill discovery OK`, `{"valid": true, "errors": []}` | **PASS** |
+
+### 6.2 Scope / Re-Audit Verification (`7d3ba28`)
+
+- Standalone `audit.py full-audit` on `<scratch>/sandbox_app_7d3` (`feature/fix-ads`) emitted `HINT-461DFC5A2F47D23D`.
+- `apply_reviewed_patch.py --apply` with `HINT-461DFC5A2F47D23D` returned `{"applied": true, "test_status": "NOT_RUN", ...}` and modified only `src/AdBanner.tsx`.
+- `audit.py re-audit --previous` returned `still_observed: []`, `newly_observed: ["HINT-3C2ED1A9064598CE", "HINT-50EBFD43C478F77E"]`, `no_longer_observed: ["HINT-461DFC5A2F47D23D", "HINT-A148526CA6933BD8"]`, `fix_status: "UNVERIFIED"`.
+- **Status**: **PASS**
+
+### 6.3 Brand Assets & Marketing Drafts Inspection (`DEV-509` / `MKT-01`..`MKT-03`)
+
+- **Monochrome, geometric, minimalist identity (`assets/brand-drafts/`)**:
+  - `mark.svg`, `favicon.svg`, `icon-taskrudder.svg`, `icon-ads-audit.svg`: Verified `viewBox="0 0 32 32"`, `fill="currentColor"`, `role="img"`, `<title>`, simple geometric vector paths, no external images or extra colors (`tests/test_brand_assets.py` passed).
+  - `social-one.png`, `social-two.png`, `social-three.png` (`1280×640`, `< 1 MB`) and `banner-1500x500.png` (`1500×500`, `< 1 MB`): Verified dimensions and file sizes; `README.md` documents `#141414` on `#f6f6f1` palette, draft status, and pending trademark/similarity/font licensing clearance. (**PASS** as draft assets; trademark clearance & GitHub upload remain pending approval).
+- **Marketing drafts (`marketing-drafts/social-posts.md`, `marketing-drafts/tvt-introduction-vi.md`)**:
+  - Verified bilingual drafts (Facebook VI, LinkedIn/X/Reddit/Dev.to EN, TVT.Technology VI intro) are explicitly marked `Not published` / `Chưa đăng`, point to current `https://github.com/thongdn-it/taskrudder` while keeping `https://github.com/thongdn-it/skills` gated behind rename & release approval, disclose that `ads-audit` parity with private original is unverified, and contain zero private/customer data. (**PASS** as drafts; public posting requires separate owner approval).
+
+### 6.4 Remaining Open / `NOT RUN` Boundaries (`7d3ba28`)
+
+- **DEV-503**: Repo rename (`thongdn-it/taskrudder` -> `thongdn-it/skills`), remote/URL update, and old/new install verification **NOT RUN** (awaiting separate owner approval).
+- **DEV-505 (`DEV-523`)**: Original Ads Audit not in checkout (`private-audits` unaccessed); parity unverified (**NOT RUN**).
+- **DEV-506 (`DEV-550`, `DEV-551`)**: `codex`, `claude`, `gemini`, `agy` CLIs not on `PATH`; Antigravity live `ads-audit` activation, live test ads on TVT.Technology / Ngày Việt / QRKit, and live Jira writes **NOT RUN**.
+- **DEV-507 (`LAW-01`..`LAW-08`)**: Qualified legal/policy expert verification **NOT RUN**.
+- **DEV-508**: Live browser rendering (consent, slow/offline, no-fill with test ads) **NOT RUN**.
+- **DEV-509 & DEV-510**: Trademark/asset clearance, public posting approval, remote GitHub Actions CI on PR, owner acceptance, and release approval (`taskrudder-v0.2.0`, `ads-audit-v1.0.0`) remain open.
