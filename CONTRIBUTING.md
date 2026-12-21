@@ -26,8 +26,9 @@ hai ngôn ngữ khi hành vi thay đổi.
 Dùng ví dụ giả lập. Không đưa thông tin xác thực, dữ liệu workspace riêng hoặc dữ liệu
 cá nhân vào commit, mô tả PR, ảnh, log hay file đính kèm. Kiểm tra staged diff và
 file sinh ra trước khi chia sẻ; gửi chi tiết lỗ hổng theo kênh riêng trong
-[SECURITY.md](SECURITY.md). Ghi nguồn và thông báo giấy phép tài nguyên bên thứ ba;
-Chạy `python tools/check_public_files.py --staged` trước khi gửi pull request.
-xem [bản rà soát](docs/third-party-review.md). Mô tả phạm vi và bằng chứng để review. Maintainer cần duyệt phát hành,
+[SECURITY.md](SECURITY.md). Ghi nguồn và thông báo giấy phép tài nguyên bên thứ ba,
+xem [bản rà soát](docs/third-party-review.md). Chạy
+`python tools/check_public_files.py --staged` trước khi gửi pull request.
+Mô tả phạm vi và bằng chứng để review. Maintainer cần duyệt phát hành,
 tên public và thay đổi giấy phép. Xem [hướng dẫn thêm skill](docs/adding-skills.md)
 để dùng template và kiểm tra danh mục.
