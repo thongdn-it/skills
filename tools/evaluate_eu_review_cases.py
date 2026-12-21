@@ -93,8 +93,20 @@ def review(facts: dict) -> dict[str, str]:
     }
 
 
+def load_cases() -> list[dict]:
+    fixture = json.loads(CASES.read_text(encoding="utf-8"))
+    defaults = fixture["defaults"]
+    return [
+        {
+            **case,
+            "facts": {**(defaults if case.get("use_defaults", True) else {}), **case["facts"]},
+        }
+        for case in fixture["cases"]
+    ]
+
+
 def main() -> int:
-    cases = json.loads(CASES.read_text(encoding="utf-8"))
+    cases = load_cases()
     failures = [case["id"] for case in cases if review(case["facts"]) != case["expected"]]
     print(json.dumps({"cases": len(cases), "mismatches": failures}, indent=2))
     return int(bool(failures))

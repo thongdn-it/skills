@@ -1,628 +1,357 @@
-[
-  {
-    "id": "eu-established-child",
-    "facts": {
-      "personal_data": true,
-      "establishment_context": true,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": true,
-      "direct_child_service": true,
-      "below_national_consent_age": true,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
-    },
-    "expected": {
-      "gdpr_scope": "REVIEW",
-      "gdpr_child_consent": "REVIEW",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
+{
+  "defaults": {
+    "personal_data": false,
+    "establishment_context": false,
+    "eu_offer": false,
+    "eu_monitoring": false,
+    "public_international_law": false,
+    "terminal_access": false,
+    "epd_service_context": false,
+    "transmission_only": false,
+    "strictly_necessary": false,
+    "consent_basis": false,
+    "direct_child_service": false,
+    "below_national_consent_age": false,
+    "online_platform": false,
+    "section3_exempt": false,
+    "very_large_platform": false,
+    "ad_display": false,
+    "profiling": false,
+    "special_category": false,
+    "minor_reasonable_certainty": false,
+    "determines_purposes_means": false,
+    "processes_on_instructions": false
   },
-  {
-    "id": "all-facts-missing",
-    "facts": {},
-    "expected": {
-      "gdpr_scope": "UNKNOWN",
-      "gdpr_child_consent": "UNKNOWN",
-      "terminal_consent": "UNKNOWN",
-      "dsa_ad_transparency": "UNKNOWN",
-      "dsa_sensitive_profiling": "UNKNOWN",
-      "dsa_minor_profiling": "UNKNOWN",
-      "controller_role": "UNKNOWN",
-      "processor_role": "UNKNOWN"
-    }
-  },
-  {
-    "id": "outside-eu-offer",
-    "facts": {
-      "personal_data": true,
-      "establishment_context": false,
-      "eu_offer": true,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+  "cases": [
+    {
+      "id": "eu-established-child",
+      "facts": {
+        "personal_data": true,
+        "establishment_context": true,
+        "consent_basis": true,
+        "direct_child_service": true,
+        "below_national_consent_age": true
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "gdpr_child_consent": "REVIEW",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "REVIEW",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "outside-eu-monitoring",
-    "facts": {
-      "personal_data": true,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": true,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "all-facts-missing",
+      "facts": {},
+      "expected": {
+        "gdpr_scope": "UNKNOWN",
+        "gdpr_child_consent": "UNKNOWN",
+        "terminal_consent": "UNKNOWN",
+        "dsa_ad_transparency": "UNKNOWN",
+        "dsa_sensitive_profiling": "UNKNOWN",
+        "dsa_minor_profiling": "UNKNOWN",
+        "controller_role": "UNKNOWN",
+        "processor_role": "UNKNOWN"
+      },
+      "use_defaults": false
     },
-    "expected": {
-      "gdpr_scope": "REVIEW",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "terminal-tracking-no-personal-data",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": true,
-      "epd_service_context": true,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "outside-eu-offer",
+      "facts": {
+        "personal_data": true,
+        "eu_offer": true
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "REVIEW",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "necessary-requested-storage",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": true,
-      "epd_service_context": true,
-      "transmission_only": false,
-      "strictly_necessary": true,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "outside-eu-monitoring",
+      "facts": {
+        "personal_data": true,
+        "eu_monitoring": true
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "transmission-only",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": true,
-      "epd_service_context": true,
-      "transmission_only": true,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "terminal-tracking-no-personal-data",
+      "facts": {
+        "terminal_access": true,
+        "epd_service_context": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "REVIEW",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "platform-sensitive-profile",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": true,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": true,
-      "profiling": true,
-      "special_category": true,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "necessary-requested-storage",
+      "facts": {
+        "terminal_access": true,
+        "epd_service_context": true,
+        "strictly_necessary": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "REVIEW",
-      "dsa_sensitive_profiling": "REVIEW",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "platform-minor-profile",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": true,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": true,
-      "profiling": true,
-      "special_category": false,
-      "minor_reasonable_certainty": true,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "transmission-only",
+      "facts": {
+        "terminal_access": true,
+        "epd_service_context": true,
+        "transmission_only": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "REVIEW",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "REVIEW",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "section3-exempt",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": true,
-      "section3_exempt": true,
-      "very_large_platform": false,
-      "ad_display": true,
-      "profiling": true,
-      "special_category": true,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "platform-sensitive-profile",
+      "facts": {
+        "online_platform": true,
+        "ad_display": true,
+        "profiling": true,
+        "special_category": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "REVIEW",
+        "dsa_sensitive_profiling": "REVIEW",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "designated-platform",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": true,
-      "section3_exempt": true,
-      "very_large_platform": true,
-      "ad_display": true,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "platform-minor-profile",
+      "facts": {
+        "online_platform": true,
+        "ad_display": true,
+        "profiling": true,
+        "minor_reasonable_certainty": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "REVIEW",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "REVIEW",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "REVIEW",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "child-age-unknown",
-    "facts": {
-      "personal_data": true,
-      "establishment_context": true,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": true,
-      "direct_child_service": true,
-      "below_national_consent_age": null,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "section3-exempt",
+      "facts": {
+        "online_platform": true,
+        "section3_exempt": true,
+        "ad_display": true,
+        "profiling": true,
+        "special_category": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "REVIEW",
-      "gdpr_child_consent": "UNKNOWN",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "platform-role-unknown",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": null,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": true,
-      "profiling": true,
-      "special_category": true,
-      "minor_reasonable_certainty": true,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "designated-platform",
+      "facts": {
+        "online_platform": true,
+        "section3_exempt": true,
+        "very_large_platform": true,
+        "ad_display": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "REVIEW",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "UNKNOWN",
-      "dsa_sensitive_profiling": "UNKNOWN",
-      "dsa_minor_profiling": "UNKNOWN",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "publisher-not-platform",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": true,
-      "profiling": true,
-      "special_category": true,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "child-age-unknown",
+      "facts": {
+        "personal_data": true,
+        "establishment_context": true,
+        "consent_basis": true,
+        "direct_child_service": true,
+        "below_national_consent_age": null
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "gdpr_child_consent": "UNKNOWN",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "necessity-unknown",
-    "facts": {
-      "personal_data": false,
-      "establishment_context": false,
-      "eu_offer": false,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": true,
-      "epd_service_context": true,
-      "transmission_only": false,
-      "strictly_necessary": null,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": false
+    {
+      "id": "platform-role-unknown",
+      "facts": {
+        "online_platform": null,
+        "ad_display": true,
+        "profiling": true,
+        "special_category": true,
+        "minor_reasonable_certainty": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "UNKNOWN",
+        "dsa_sensitive_profiling": "UNKNOWN",
+        "dsa_minor_profiling": "UNKNOWN",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "NO_TRIGGER_ON_FACTS",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "UNKNOWN",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "controller-determines-purpose",
-    "facts": {
-      "personal_data": true,
-      "establishment_context": false,
-      "eu_offer": true,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": true,
-      "processes_on_instructions": false
+    {
+      "id": "publisher-not-platform",
+      "facts": {
+        "ad_display": true,
+        "profiling": true,
+        "special_category": true
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "REVIEW",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "REVIEW",
-      "processor_role": "NO_TRIGGER_ON_FACTS"
-    }
-  },
-  {
-    "id": "processor-follows-instructions",
-    "facts": {
-      "personal_data": true,
-      "establishment_context": false,
-      "eu_offer": true,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": false,
-      "processes_on_instructions": true
+    {
+      "id": "necessity-unknown",
+      "facts": {
+        "terminal_access": true,
+        "epd_service_context": true,
+        "strictly_necessary": null
+      },
+      "expected": {
+        "gdpr_scope": "NO_TRIGGER_ON_FACTS",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "UNKNOWN",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "REVIEW",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "NO_TRIGGER_ON_FACTS",
-      "processor_role": "REVIEW"
-    }
-  },
-  {
-    "id": "role-evidence-missing",
-    "facts": {
-      "personal_data": true,
-      "establishment_context": false,
-      "eu_offer": true,
-      "eu_monitoring": false,
-      "public_international_law": false,
-      "terminal_access": false,
-      "epd_service_context": false,
-      "transmission_only": false,
-      "strictly_necessary": false,
-      "consent_basis": false,
-      "direct_child_service": false,
-      "below_national_consent_age": false,
-      "online_platform": false,
-      "section3_exempt": false,
-      "very_large_platform": false,
-      "ad_display": false,
-      "profiling": false,
-      "special_category": false,
-      "minor_reasonable_certainty": false,
-      "determines_purposes_means": null,
-      "processes_on_instructions": null
+    {
+      "id": "controller-determines-purpose",
+      "facts": {
+        "personal_data": true,
+        "eu_offer": true,
+        "determines_purposes_means": true
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "REVIEW",
+        "processor_role": "NO_TRIGGER_ON_FACTS"
+      }
     },
-    "expected": {
-      "gdpr_scope": "REVIEW",
-      "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
-      "terminal_consent": "NO_TRIGGER_ON_FACTS",
-      "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
-      "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
-      "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
-      "controller_role": "UNKNOWN",
-      "processor_role": "UNKNOWN"
+    {
+      "id": "processor-follows-instructions",
+      "facts": {
+        "personal_data": true,
+        "eu_offer": true,
+        "processes_on_instructions": true
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "NO_TRIGGER_ON_FACTS",
+        "processor_role": "REVIEW"
+      }
+    },
+    {
+      "id": "role-evidence-missing",
+      "facts": {
+        "personal_data": true,
+        "eu_offer": true,
+        "determines_purposes_means": null,
+        "processes_on_instructions": null
+      },
+      "expected": {
+        "gdpr_scope": "REVIEW",
+        "gdpr_child_consent": "NO_TRIGGER_ON_FACTS",
+        "terminal_consent": "NO_TRIGGER_ON_FACTS",
+        "dsa_ad_transparency": "NO_TRIGGER_ON_FACTS",
+        "dsa_sensitive_profiling": "NO_TRIGGER_ON_FACTS",
+        "dsa_minor_profiling": "NO_TRIGGER_ON_FACTS",
+        "controller_role": "UNKNOWN",
+        "processor_role": "UNKNOWN"
+      }
     }
-  }
-]
+  ]
+}

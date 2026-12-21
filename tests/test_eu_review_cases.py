@@ -1,12 +1,10 @@
 """Exercise hypothetical review routing, including unknown and exception cases."""
 
-import json
-
 import pytest
 
-from tools.evaluate_eu_review_cases import CASES, all_of, any_of, review
+from tools.evaluate_eu_review_cases import all_of, any_of, load_cases, review
 
-CASES_DATA = json.loads(CASES.read_text(encoding="utf-8"))
+CASES_DATA = load_cases()
 
 
 @pytest.mark.parametrize("case", CASES_DATA, ids=lambda case: case["id"])

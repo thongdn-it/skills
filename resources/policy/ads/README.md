@@ -6,8 +6,10 @@ Run `python tools/evaluate_eu_review_cases.py` and
 `python -m pytest tests/test_eu_review_cases.py` from the repository root.
 The fixture in `eu-review-cases.json` covers territorial scope, controller and
 processor roles, terminal access and exceptions, child consent and DSA platform
-advertising. Each case stipulates facts for one processing activity. Omitted
-or null facts are unknown. False means the scenario explicitly rules out the
+advertising. Each case stipulates facts for one processing activity. The fixture
+defaults explicitly set facts to false. Cases override them, and
+`use_defaults: false` starts with unknown facts. Omitted or null facts after
+that step are unknown. False means the scenario explicitly rules out the
 fact. `REVIEW` requests examination of the provision, `UNKNOWN` requires
 more evidence and `NO_TRIGGER_ON_FACTS` applies only to the specific check.
 
