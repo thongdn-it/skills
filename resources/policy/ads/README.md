@@ -33,8 +33,8 @@ unknowns explicit.
    unresolved issue in the project issue or private review record.
 5. Run `python tools/validate_policy_rules.py` and the tests. This checks record
    structure only: it cannot verify a URL's authority, source contents, dates,
-   review, legal correctness or actual compliance. Integrate only after ADS-03 and
-   its privacy review; retest when sources or behavior change. Owner approval of
+   review, legal correctness or actual compliance. Retest when sources or behavior
+   change and review privacy impacts. Owner approval of
    the LAW-01–08 scope is recorded in [owner decisions](../../../docs/owner-decisions.md).
 
 The example records are a starting point for EU GDPR, Apple ATT, Google AdSense

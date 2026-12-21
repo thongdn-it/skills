@@ -3,9 +3,8 @@
 Source check: 2026-12-21. This research checklist is not legal advice, a verified
 rule database, or a finding about an actual product. Establish current consolidated
 law, national implementation, regulator guidance and product facts with a qualified
-reviewer. The UK and Switzerland require separate analysis. The original Ads Audit
-skill is unavailable; nothing here automatically labels a project compliant or
-changes consent settings.
+reviewer. The UK and Switzerland require separate analysis. This guidance does
+not label a project compliant or change consent settings.
 
 ## Questions and sources
 

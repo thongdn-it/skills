@@ -1,12 +1,12 @@
 # Apple App Store and Google Play review draft
 
-Source review date: 2026-12-21. Scope: research checklist for an eventual Ads Audit,
+Source review date: 2026-12-21. Scope: research checklist for Ads Audit,
 not an automated compliance rule, legal opinion, or finding about any app. Source
 pages can change; reopen the full current policy and relevant SDK documentation
 before each review. Applicable territory, distribution, audience, data flows, app
 and SDK versions, exceptions and effective dates require human assessment. This
-checklist applies to the new implementation. The private original was unavailable
-for comparison. No application, store declaration, consent decision or test result is implied here.
+checklist requires application-specific evidence. No application, store declaration,
+consent decision or test result is implied here.
 
 ## Source-based review points
 

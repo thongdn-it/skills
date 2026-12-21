@@ -1,6 +1,6 @@
 # Install and troubleshoot TaskRudder
 
-This guide covers the released TaskRudder skill and local Ads Audit candidate.
+This guide covers installing TaskRudder and Ads Audit.
 The repository was renamed to `thongdn-it/skills`. The old name redirects to
 the new repository. The default branch still contains the released TaskRudder. Installing a skill does not grant tracker permissions or validate output.
 Review the source and the skills CLI before running commands; the CLI is a separate
