@@ -290,3 +290,31 @@ Tested in isolated Git repo `<scratch>/sandbox_app` (Next.js + React + dummy `ca
 - **DEV-507**: Qualified legal/policy expert review **NOT RUN**.
 - **DEV-508**: Synthetic revenue & viewport geometry **PASS**; live browser rendering (consent, slow/offline, no-fill with test ads) **NOT RUN**.
 - **DEV-509 & DEV-510**: Trademark/asset clearance, public posting approval, remote GitHub Actions CI on PR, owner acceptance, and release approval (`taskrudder-v0.2.0`, `ads-audit-v1.0.0`) remain open.
+
+
+---
+
+## 9. Independent Review on Candidate `b4b7841b74b619c1c5432c52efac1cacd8877726`
+
+- **Reviewer / Agent**: `antigravity-mini` (Antigravity family, registry `PP-13`)
+- **Review date**: `2026-12-21` (`+07:00`)
+- **Candidate branch**: `feature/ads-audit-cleanroom-candidate`
+- **Candidate commit**: `b4b7841b74b619c1c5432c52efac1cacd8877726`
+- **Review branch**: `review/antigravity-dev-503-510-b4b7841`
+- **Diff scope (`65f9cc5..b4b7841`)**: Only `docs/host-matrix.md` changed (`+25` lines adding `## Antigravity project skill execution · 2026-12-21`).
+- **Safety boundaries honored**: Did not access `private-audits` or private data, did not call real ad networks or live trackers, did not run paid model evaluations, and did not push, merge, rename repository, post publicly, or publish a release.
+
+### 9.1 Automated Checks (`b4b7841`)
+
+| Check | Command | Actual | Status |
+| --- | --- | --- | --- |
+| Skill catalog | `python tools/validate_skills.py` | `Skill catalog OK: .../skills` (exit `0`) | **PASS** |
+| Policy structure | `python tools/validate_policy_rules.py` | `Policy record structure OK; factual and legal verification is separate` (exit `0`) | **PASS** |
+| Unit & integration tests | `python -m pytest -q` | `266 passed in 7.42s` (exit `0`) | **PASS** |
+| Linter | `ruff check .` | `All checks passed!` (exit `0`) | **PASS** |
+
+### 9.2 Host Evidence Cross-Check (`docs/host-matrix.md`)
+
+- **Ads Audit execution record**: **PASS (verified against this conversation)** — Matches the earlier turns in this session: prompted read-only review under Gemini Hydrogen Medium, reading project `SKILL.md` and references, initial repo-root scan skipping hidden `.host-eval-dev503`, and explicit `.host-eval-dev503/project` scan returning exit `0`, `assessment: "INCOMPLETE"`, `compliance: "UNKNOWN"`, `external_writes: false`, and `HINT-8DB824DACD756EC7` (`dynamic_flag` at `src/AdBanner.tsx:2`). Caveats (prompted selection, no external systems, no legal/real-ad proof) are accurately stated.
+- **TaskRudder execution record**: **NOT DIRECTLY OBSERVED IN THIS CONVERSATION** — Recorded from a separate Antigravity conversation; cannot be independently confirmed from this session's transcript alone.
+- **Remaining open boundaries**: Same as Section `8.3` (`DEV-503` repo rename, `DEV-505` private original parity, `DEV-506` external CLIs/live trackers/Jira writes, `DEV-507` legal review, `DEV-508` live browser rendering, `DEV-509` & `DEV-510` approvals/remote CI/release).
