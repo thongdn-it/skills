@@ -28,6 +28,7 @@ Install the `frontend` guide from GitHub with
 `npx skills add thongdn-it/skills --skill frontend -a codex`.
 The guide helps you preview and install upstream skills. The CLI requires
 Node.js, Python 3.11+ and network access for installation.
+For a ready-to-install selection, see the [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B).
 
 Install curated upstream skills for web and mobile engineering with the
 [frontend catalog and installer](docs/frontend/README.md). Use `frontend-skills`
@@ -129,6 +130,7 @@ Cài hướng dẫn `frontend` từ GitHub bằng
 `npx skills add thongdn-it/skills --skill frontend -a codex`.
 Hướng dẫn hỗ trợ xem trước và cài skill từ nguồn gốc. CLI cần Node.js,
 Python 3.11+ và kết nối mạng khi cài.
+Xem [pack React + Next.js trên Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) để cài bộ chọn sẵn.
 
 Cài bộ skill có sẵn từ nhiều nguồn uy tín cho web và mobile qua
 [Danh mục và hướng dẫn cài](docs/frontend/README.md). Dùng lệnh

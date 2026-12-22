@@ -30,7 +30,8 @@ passed local checks, including npm 10 and 11 and a clean packaged CLI dry-run.
 A live default Codex installation into a temporary project installed all 16
 selected skills. Other framework and agent combinations were not live-tested.
 
-The optional Skills.sh pack excludes Ads and cloud. Review the
+The [Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B) contains 11 skills and excludes Ads
+and cloud. Five default skills remain available through the direct installer. Review the
 [license audit](../docs/frontend/release-prep.md) before redistribution.
 Skills with unresolved licensing remain available through the direct installer.
 
@@ -48,5 +49,6 @@ và Expo. Expo tự kèm React Native.
 
 Dùng lệnh cài hướng dẫn ở trên và thay `codex` bằng `antigravity` nếu cần.
 Đã cài thật 16 skill mặc định cho Codex trong dự án tạm. Các tổ hợp khác chưa
-được cài thử đầy đủ. Bằng chứng và giới hạn nằm ở phần tiếng Anh cùng các liên kết PR, CI
+được cài thử đầy đủ. [Pack Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) gồm 11 skill, không kèm Ads và cloud.
+Năm skill còn lại cài trực tiếp từ nguồn. Bằng chứng và giới hạn nằm ở phần tiếng Anh cùng các liên kết PR, CI
 và [bảng giấy phép](../docs/frontend/release-prep.md).
