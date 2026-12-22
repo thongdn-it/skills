@@ -11,6 +11,24 @@ A ready-to-install [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfd
 ## Install (Node CLI & Python)
 
 Requirements are Python 3.11+, Node.js with `npm`/`npx`, and internet access.
+To install the `frontend` guide into your project, run
+
+```sh
+npx skills add thongdn-it/skills --skill frontend -a codex
+```
+
+This installs the guide. To preview the upstream React + Next.js skills without
+cloning this repository, run the published installer from your project
+
+```sh
+npm exec --yes --package=github:thongdn-it/skills#frontend-v0.1.0 -- \
+  frontend-skills install --dry-run --json --project .
+```
+
+Review the plan and warnings, then remove `--dry-run --json` to install.
+The [Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B) is another option
+for its 11 license-reviewed skills.
+
 From this repository, run `frontend-skills install` via `npm run`:
 
 ```sh
@@ -96,8 +114,26 @@ skill giữ nguyên từ nguồn gốc và không chạy script khi sao chép.
 
 ## Cài đặt
 
+Để cài hướng dẫn `frontend` vào dự án, chạy
+
+```sh
+npx skills add thongdn-it/skills --skill frontend -a codex
+```
+
+Lệnh này cài hướng dẫn. Để xem trước bộ skill React + Next.js từ nguồn gốc
+mà không cần clone repo, chạy trong dự án
+
+```sh
+npm exec --yes --package=github:thongdn-it/skills#frontend-v0.1.0 -- \
+  frontend-skills install --dry-run --json --project .
+```
+
+Đọc kế hoạch và cảnh báo rồi bỏ `--dry-run --json` để cài.
+
 [Pack React + Next.js trên Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) gồm 11 skill. Xem
 [chi tiết pack](skills-sh-pack.md) về các skill được cài trực tiếp từ nguồn.
+
+Các lệnh dưới đây chạy từ bản checkout của repo.
 
 ```sh
 # Mặc định: React + Next.js, nhóm chung web, tự kèm SEO và phát hiện i18next

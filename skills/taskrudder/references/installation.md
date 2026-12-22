@@ -5,10 +5,11 @@
 After the public release, install the skill into a Codex project with the skills CLI.
 
 ```sh
-npx skills add thongdn-it/taskrudder --skill taskrudder -a codex
+npx skills add thongdn-it/skills --skill taskrudder -a codex
 ```
 
-For the first release, pin `thongdn-it/taskrudder@v0.1.0` as the source.
+To pin version 0.2.0, use
+`https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0` as the source.
 Review the source before installing. Restart or reload the host if needed.
 For optional offline Python tools, install dependencies from
 `.agents/skills/taskrudder/scripts/requirements.txt` with Python 3.11 or newer.
@@ -23,10 +24,11 @@ settings and documents `DISABLE_TELEMETRY=1` as an opt out.
 Sau khi phát hành public, cài skill vào project Codex bằng skills CLI.
 
 ```sh
-npx skills add thongdn-it/taskrudder --skill taskrudder -a codex
+npx skills add thongdn-it/skills --skill taskrudder -a codex
 ```
 
-Để cố định bản đầu tiên, dùng `thongdn-it/taskrudder@v0.1.0` làm nguồn.
+Để cố định bản 0.2.0, dùng
+`https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0` làm nguồn.
 Xem nguồn trước khi cài. Khởi động lại hoặc reload host khi cần.
 Với công cụ Python offline tùy chọn, cài dependency từ
 `.agents/skills/taskrudder/scripts/requirements.txt` bằng Python 3.11 trở lên.

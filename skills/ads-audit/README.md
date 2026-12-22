@@ -7,21 +7,27 @@ actual ad delivery.
 
 ## Install
 
-Install the pinned version in your project:
+From your project directory, install the latest default-branch version:
 
 ```sh
-npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0 --skill ads-audit -a codex
+npx skills add thongdn-it/skills --skill ads-audit -a codex
 ```
 
 To make the skill available across projects, install it globally instead:
 
 ```sh
-npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0 --skill ads-audit -a codex --global
+npx skills add thongdn-it/skills --skill ads-audit -a codex --global
+```
+
+To pin version 1.1.0, use this source instead
+
+```sh
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0 --skill ads-audit -a codex
 ```
 
 For Claude Code, Gemini CLI or Antigravity, replace `codex` with
 `claude-code`, `gemini-cli` or `antigravity`. Reload the host if needed.
-Use `--skill taskrudder --skill ads-audit` to install both skills.
+Use `--skill taskrudder ads-audit` to install both skills.
 
 ## Ask the agent
 
@@ -110,13 +116,15 @@ test environment. See [workflow](references/workflow.md),
 Trong thư mục dự án, chạy
 
 ```sh
-npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0 --skill ads-audit -a codex
+npx skills add thongdn-it/skills --skill ads-audit -a codex
 ```
 
-Để dùng trong mọi dự án, thêm `--global` vào lệnh cài đặt.
+Để dùng trong mọi dự án, thêm `--global`. Để cố định bản 1.1.0, thay nguồn bằng
+`https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0`.
 
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` nếu dùng
 host tương ứng. Tải lại ứng dụng nếu kỹ năng chưa xuất hiện.
+Dùng `--skill taskrudder ads-audit` để cài cả hai skill.
 
 ### Bắt đầu kiểm tra
 
