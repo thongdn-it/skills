@@ -86,7 +86,11 @@ def install(commands: list[tuple[list[str], list[str]]], project: Path) -> None:
             subprocess.run(command, cwd=stage, check=True)
         for name in names:
             skill = stage / ".agents" / "skills" / name
-            if not (skill / "SKILL.md").is_file() or any(p.is_symlink() for p in skill.rglob("*")):
+            if (
+                skill.is_symlink()
+                or not (skill / "SKILL.md").is_file()
+                or any(p.is_symlink() for p in skill.rglob("*"))
+            ):
                 raise ValueError(f"Missing or unsafe staged skill: {name}")
         destination.mkdir(parents=True, exist_ok=True)
         for name in names:

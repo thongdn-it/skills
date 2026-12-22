@@ -62,3 +62,25 @@ def test_staged_skills_are_copied(tmp_path: Path, monkeypatch):
     monkeypatch.setattr("subprocess.run", download)
     install([(["npx"], ["example"])], tmp_path)
     assert (tmp_path / ".agents/skills/example/SKILL.md").read_text(encoding="utf-8") == "upstream"
+
+
+def test_staged_skill_symlink_is_rejected(tmp_path: Path, monkeypatch):
+    def download(command, *, cwd, check):
+        base = cwd / ".agents/skills"
+        base.mkdir(parents=True)
+        other = cwd / "outside"
+        other.mkdir()
+        (other / "SKILL.md").write_text("outside", encoding="utf-8")
+        (base / "example").symlink_to(other, target_is_directory=True)
+
+    monkeypatch.setattr("subprocess.run", download)
+    with pytest.raises(ValueError, match="unsafe staged skill"):
+        install([(["npx"], ["example"])], tmp_path)
+    assert not (tmp_path / ".agents").exists()
+
+
+def test_missing_staged_skill_is_rejected(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr("subprocess.run", lambda *args, **kwargs: None)
+    with pytest.raises(ValueError, match="Missing or unsafe staged skill"):
+        install([(["npx"], ["example"])], tmp_path)
+    assert not (tmp_path / ".agents").exists()
