@@ -14,5 +14,6 @@
   clouds/CI/monitoring/Figma/analytics/Ads, legacy `--profile` compatibility).
 - Add pre-release license/warning audit and React + Next.js Skills.sh pack
   preparation guide (excluding Ads and cloud skills).
-- Not yet pushed, PR'd, merged, tagged, packed, or published. Historical tag
+- Use an npm script for local checkout execution across npm versions.
+- Historical tag
   `v0.1.0` remains unchanged.

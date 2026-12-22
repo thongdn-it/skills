@@ -28,7 +28,7 @@ scripts (for example, `curl ... | bash`).
 
    ```sh
    # Local checkout of thongdn-it/skills
-   npm exec -- frontend-skills install --dry-run --json --project /path/to/app
+   npm run frontend-skills -- install --dry-run --json --project /path/to/app
 
    # Or legacy profile preview
    python3 tools/install_frontend_skills.py --profile core --dry-run --json

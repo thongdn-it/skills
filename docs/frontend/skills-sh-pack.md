@@ -9,7 +9,7 @@ Target scope: Default `react` + `nextjs` web bundle, explicitly **excluding**
 Resolved directly by:
 
 ```sh
-npm exec -- frontend-skills install --dry-run --json --project /path/to/clean-project
+npm run frontend-skills -- install --dry-run --json --project /path/to/clean-project
 ```
 
 | # | Skill | Group | Repository | Pinned Commit | License |
@@ -52,7 +52,7 @@ npm exec -- frontend-skills install --dry-run --json --project /path/to/clean-pr
 3. Preview the exact resolved command list without modifying the project:
 
    ```sh
-   npm exec -- frontend-skills install \
+   npm run frontend-skills -- install \
      --dry-run --json \
      --agent codex \
      --project /path/to/react-nextjs-app

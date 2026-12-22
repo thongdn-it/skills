@@ -87,14 +87,35 @@ test("expo dry-run pulls react-native, skips seo/browser tools, detects i18next"
   }
 });
 
-test("npm exec works with --dry-run and legacy --profile", () => {
+test("npm run works with --dry-run and legacy --profile", () => {
   const res = spawnSync(
     "npm",
-    ["exec", "--", "frontend-skills", "install", "--profile", "core", "--dry-run", "--json"],
+    ["run", "--silent", "frontend-skills", "--", "install", "--profile", "core", "--dry-run", "--json"],
     { encoding: "utf-8" },
   );
   assert.equal(res.status, 0, res.stderr);
   const data = JSON.parse(res.stdout);
   assert.deepEqual(data.profiles, ["core"]);
   assert.equal(data.skills.length, 4);
+});
+
+test("packed CLI runs from a clean directory", () => {
+  const dir = mkdtempSync(join(tmpdir(), "fs-package-"));
+  try {
+    const pack = spawnSync("npm", ["pack", "--silent", "--pack-destination", dir], {
+      encoding: "utf-8",
+    });
+    assert.equal(pack.status, 0, pack.stderr);
+    const archive = join(dir, pack.stdout.trim());
+    const run = spawnSync(
+      "npm",
+      ["exec", "--offline", "--yes", `--package=${archive}`, "--",
+        "frontend-skills", "install", "--dry-run", "--json", "--project", dir],
+      { cwd: dir, encoding: "utf-8" },
+    );
+    assert.equal(run.status, 0, run.stderr);
+    assert.deepEqual(JSON.parse(run.stdout).frameworks, ["react", "nextjs"]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

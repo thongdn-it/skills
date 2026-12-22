@@ -8,17 +8,17 @@ executing their scripts.
 ## Install (Node CLI & Python)
 
 Requirements are Python 3.11+, Node.js with `npm`/`npx`, and internet access.
-From this repository, run `frontend-skills install` via `npm exec`:
+From this repository, run `frontend-skills install` via `npm run`:
 
 ```sh
 # Default: React + Next.js, common web/UI/security/review skills, auto SEO, i18next if detected
-npm exec -- frontend-skills install --agent codex --project /path/to/app
+npm run frontend-skills -- install --agent codex --project /path/to/app
 
 # Preview plan (including platform, SEO/i18n decision, warnings, and commands)
-npm exec -- frontend-skills install --dry-run --framework expo --ci --ads --agent antigravity --project /path/to/app
+npm run frontend-skills -- install --dry-run --framework expo --ci --ads --agent antigravity --project /path/to/app
 
 # Mix frameworks and repeat cloud/agent flags
-npm exec -- frontend-skills install --framework vue --framework expo --cloud cloudflare --cloud azure --agent codex --agent antigravity --project /path/to/app
+npm run frontend-skills -- install --framework vue --framework expo --cloud cloudflare --cloud azure --agent codex --agent antigravity --project /path/to/app
 ```
 
 Legacy profile mode remains supported:
@@ -95,10 +95,10 @@ skill giữ nguyên từ nguồn gốc và không chạy script khi sao chép.
 
 ```sh
 # Mặc định: React + Next.js, nhóm chung web, tự kèm SEO và phát hiện i18next
-npm exec -- frontend-skills install --agent codex --project /duong-dan/du-an
+npm run frontend-skills -- install --agent codex --project /duong-dan/du-an
 
 # Xem trước với Expo, CI và Ads (tự kèm React Native, bỏ qua SEO/browser tool)
-npm exec -- frontend-skills install --dry-run --framework expo --ci --ads --agent antigravity --project /duong-dan/du-an
+npm run frontend-skills -- install --dry-run --framework expo --ci --ads --agent antigravity --project /duong-dan/du-an
 
 # Tương thích ngược với --profile
 python3 tools/install_frontend_skills.py --profile core --agent codex --project /duong-dan/du-an
