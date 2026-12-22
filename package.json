@@ -1,11 +1,22 @@
 {
   "name": "thong-dang-skills-review-tests",
   "private": true,
+  "bin": {
+    "frontend-skills": "./bin/frontend-skills.mjs"
+  },
   "scripts": {
     "test:affiliate": "node tools/check_affiliate_fixture.cjs",
-    "test:vietnam": "node tools/check_vietnam_fixture.cjs"
+    "test:vietnam": "node tools/check_vietnam_fixture.cjs",
+    "test:frontend": "node --test tests/test_frontend_cli.mjs",
+    "frontend-skills": "node bin/frontend-skills.mjs"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"
-  }
+  },
+  "version": "0.0.0",
+  "files": [
+    "bin/frontend-skills.mjs",
+    "tools/install_frontend_skills.py",
+    "catalog/frontend-sources.json"
+  ]
 }
