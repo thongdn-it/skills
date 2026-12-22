@@ -63,7 +63,7 @@ corresponding host. Reload the host if needed. See the
 
 To pin a release, use `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`,
 `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` or
-`https://github.com/thongdn-it/skills/tree/frontend-v0.1.0` as the source.
+`https://github.com/thongdn-it/skills/tree/frontend-v0.2.0` as the source.
 
 ### Usage
 
@@ -166,7 +166,7 @@ và [bảng tương thích](docs/host-matrix.md) để biết phạm vi đã ki�
 
 Để cố định phiên bản, dùng `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`,
 `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` hoặc
-`https://github.com/thongdn-it/skills/tree/frontend-v0.1.0` làm nguồn cài đặt.
+`https://github.com/thongdn-it/skills/tree/frontend-v0.2.0` làm nguồn cài đặt.
 
 ### Sử dụng
 
