@@ -2,34 +2,229 @@
   "installer": "skills@1.11.0",
   "sources": [
     {
+      "repository": "Leonxlnx/taste-skill",
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "design-taste-frontend": ["common-all"]
+      }
+    },
+    {
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "path": ".claude/skills",
+      "license": "MIT",
+      "skills": {
+        "ui-ux-pro-max": ["common-all"]
+      }
+    },
+    {
+      "repository": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "path": "skills",
+      "license": "Apache-2.0",
+      "skills": {
+        "frontend-design": ["common-all"]
+      }
+    },
+    {
+      "repository": "uizze/uizze",
+      "commit": "f313e5720d0f1c439f1733d66d48a5f71c6100c8",
+      "path": "skills",
+      "license": "Apache-2.0 (SKILL.md) / MIT (repo root LICENSE)",
+      "notes": "Verify Apache-2.0 attribution / NOTICE requirements alongside root MIT LICENSE before redistribution.",
+      "skills": {
+        "anti-ui-slop": ["common-all"]
+      }
+    },
+    {
       "repository": "vercel-labs/agent-skills",
       "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "path": "skills",
+      "license": "MIT (frontmatter on react-best-practices, composition-patterns, react-native-skills); no root LICENSE file",
+      "notes": "web-design-guidelines and deploy-to-vercel do not include a root LICENSE file at the pinned commit; review upstream terms before redistribution.",
       "skills": {
-        "vercel-react-best-practices": ["core"],
-        "vercel-composition-patterns": ["core"],
-        "web-design-guidelines": ["core"],
+        "vercel-react-best-practices": ["core", "react"],
+        "vercel-composition-patterns": ["core", "react"],
+        "web-design-guidelines": ["core", "common-all"],
+        "vercel-react-native-skills": ["react-native"],
         "deploy-to-vercel": ["vercel"]
+      }
+    },
+    {
+      "repository": "microsoft/skills",
+      "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "path": ".github/skills",
+      "license": "MIT",
+      "skills": {
+        "frontend-design-review": ["common-all"]
+      }
+    },
+    {
+      "repository": "microsoft/playwright-cli",
+      "commit": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+      "path": "skills",
+      "license": "Apache-2.0",
+      "skills": {
+        "playwright-cli": ["common-web"]
       }
     },
     {
       "repository": "cloudflare/skills",
       "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
       "path": "skills",
+      "license": "Apache-2.0",
       "skills": {
-        "web-perf": ["core"],
+        "web-perf": ["core", "common-web"],
         "workers-best-practices": ["cloudflare"],
         "wrangler": ["cloudflare"],
         "nextjs-on-cloudflare": ["cloudflare"]
       }
     },
     {
+      "repository": "github/awesome-copilot",
+      "commit": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "security-review": ["common-all"],
+        "review-and-refactor": ["common-all"]
+      }
+    },
+    {
+      "repository": "vercel/next.js",
+      "commit": "40c3657a2d2dd64ab172f9f18701205d61f07220",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "next-performance": ["nextjs"],
+        "next-bundle-optimizer": ["nextjs"],
+        "next-dev-loop": ["nextjs"]
+      }
+    },
+    {
+      "repository": "vuejs-ai/skills",
+      "commit": "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "vue-best-practices": ["vue"],
+        "vue-router-best-practices": ["vue"],
+        "vue-pinia-best-practices": ["vue"],
+        "vue-testing-best-practices": ["vue"]
+      }
+    },
+    {
+      "repository": "angular/skills",
+      "commit": "222582e10e0e7cee2ed521e57c6fd5ea951aa7f4",
+      "path": "angular-developer",
+      "license": "MIT (SKILL.md frontmatter; no root LICENSE file)",
+      "notes": "Single-skill directory source; verify upstream license terms before redistribution.",
+      "skills": {
+        "angular-developer": ["angular"]
+      }
+    },
+    {
+      "repository": "sveltejs/ai-tools",
+      "commit": "32e081d9b0e5f444bbdfda1cdad6a67a57275692",
+      "path": "tools/skills",
+      "license": "MIT",
+      "skills": {
+        "svelte-core-bestpractices": ["svelte"],
+        "svelte-code-writer": ["svelte"]
+      }
+    },
+    {
+      "repository": "callstackincubator/agent-skills",
+      "commit": "59e9d17446a248b21d86f078fcd0bd2d36db1ca4",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "react-native-best-practices": ["react-native"]
+      }
+    },
+    {
+      "repository": "callstack/react-native-testing-library",
+      "commit": "e2d987e3a7bdd16ce906efb9173b415ab06fcaa1",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "react-native-testing": ["react-native"]
+      }
+    },
+    {
+      "repository": "expo/skills",
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "path": "plugins/expo/skills",
+      "license": "MIT",
+      "skills": {
+        "expo-overview": ["expo"],
+        "expo-router": ["expo"],
+        "expo-native-ui": ["expo"],
+        "expo-data-fetching": ["expo"],
+        "eas-workflows": ["ci-expo"]
+      }
+    },
+    {
+      "repository": "coreyhaines31/marketingskills",
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "seo-audit": ["seo"],
+        "analytics": ["analytics"]
+      }
+    },
+    {
+      "repository": "i18next/i18next-cli",
+      "commit": "283912929a61ccbb3a123c6680c5a28623f92ce0",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "i18next-localization": ["i18n-i18next"]
+      }
+    },
+    {
+      "repository": "openai/skills",
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated",
+      "license": "Apache-2.0 (sentry, gh-fix-ci); Figma Developer Terms (figma-implement-design)",
+      "notes": "SECURITY: sentry/SKILL.md documents `curl https://cli.sentry.dev/install -fsS | bash`; review before executing any install command. LICENSE: figma-implement-design is governed by Figma Developer Terms.",
+      "skills": {
+        "sentry": ["monitoring"],
+        "figma-implement-design": ["figma"],
+        "gh-fix-ci": ["ci"]
+      }
+    },
+    {
       "repository": "aws/agent-toolkit-for-aws",
       "commit": "926b7356d4d79374f583fa3415092c36ae60da11",
       "path": "plugins/aws-core/skills",
+      "license": "Apache-2.0",
       "skills": {
         "aws-amplify": ["aws"],
         "aws-sdk-js-v3-usage": ["aws"]
+      }
+    },
+    {
+      "repository": "microsoft/azure-skills",
+      "commit": "c1ec25e7d32522928a97abf20247435bb4773378",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "azure-prepare": ["azure"],
+        "azure-validate": ["azure"],
+        "azure-deploy": ["azure"]
+      }
+    },
+    {
+      "repository": "thongdn-it/skills",
+      "commit": "eb48a1195f650d9285d6d846ddf457db22e245ec",
+      "path": "skills",
+      "license": "MIT",
+      "skills": {
+        "ads-audit": ["ads"]
       }
     }
   ]

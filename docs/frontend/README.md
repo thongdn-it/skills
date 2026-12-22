@@ -1,76 +1,115 @@
 # Frontend skills from upstream vendors
 
-This catalog installs existing skills directly from the vendors' GitHub
-repositories. The catalog and installer are maintained here. Skill instructions
-remain in their upstream repositories and are fetched at pinned commits.
+This catalog installs curated, existing skills directly from upstream GitHub
+repositories at pinned 40-character commits. The catalog and installer are
+maintained here; upstream skill instructions are copied verbatim without
+executing their scripts.
 
-## Install
+## Install (Node CLI & Python)
 
-Requirements are Python 3.11+, Node.js with npx, and internet access. From this
-repository, run the following in a terminal. Use `--project` to target your app.
+Requirements are Python 3.11+, Node.js with `npm`/`npx`, and internet access.
+From this repository, run `frontend-skills install` via `npm exec`:
 
 ```sh
-python3 tools/install_frontend_skills.py --profile all --agent codex --project /path/to/app
+# Default: React + Next.js, common web/UI/security/review skills, auto SEO, i18next if detected
+npm exec -- frontend-skills install --agent codex --project /path/to/app
+
+# Preview plan (including platform, SEO/i18n decision, warnings, and commands)
+npm exec -- frontend-skills install --dry-run --framework expo --ci --ads --agent antigravity --project /path/to/app
+
+# Mix frameworks and repeat cloud/agent flags
+npm exec -- frontend-skills install --framework vue --framework expo --cloud cloudflare --cloud azure --agent codex --agent antigravity --project /path/to/app
 ```
 
-The default profile is `core` and the default agent is `codex`. Repeat
-`--profile` and `--agent` to combine choices. Codex and Antigravity share the
-project's `.agents/skills` directory in the tested installer version.
+Legacy profile mode remains supported:
 
 ```sh
-python3 tools/install_frontend_skills.py --profile core --profile cloudflare --agent antigravity --project /path/to/app
+python3 tools/install_frontend_skills.py --profile core --agent codex --project /path/to/app
 python3 tools/install_frontend_skills.py --profile all --dry-run
 ```
 
-The installer stages downloads before copying skills into the project. Existing
-skill directories are never overwritten. Move an existing directory aside to
-install a new pinned version. Reload the agent and check skill discovery after
-installation. This does not deploy an app or configure cloud credentials.
+### Flags
 
-## Catalog
+| Flag | Values / behavior |
+| --- | --- |
+| `--dry-run` | Print planned commands without modifying the project. |
+| `--json` | Output the dry-run plan as JSON. |
+| `--project <path>` | Target project directory (defaults to current directory). |
+| `--agent <name>` | Repeatable: `codex`, `antigravity` (default: `codex`). Deduplicated. |
+| `--framework <name>` | Repeatable: `react`, `nextjs`, `vue`, `angular`, `svelte`, `react-native`, `expo`. Omitting `--framework` defaults to `react` + `nextjs`; specifying any replaces the default. `expo` automatically includes `react-native` (reverse does not). |
+| `--cloud <name>` | Repeatable: `vercel`, `cloudflare`, `aws`, `azure`. |
+| `--analytics` | Include `analytics` (does **not** pull `ads-audit`). |
+| `--monitoring` | Include `sentry` (review its CLI install warning first). |
+| `--figma` | Include `figma-implement-design` (governed by Figma Developer Terms). |
+| `--ci` | Include `gh-fix-ci` (and `eas-workflows` when `expo` is selected). Does **not** pull any cloud. |
+| `--ads` | Include `ads-audit` from `thongdn-it/skills` (single skill for web/mobile). |
+| `--profile <name>` | Legacy mode: `core`, `vercel`, `cloudflare`, `aws`, `azure`, `all`. |
 
-| Profile | Upstream skill | Purpose |
-| --- | --- | --- |
-| core | [vercel-react-best-practices](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices) | React and Next.js performance |
-| core | [vercel-composition-patterns](https://github.com/vercel-labs/agent-skills/tree/main/skills/composition-patterns) | Component composition |
-| core | [web-design-guidelines](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) | UI and accessibility review |
-| core | [web-perf](https://github.com/cloudflare/skills/tree/main/skills/web-perf) | Web performance and Core Web Vitals |
-| vercel | [deploy-to-vercel](https://github.com/vercel-labs/agent-skills/tree/main/skills/deploy-to-vercel) | Vercel deployment workflows |
-| cloudflare | [workers-best-practices](https://github.com/cloudflare/skills/tree/main/skills/workers-best-practices) | Workers development |
-| cloudflare | [wrangler](https://github.com/cloudflare/skills/tree/main/skills/wrangler) | Wrangler CLI workflows |
-| cloudflare | [nextjs-on-cloudflare](https://github.com/cloudflare/skills/tree/main/skills/nextjs-on-cloudflare) | Next.js on Workers |
-| aws | [aws-amplify](https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-core/skills/aws-amplify) | Hosting and app features on AWS |
-| aws | [aws-sdk-js-v3-usage](https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-core/skills/aws-sdk-js-v3-usage) | AWS SDK for JavaScript |
+## Platform rules
 
-`all` combines every profile. Start with `core` and add cloud profiles when
-needed. The exact source commits and CLI version are in
-[the catalog](../../catalog/frontend-sources.json). Upstream licenses and notices
-apply to the respective skills.
+- **Web / mixed**: includes `common-all`, browser/web tools (`playwright-cli`, `web-perf`), and auto-includes `seo-audit`.
+- **Pure native (`react-native`, `expo`)**: includes `common-all` and native framework skills; skips browser-only tools (`playwright-cli`, `web-perf`) and skips `seo-audit`.
+- **i18n (`i18next-localization`)**: auto-included only when an `i18next` package is detected in `package.json` or an `i18next` config file is present; otherwise skipped and reported.
 
-## Security and updates
+All downloads are staged in a temporary directory first. Existing skill
+directories are never overwritten, symlink destinations or symlinked staged
+files are rejected, and partial copy failures roll back only directories
+created during that run. No cloud or third-party accounts are connected.
 
-Review upstream instructions and any included scripts before allowing an agent
-to use them. The skills CLI may display third-party security assessments,
-including high-risk findings for deployment-related skills. Review the linked
-findings and grant cloud permissions only when needed. Deployment instructions
-can lead to external changes and costs. A reputable publisher alone does not
-guarantee a skill is safe.
+## Catalog overview
 
-To update, review the upstream changes and license at the new commit, update
-the catalog SHA, run the installer tests, and rehearse installation in a
-temporary project. Do not update to an unpinned branch.
+Exact pinned SHAs, paths, licenses, and warnings live in
+[catalog/frontend-sources.json](../../catalog/frontend-sources.json).
+
+| Group | Skills & upstream repositories |
+| --- | --- |
+| Common (all platforms) | `design-taste-frontend` (`Leonxlnx/taste-skill`), `ui-ux-pro-max` (`nextlevelbuilder/ui-ux-pro-max-skill`), `frontend-design` (`anthropics/skills`), `anti-ui-slop` (`uizze/uizze`), `web-design-guidelines` (`vercel-labs/agent-skills`), `frontend-design-review` (`microsoft/skills`), `security-review` & `review-and-refactor` (`github/awesome-copilot`) |
+| Common (web / mixed) | `playwright-cli` (`microsoft/playwright-cli`), `web-perf` (`cloudflare/skills`) |
+| Auto (SEO / i18n) | `seo-audit` (`coreyhaines31/marketingskills`), `i18next-localization` (`i18next/i18next-cli`) |
+| React / Next.js | `vercel-react-best-practices` & `vercel-composition-patterns` (`vercel-labs/agent-skills`); `next-performance`, `next-bundle-optimizer`, `next-dev-loop` (`vercel/next.js`) |
+| Vue / Angular / Svelte | `vue-best-practices`, `vue-router-best-practices`, `vue-pinia-best-practices`, `vue-testing-best-practices` (`vuejs-ai/skills`); `angular-developer` (`angular/skills`); `svelte-core-bestpractices`, `svelte-code-writer` (`sveltejs/ai-tools`) |
+| React Native / Expo | `vercel-react-native-skills` (`vercel-labs/agent-skills`), `react-native-best-practices` (`callstackincubator/agent-skills`), `react-native-testing` (`callstack/react-native-testing-library`); `expo-overview`, `expo-router`, `expo-native-ui`, `expo-data-fetching` (`expo/skills`) |
+| Optional flags | `analytics` (`coreyhaines31/marketingskills`), `sentry` / `figma-implement-design` / `gh-fix-ci` (`openai/skills`), `eas-workflows` (`expo/skills`), `ads-audit` (`thongdn-it/skills`) |
+| Clouds | `deploy-to-vercel` (`vercel-labs/agent-skills`), `workers-best-practices` / `wrangler` / `nextjs-on-cloudflare` (`cloudflare/skills`), `aws-amplify` / `aws-sdk-js-v3-usage` (`aws/agent-toolkit-for-aws`), `azure-prepare` / `azure-validate` / `azure-deploy` (`microsoft/azure-skills`) |
+
+## Security and license notes
+
+Review upstream instructions, scripts, and license terms before using them:
+
+- `openai/skills` `sentry`: its `SKILL.md` documents `curl https://cli.sentry.dev/install -fsS | bash`. Do not run piped shell installers blindly; the frontend installer only copies skill files.
+- `openai/skills` `figma-implement-design`: governed by Figma Developer Terms (not MIT/Apache-2.0).
+- `uizze/uizze` `anti-ui-slop`: `SKILL.md` states `Apache-2.0` while the repository root `LICENSE` is `MIT`; verify attribution/NOTICE requirements before redistribution.
+- `vercel-labs/agent-skills` & `angular/skills`: no root `LICENSE` file at the pinned commit; check individual frontmatter and upstream terms.
+
+To update a pin, review upstream changes and license at the new commit, update
+the 40-character SHA in `catalog/frontend-sources.json`, run the test suite, and
+rehearse installation in a temporary project.
 
 # Tiếng Việt
 
-Đây là danh mục cài trực tiếp skill có sẵn từ Vercel, Cloudflare và AWS.
-Kho này chỉ duy trì danh mục và công cụ cài đặt. Xem bảng phía trên để biết
-từng skill và công dụng.
+Danh mục này cài trực tiếp các skill uy tín có sẵn từ kho GitHub gốc theo commit
+40 ký tự đã ghim. Kho này chỉ duy trì danh mục và công cụ cài đặt; nội dung
+skill giữ nguyên từ nguồn gốc và không chạy script khi sao chép.
 
-Cài `core` cho React/Next.js và kiểm tra giao diện, hiệu năng. Thêm
-`vercel`, `cloudflare` hoặc `aws` khi dự án dùng nền tảng tương ứng.
-Dùng `all` để cài cả 10 skill cùng lúc. Lệnh cài ở phần Install nhận đường dẫn
-dự án qua `--project`. Xem trước lệnh bằng `--dry-run`.
+## Cài đặt
 
-Kiểm tra hướng dẫn, script và cảnh báo bảo mật của bên thứ ba trước khi cho
-agent sử dụng. Các skill triển khai có thể thay đổi tài nguyên và phát sinh chi phí.
-Công cụ sẽ dừng nếu thư mục skill đã tồn tại.
+```sh
+# Mặc định: React + Next.js, nhóm chung web, tự kèm SEO và phát hiện i18next
+npm exec -- frontend-skills install --agent codex --project /duong-dan/du-an
+
+# Xem trước với Expo, CI và Ads (tự kèm React Native, bỏ qua SEO/browser tool)
+npm exec -- frontend-skills install --dry-run --framework expo --ci --ads --agent antigravity --project /duong-dan/du-an
+
+# Tương thích ngược với --profile
+python3 tools/install_frontend_skills.py --profile core --agent codex --project /duong-dan/du-an
+```
+
+- Không truyền `--framework` thì mặc định là `react` + `nextjs`. Truyền rõ sẽ thay thế mặc định.
+- `expo` tự kèm `react-native`; chiều ngược lại không kèm `expo`.
+- Web/hỗn hợp tự kèm `seo-audit` và công cụ browser (`playwright-cli`, `web-perf`); native thuần bỏ qua.
+- `i18next-localization` chỉ tự cài khi phát hiện `i18next` trong `package.json` hoặc file cấu hình tương thích; nếu chưa rõ sẽ báo bỏ qua.
+- `--analytics` không kéo `--ads`; `--ci` không kéo cloud; `--ads` thêm đúng một `ads-audit` của `thongdn-it/skills`.
+- Không ghi đè thư mục skill đã có, từ chối symlink, dọn thư mục mới tạo nếu copy lỗi giữa chừng, và không tự kết nối tài khoản nào.
+
+Xem cảnh báo bảo mật và giấy phép ở phần tiếng Anh phía trên và chi tiết commit tại
+[catalog/frontend-sources.json](../../catalog/frontend-sources.json).

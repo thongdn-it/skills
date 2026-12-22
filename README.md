@@ -24,12 +24,15 @@ Python tools for use within a project.
 
 ### Frontend skill bundle
 
-Install existing Vercel, Cloudflare and AWS skills with the
-[frontend catalog and installer](docs/frontend/README.md). Use `--profile all`
-for the full bundle or `core` for everyday frontend work.
+Install curated upstream skills for web and mobile engineering with the
+[frontend catalog and installer](docs/frontend/README.md). Use `frontend-skills`
+via `npm exec` (defaults to `react` + `nextjs` with auto-included SEO for web
+projects and i18next detection) or keep the legacy `--profile` mode.
 
 ```sh
-python3 tools/install_frontend_skills.py --profile all --agent codex --project /path/to/app
+npm exec -- frontend-skills install --dry-run --project /path/to/app
+npm exec -- frontend-skills install --framework vue --cloud cloudflare --agent codex --project /path/to/app
+python3 tools/install_frontend_skills.py --profile core --agent codex --project /path/to/app
 ```
 
 ### Installation
@@ -117,9 +120,10 @@ Python tùy chọn để sử dụng trong dự án.
 
 ### Bộ skill frontend
 
-Cài các skill có sẵn từ Vercel, Cloudflare và AWS qua
-[Danh mục và hướng dẫn cài](docs/frontend/README.md). Dùng `--profile all` cho
-toàn bộ hoặc `core` cho công việc frontend hằng ngày.
+Cài bộ skill có sẵn từ nhiều nguồn uy tín cho web và mobile qua
+[Danh mục và hướng dẫn cài](docs/frontend/README.md). Dùng lệnh
+`npm exec -- frontend-skills install` (mặc định `react` + `nextjs`, tự kèm SEO
+cho web và tự phát hiện `i18next`) hoặc giữ chế độ cũ `--profile`.
 
 ### Cài đặt
 
