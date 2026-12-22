@@ -30,4 +30,23 @@ temporary project and do not modify shared branches, publish, or deploy.
   confirm the upstream repository was public. Independent security review
   remains outstanding.
 
-Independent Antigravity results are pending.
+## Independent Antigravity results
+
+Antigravity reported verification of candidate
+`902d853c489f521180adaf4adc48cbe0a6d07a90` on
+`feature/selectable-frontend-skills`.
+
+- Skills CLI discovery found exactly three repository skills.
+- Standalone installation and default and Expo previews passed. The previews
+  did not modify the target project.
+- Upstream `seo-audit` installation for Codex and Antigravity passed.
+  Antigravity reported Gen Safe and Socket zero alerts, with one Snyk Medium
+  warning. Review the [Snyk report](https://skills.sh/coreyhaines31/marketingskills/seo-audit/security/snyk)
+  before using that skill.
+- Catalog and policy validators, static TaskRudder discovery, 587 Python tests
+  and 13 subtests, six frontend CLI tests, and Ruff passed.
+- Antigravity could not run Codex host discovery because its environment lacked
+  the Codex CLI. The local check above passed with zero host errors.
+
+These are local and independent test results. GitHub CI and human acceptance
+remain pending. No release or deployment was performed.
