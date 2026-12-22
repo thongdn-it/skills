@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-rc.1 (Unreleased local candidate)
+## 0.1.0
 
 - Add `skills/frontend/SKILL.md` wrapper skill guiding safe `frontend-skills`
   CLI installation from GitHub or a local checkout without auto-installing on
@@ -15,5 +15,4 @@
 - Add pre-release license/warning audit and React + Next.js Skills.sh pack
   preparation guide (excluding Ads and cloud skills).
 - Use an npm script for local checkout execution across npm versions.
-- Historical tag
-  `v0.1.0` remains unchanged.
+- Release under the skill-specific tag `frontend-v0.1.0`. Historical `v0.1.0` remains unchanged.

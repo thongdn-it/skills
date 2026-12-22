@@ -1,18 +1,13 @@
 # Changelog
 
-## Unreleased
+## Frontend 0.1.0
 
-### Frontend 0.1.0-rc.1 (Local release preparation)
-
-- Add `skills/frontend/SKILL.md` wrapper skill guiding safe `frontend-skills` CLI
-  installation from GitHub or a local checkout (never auto-installs on load).
-- Prepare license/warning audit (`docs/frontend/release-prep.md`) and React +
-  Next.js Skills.sh pack guide excluding Ads and cloud skills
-  (`docs/frontend/skills-sh-pack.md`).
-- Not yet pushed, PR'd, merged, tagged, packed, or published.
+- Add the frontend guide, pinned upstream catalog and cross-platform installer.
+- Support React and Next.js by default, with optional frameworks, cloud and Ads.
+- Add portable npm packaging, installation checks and bilingual documentation.
 
 See [Frontend changelog](skills/frontend/CHANGELOG.md) and
-[draft release notes](release/frontend-v0.1.0-rc.1-notes.md).
+[release notes](release/frontend-v0.1.0-notes.md).
 
 ## Ads Audit 1.1.0
 

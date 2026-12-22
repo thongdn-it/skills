@@ -5,6 +5,9 @@ repositories at pinned 40-character commits. The catalog and installer are
 maintained here; upstream skill instructions are copied verbatim without
 executing their scripts.
 
+A ready-to-install [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B) contains
+11 license-reviewed skills. See [pack details](skills-sh-pack.md) for exclusions.
+
 ## Install (Node CLI & Python)
 
 Requirements are Python 3.11+, Node.js with `npm`/`npx`, and internet access.
@@ -92,6 +95,9 @@ Danh mục này cài trực tiếp các skill uy tín có sẵn từ kho GitHub 
 skill giữ nguyên từ nguồn gốc và không chạy script khi sao chép.
 
 ## Cài đặt
+
+[Pack React + Next.js trên Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) gồm 11 skill. Xem
+[chi tiết pack](skills-sh-pack.md) về các skill được cài trực tiếp từ nguồn.
 
 ```sh
 # Mặc định: React + Next.js, nhóm chung web, tự kèm SEO và phát hiện i18next
