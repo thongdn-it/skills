@@ -26,8 +26,9 @@ installation and requests approval before installing upstream skills.
 [PR #15](https://github.com/thongdn-it/skills/pull/15) integrated the feature.
 [CI](https://github.com/thongdn-it/skills/actions/runs/50959807372) passed on
 `e11510c5d7f174e60a85d347800594599ba92ed1`. Independent Antigravity retesting
-passed local checks, including npm 10 and 11 and a clean packaged CLI install.
-Full live installation of every upstream skill was not verified.
+passed local checks, including npm 10 and 11 and a clean packaged CLI dry-run.
+A live default Codex installation into a temporary project installed all 16
+selected skills. Other framework and agent combinations were not live-tested.
 
 The optional Skills.sh pack excludes Ads and cloud. Review the
 [license audit](../docs/frontend/release-prep.md) before redistribution.
@@ -46,5 +47,6 @@ và Expo. Expo tự kèm React Native.
 - Hỗ trợ npm script và CLI đóng gói với Python 3.11+.
 
 Dùng lệnh cài hướng dẫn ở trên và thay `codex` bằng `antigravity` nếu cần.
-Bằng chứng kiểm thử và giới hạn nằm ở phần tiếng Anh cùng các liên kết PR, CI
+Đã cài thật 16 skill mặc định cho Codex trong dự án tạm. Các tổ hợp khác chưa
+được cài thử đầy đủ. Bằng chứng và giới hạn nằm ở phần tiếng Anh cùng các liên kết PR, CI
 và [bảng giấy phép](../docs/frontend/release-prep.md).
