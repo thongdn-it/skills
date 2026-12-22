@@ -11,7 +11,13 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-CATALOG = Path(__file__).resolve().parents[1] / "catalog/frontend-sources.json"
+SCRIPT_DIR = Path(__file__).resolve().parent
+BUNDLED_CATALOG = SCRIPT_DIR / "frontend-sources.json"
+CATALOG = (
+    BUNDLED_CATALOG
+    if BUNDLED_CATALOG.is_file()
+    else SCRIPT_DIR.parent / "catalog/frontend-sources.json"
+)
 PROFILES = ("core", "vercel", "cloudflare", "aws", "azure", "all")
 CLOUDS = ("vercel", "cloudflare", "aws", "azure")
 WEB_FRAMEWORKS = ("react", "nextjs", "vue", "angular", "svelte")
