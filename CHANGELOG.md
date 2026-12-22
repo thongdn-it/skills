@@ -1,5 +1,13 @@
 # Changelog
 
+## Frontend 0.2.0
+
+- Install selected upstream skills through the frontend coordinator.
+- Offer global installation with links into projects and safe reuse.
+- Document the agent setup step and CLI limitations in English and Vietnamese.
+
+See [release notes](release/frontend-v0.2.0-notes.md).
+
 ## Frontend 0.1.0
 
 - Add the frontend guide, pinned upstream catalog and cross-platform installer.

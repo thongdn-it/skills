@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Offer global installation with project links and document the agent setup step.
 - Bundle the installer and source catalog with the frontend coordinator.
