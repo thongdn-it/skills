@@ -1,52 +1,34 @@
 # Frontend Skills
 
-## Install the guide
+## English
 
-From your project directory, with Node.js and network access
+Install the coordinator from your project directory
 
 ```sh
 npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
-Add `--global` for a user-wide installation. To pin version 0.1.0, use
-`https://github.com/thongdn-it/skills/tree/frontend-v0.1.0` as the source.
-Replace `codex` with `antigravity` if needed.
+Or run `npx skills add thongdn-it/skills` and select `frontend` in the menu.
+Then ask your agent to install the frontend bundle. The agent helps choose
+frameworks and optional groups, previews the plan, and downloads selected
+skills from their original repositories after approval.
 
-The `frontend` skill guides installation of upstream skills. Installing the
-guide does not install the upstream collection. To preview the React + Next.js
-selection directly from the published release, with Python 3.11+ available
-
-```sh
-npm exec --yes --package=github:thongdn-it/skills#frontend-v0.1.0 -- \
-  frontend-skills install --dry-run --json --project /path/to/app
-```
-
-Review the plan and warnings before running the same command without
-`--dry-run --json`. See the [full installer guide](https://github.com/thongdn-it/skills/blob/master/docs/frontend/README.md)
-for framework, cloud and optional skill flags. The [Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B)
-offers a separate React + Next.js selection.
+React and Next.js are the defaults. Python 3.11+, Node.js with npx and network
+access are required for the bundle installer. Add `--global` to the first
+command to install the coordinator for your user. Bundle skills are installed
+in the selected project by default. Ask the agent for global installation
+with project links to share skills across projects. The installer stores
+skills in `~/.agents/skills` and links them under the project’s `.agents/skills`.
 
 ## Tiếng Việt
 
-Trong thư mục dự án, với Node.js và kết nối mạng
+Chạy lệnh trên trong dự án hoặc dùng menu để chọn `frontend`. Sau đó yêu cầu
+agent cài bộ frontend. Agent hỗ trợ chọn framework và nhóm tùy chọn, xem trước
+kế hoạch rồi tải skill từ repo gốc khi bạn duyệt.
 
-```sh
-npx skills add thongdn-it/skills --skill frontend -a codex
-```
+Mặc định là React và Next.js. Bộ cài cần Python 3.11+, Node.js có npx và
+kết nối mạng. Thêm `--global` vào lệnh đầu để cài hướng dẫn cho mọi dự án.
+Mặc định bộ skill được cài vào dự án. Bạn có thể yêu cầu agent cài global
+rồi liên kết vào dự án để dùng chung giữa các dự án.
 
-Thêm `--global` để cài cho người dùng. Để cố định bản 0.1.0, dùng
-`https://github.com/thongdn-it/skills/tree/frontend-v0.1.0` làm nguồn.
-Có thể thay `codex` bằng `antigravity`.
-
-Skill `frontend` hướng dẫn cài các skill từ nguồn bên thứ ba. Cài hướng dẫn
-chưa tải bộ đó. Để xem trước bộ React + Next.js từ bản phát hành, cần Python 3.11+
-và chạy
-
-```sh
-npm exec --yes --package=github:thongdn-it/skills#frontend-v0.1.0 -- \
-  frontend-skills install --dry-run --json --project /path/to/app
-```
-
-Đọc kế hoạch và cảnh báo trước khi chạy lại mà bỏ `--dry-run --json`.
-Xem [hướng dẫn installer](https://github.com/thongdn-it/skills/blob/master/docs/frontend/README.md)
-về framework, cloud và skill tùy chọn, hoặc [pack Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B).
+Xem [hướng dẫn đầy đủ](https://github.com/thongdn-it/skills/blob/master/docs/frontend/README.md).

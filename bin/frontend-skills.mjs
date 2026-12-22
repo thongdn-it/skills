@@ -13,6 +13,7 @@ Options:
   --dry-run                Print planned commands without modifying the project
   --json                   Output dry-run plan as JSON
   --project <path>         Target project directory (defaults to cwd)
+  --global-link            Install globally and link skills into the project
   --agent <name>           Repeatable: codex, antigravity (default: codex)
   --framework <name>       Repeatable: react, nextjs, vue, angular, svelte, react-native, expo
                            (default when omitted: react + nextjs; expo includes react-native)
