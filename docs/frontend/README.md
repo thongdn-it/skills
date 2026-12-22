@@ -21,10 +21,22 @@ the menu. Ask your agent to install the frontend bundle. It will help select
 frameworks and optional groups, preview the sources and warnings, then install
 after your approval. Python 3.11+ and network access are required.
 
-The Skills CLI installs the coordinator only. The agent uses its bundled
+The Skills CLI does not support custom post-install messages. Its skill
+description points to the agent step. To print the instruction in your terminal
+after a successful CLI command, use
+
+```sh
+npx skills add thongdn-it/skills && echo "Ask your agent to install the frontend bundle."
+```
+
+The Skills CLI installs the coordinator only when you select `frontend`. The agent uses its bundled
 installer to download the selected skills from upstream repositories.
 Add `--global` to install the coordinator for your user. Bundle skills go into
-the selected project.
+the selected project by default. Ask the agent to use global installation
+with project links if you want to share skills across projects. The installer
+stores them in `~/.agents/skills` and links each skill under the project’s
+`.agents/skills`. Removing a global skill breaks its links. These links
+contain machine-specific paths, so avoid committing them to the project.
 
 The [Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B) offers a separate
 selection of 11 license-reviewed skills. See [pack details](skills-sh-pack.md).
@@ -56,6 +68,7 @@ python3 tools/install_frontend_skills.py --profile all --dry-run
 | `--dry-run` | Print planned commands without modifying the project. |
 | `--json` | Output the dry-run plan as JSON. |
 | `--project <path>` | Target project directory (defaults to current directory). |
+| `--global-link` | Install skills in the user scope and link them into the project. Reuse matching skills installed by this tool. |
 | `--agent <name>` | Repeatable: `codex`, `antigravity` (default: `codex`). Deduplicated. |
 | `--framework <name>` | Repeatable: `react`, `nextjs`, `vue`, `angular`, `svelte`, `react-native`, `expo`. Omitting `--framework` defaults to `react` + `nextjs`; specifying any replaces the default. `expo` automatically includes `react-native` (reverse does not). |
 | `--cloud <name>` | Repeatable: `vercel`, `cloudflare`, `aws`, `azure`. |
@@ -124,8 +137,14 @@ Hoặc chạy `npx skills add thongdn-it/skills` rồi chọn `frontend` trong m
 Yêu cầu agent cài bộ frontend. Agent hỗ trợ chọn framework và nhóm tùy chọn,
 xem trước nguồn và cảnh báo rồi cài khi bạn duyệt. Cần Python 3.11+ và mạng.
 
-Skills CLI chỉ cài hướng dẫn. Agent dùng bộ cài đi kèm để tải skill từ repo
+Skills CLI chưa hỗ trợ thông báo tùy chỉnh sau khi cài. Có thể thêm
+`&& echo "Hãy yêu cầu agent cài bộ frontend."` vào cuối lệnh để in hướng dẫn.
+
+Khi chọn `frontend`, Skills CLI cài hướng dẫn. Agent dùng bộ cài đi kèm để tải skill từ repo
 gốc vào dự án đã chọn. Thêm `--global` để cài hướng dẫn cho người dùng.
+Bạn có thể yêu cầu agent cài global và liên kết vào dự án. Bộ cài lưu skill
+trong `~/.agents/skills` và tạo liên kết trong `.agents/skills` của dự án.
+Xóa skill global sẽ làm hỏng liên kết. Tránh commit liên kết chứa đường dẫn máy cá nhân.
 
 [Pack React + Next.js trên Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) gồm
 11 skill. Xem [chi tiết pack](skills-sh-pack.md).

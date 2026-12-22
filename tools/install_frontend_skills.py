@@ -267,27 +267,21 @@ def resolve_selection(
     }
 
 
-def install(commands: list[tuple[list[str], list[str]]], project: Path) -> None:
-    destination = project / ".agents" / "skills"
-    if not project.is_dir():
-        raise ValueError("Project directory does not exist")
-    for parent in (project / ".agents", destination):
-        if parent.is_symlink():
-            raise ValueError(f"Refusing symlink destination: {parent}")
-    names = [name for _, group in commands for name in group]
-    if len(names) != len(set(names)):
-        raise ValueError("Duplicate skill names in installation plan")
-    for name in names:
-        target = destination / name
-        if target.exists() or target.is_symlink():
-            raise ValueError(f"Skill already exists: {target}. Move it before reinstalling.")
+def _validate_destination(root: Path) -> Path:
+    if not root.is_dir():
+        raise ValueError("Destination root does not exist")
+    for path in (root / ".agents", root / ".agents" / "skills"):
+        if path.is_symlink():
+            raise ValueError(f"Refusing symlink destination: {path}")
+        if path.exists() and not path.is_dir():
+            raise ValueError(f"Destination is not a directory: {path}")
+    return root / ".agents" / "skills"
 
-    # Download into an isolated directory first. A failed upstream download leaves
-    # the project untouched. The CLI copies skills without executing their scripts.
-    with tempfile.TemporaryDirectory(prefix="frontend-skills-") as tmp:
-        stage = Path(tmp)
-        for command, _ in commands:
-            subprocess.run(command, cwd=stage, check=True)
+
+def _download(commands: list[tuple[list[str], list[str]]], stage: Path) -> None:
+    for command, _ in commands:
+        subprocess.run(command, cwd=stage, check=True)
+    for _, names in commands:
         for name in names:
             skill = stage / ".agents" / "skills" / name
             if (
@@ -296,17 +290,137 @@ def install(commands: list[tuple[list[str], list[str]]], project: Path) -> None:
                 or any(p.is_symlink() for p in skill.rglob("*"))
             ):
                 raise ValueError(f"Missing or unsafe staged skill: {name}")
+
+
+def _copy_skill(source: Path, target: Path, created: list[Path]) -> None:
+    # Reserve the directory before copying so a partial copy can be removed.
+    target.mkdir()
+    created.append(target)
+    shutil.copytree(source, target, dirs_exist_ok=True)
+
+
+def install(commands: list[tuple[list[str], list[str]]], project: Path) -> None:
+    destination = _validate_destination(project)
+    names = [name for _, group in commands for name in group]
+    if len(names) != len(set(names)):
+        raise ValueError("Duplicate skill names in installation plan")
+    for name in names:
+        target = destination / name
+        if target.exists() or target.is_symlink():
+            raise ValueError(f"Skill already exists: {target}. Move it before reinstalling.")
+
+    # Download without executing upstream scripts. Leave the project untouched
+    # if a download fails.
+    with tempfile.TemporaryDirectory(prefix="frontend-skills-") as tmp:
+        stage = Path(tmp)
+        _download(commands, stage)
         destination.mkdir(parents=True, exist_ok=True)
-        copied: list[Path] = []
+        created: list[Path] = []
         try:
             for name in names:
-                target = destination / name
-                shutil.copytree(stage / ".agents" / "skills" / name, target)
-                copied.append(target)
+                _copy_skill(stage / ".agents" / "skills" / name, destination / name, created)
         except BaseException:
-            for target in copied:
+            for target in reversed(created):
                 shutil.rmtree(target, ignore_errors=True)
             raise
+
+
+def install_global_link(
+    commands: list[tuple[list[str], list[str]]], project: Path, home: Path | None = None
+) -> None:
+    """Install pinned skills in the user scope and link each into the project."""
+    home = home or Path.home()
+    local = _validate_destination(project)
+    global_dir = _validate_destination(home)
+    if local == global_dir:
+        raise ValueError("Project and global skill directories must be different")
+    sources = {}
+    for command, names in commands:
+        for name in names:
+            if name in sources:
+                raise ValueError("Duplicate skill names in installation plan")
+            sources[name] = {"installer": command[2], "source": command[4]}
+
+    # Keep provenance outside the skills directory. Reuse only skills installed
+    # by this tool from the same pinned source.
+    state_dir = home / ".agents"
+    state_dir.mkdir(parents=True, exist_ok=True)
+    lock = state_dir / "frontend-skills-install.lock"
+    manifest = state_dir / "frontend-skills-sources.json"
+    if manifest.is_symlink():
+        raise ValueError(f"Refusing symlink manifest: {manifest}")
+    with lock.open("x", encoding="utf-8"):
+        pass
+    created: list[Path] = []
+    links: list[Path] = []
+    try:
+        recorded = json.loads(manifest.read_text(encoding="utf-8")) if manifest.exists() else {}
+        if not isinstance(recorded, dict):
+            raise ValueError("Invalid frontend global source manifest")
+        missing = set()
+        for name, source in sources.items():
+            shared = global_dir / name
+            link = local / name
+            if shared.is_symlink():
+                raise ValueError(f"Refusing symlink global skill: {shared}")
+            if shared.exists():
+                if recorded.get(name) != source or not (shared / "SKILL.md").is_file():
+                    raise ValueError(f"Global skill has unknown or different source: {shared}")
+                if any(p.is_symlink() for p in shared.rglob("*")):
+                    raise ValueError(f"Unsafe global skill: {shared}")
+            else:
+                missing.add(name)
+            if link.is_symlink():
+                if link.resolve() != shared.resolve() or name in missing:
+                    raise ValueError(f"Conflicting project link: {link}")
+            elif link.exists():
+                raise ValueError(f"Project skill already exists: {link}")
+
+        selected = [
+            (command, [name for name in names if name in missing])
+            for command, names in commands
+            if any(name in missing for name in names)
+        ]
+        # Commands are grouped by source. Filter their --skill arguments too.
+        filtered = []
+        for command, names in selected:
+            cmd = command.copy()
+            for index in range(len(cmd) - 2, -1, -1):
+                if cmd[index] == "--skill" and cmd[index + 1] not in missing:
+                    del cmd[index : index + 2]
+            filtered.append((cmd, names))
+
+        with tempfile.TemporaryDirectory(prefix="frontend-global-") as tmp:
+            stage = Path(tmp)
+            if filtered:
+                _download(filtered, stage)
+            global_dir.mkdir(parents=True, exist_ok=True)
+            local.mkdir(parents=True, exist_ok=True)
+            for name in sorted(missing):
+                _copy_skill(stage / ".agents" / "skills" / name, global_dir / name, created)
+            for name in sources:
+                link = local / name
+                if not link.is_symlink():
+                    link.symlink_to(global_dir / name, target_is_directory=True)
+                    links.append(link)
+            recorded.update(sources)
+            with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=state_dir, delete=False
+            ) as output:
+                temp_manifest = Path(output.name)
+                json.dump(recorded, output, indent=2)
+            try:
+                temp_manifest.replace(manifest)
+            finally:
+                temp_manifest.unlink(missing_ok=True)
+    except BaseException:
+        for link in reversed(links):
+            link.unlink(missing_ok=True)
+        for target in reversed(created):
+            shutil.rmtree(target, ignore_errors=True)
+        raise
+    finally:
+        lock.unlink(missing_ok=True)
 
 
 def _has_bundle_flags(args: argparse.Namespace) -> bool:
@@ -332,6 +446,10 @@ def main() -> int:
     parser.add_argument("--cloud", action="append", choices=CLOUDS)
     parser.add_argument("--agent", action="append", choices=AGENTS)
     parser.add_argument("--project", type=Path, default=Path.cwd())
+    parser.add_argument(
+        "--global-link", action="store_true",
+        help="Install in the user skill directory and link each skill into the project",
+    )
     parser.add_argument("--analytics", action="store_true")
     parser.add_argument("--monitoring", action="store_true")
     parser.add_argument("--figma", action="store_true")
@@ -345,6 +463,11 @@ def main() -> int:
         catalog = load_catalog()
         project = args.project.resolve()
         agents = args.agent or ["codex"]
+        destination = {
+            "mode": "global-link" if args.global_link else "project",
+            "project_skills": str(project / ".agents" / "skills"),
+            "global_skills": str(Path.home() / ".agents" / "skills") if args.global_link else None,
+        }
 
         if _has_bundle_flags(args):
             if args.profile:
@@ -366,10 +489,15 @@ def main() -> int:
                 if args.json:
                     payload = {
                         **{k: v for k, v in result.items() if k != "commands"},
+                        "installation": destination,
                         "commands": [shlex.join(cmd) for cmd, _ in commands],
                     }
                     print(json.dumps(payload, indent=2))
                 else:
+                    print(f"Installation: {destination['mode']}")
+                    print(f"Project skills: {destination['project_skills']}")
+                    if args.global_link:
+                        print(f"Global skills: {destination['global_skills']}")
                     print(f"Platform: {result['platform']}")
                     print(f"Frameworks: {', '.join(result['frameworks'])}")
                     print(f"Agents: {', '.join(result['agents'])}")
@@ -381,7 +509,10 @@ def main() -> int:
                     for command, _ in commands:
                         print(shlex.join(command))
             else:
-                install(commands, project)
+                if args.global_link:
+                    install_global_link(commands, project)
+                else:
+                    install(commands, project)
                 print(f"Installed {len(result['skills'])} skills.")
         else:
             commands = plan(catalog, args.profile or ["core"], agents)
@@ -390,6 +521,7 @@ def main() -> int:
                     print(
                         json.dumps(
                             {
+                                "installation": destination,
                                 "profiles": _dedupe(args.profile or ["core"]),
                                 "agents": _dedupe(agents),
                                 "skills": [name for _, group in commands for name in group],
@@ -402,7 +534,10 @@ def main() -> int:
                     for command, _ in commands:
                         print(shlex.join(command))
             else:
-                install(commands, project)
+                if args.global_link:
+                    install_global_link(commands, project)
+                else:
+                    install(commands, project)
                 print(f"Installed {sum(len(names) for _, names in commands)} skills.")
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Installation failed: {exc}\n")

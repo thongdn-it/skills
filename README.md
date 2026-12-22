@@ -30,9 +30,11 @@ Install the `frontend` coordinator, then ask your agent to install the bundle.
 npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
-The agent helps choose frameworks and optional groups, previews the plan and
+The agent helps choose frameworks and optional groups, offers project or global
+installation with project links, previews the plan and
 downloads skills directly from their original repositories after approval.
-React and Next.js are the defaults. See the [installer guide](docs/frontend/README.md)
+React and Next.js are the defaults. For a terminal reminder after installation,
+see the [installer guide](docs/frontend/README.md)
 and the [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B).
 
 ### Installation
@@ -135,7 +137,8 @@ Cài hướng dẫn `frontend`, sau đó yêu cầu agent cài bộ skill.
 npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
-Agent hỗ trợ chọn framework và nhóm tùy chọn, xem trước kế hoạch rồi tải skill
+Agent hỗ trợ chọn framework, nhóm tùy chọn và cách cài local hoặc global có
+liên kết vào dự án. Agent xem trước kế hoạch rồi tải skill
 từ repo gốc khi bạn duyệt. Mặc định là React và Next.js. Xem
 [hướng dẫn cài](docs/frontend/README.md) và [pack Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B).
 
