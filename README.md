@@ -1,17 +1,16 @@
 # Thong Dang Skills
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="resources/brand/wordmark-dark.svg">
-  <img src="resources/brand/wordmark.svg" alt="Thong Dang Skills" width="400">
+  <source media="(prefers-color-scheme: dark)" srcset="resources/brand/project-icon-dark.png">
+  <img src="resources/brand/project-icon.png" alt="Skills project icon" width="96" height="96">
 </picture>
 
 [English](#english) · [Tiếng Việt](#tiếng-việt) · [GitHub Sponsors](https://github.com/sponsors/thongdn-it) · [Buy Me a Coffee](https://buymeacoffee.com/thongdn.it)
 
 ## English
 
-Thong Dang Skills is a collection of portable Agent Skills for project delivery
-and advertising review. Each skill includes instructions, references and optional
-Python tools for use within a project.
+A collection of portable Agent Skills for project delivery, advertising review and
+frontend engineering. Each skill includes instructions and supporting resources.
 
 ### Available skills
 
@@ -19,6 +18,7 @@ Python tools for use within a project.
 | --- | --- | --- |
 | **TaskRudder** | Plan work, track delivery, coordinate human and AI handoffs, check quality and draft Jira or Confluence reports. | [Quickstart](skills/taskrudder/references/quickstart.md) · [Skill instructions](skills/taskrudder/SKILL.md) |
 | **Ads Audit** | Review advertising SDKs, consent, placements, user experience, revenue and policy evidence. Plan changes and re-audit them. | [Usage guide](skills/ads-audit/README.md) · [Skill instructions](skills/ads-audit/SKILL.md) |
+| **Frontend** | Preview and install curated frontend skills for web and mobile projects. | [Installer guide](docs/frontend/README.md) · [Skill instructions](skills/frontend/SKILL.md) |
 
 [Brand assets](resources/brand/README.md) include the logo, skill icons and social previews.
 
@@ -48,6 +48,7 @@ Install Node.js with `npx`, then run these commands from your project directory.
 ```sh
 npx skills add thongdn-it/skills --skill taskrudder -a codex
 npx skills add thongdn-it/skills --skill ads-audit -a codex
+npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
 Add `--global` to install for your user across projects.
@@ -113,9 +114,8 @@ projects on [GitHub](https://github.com/thongdn-it), including
 
 ## Tiếng Việt
 
-Thong Dang Skills là bộ kỹ năng dành cho tác nhân AI, hỗ trợ quản lý công việc
-và đánh giá quảng cáo. Mỗi kỹ năng gồm hướng dẫn, tài liệu tham chiếu và công cụ
-Python tùy chọn để sử dụng trong dự án.
+Bộ kỹ năng cho tác nhân AI hỗ trợ quản lý công việc, đánh giá quảng cáo và
+phát triển frontend. Mỗi kỹ năng gồm hướng dẫn và tài nguyên đi kèm.
 
 ### Kỹ năng hiện có
 
@@ -123,6 +123,7 @@ Python tùy chọn để sử dụng trong dự án.
 | --- | --- | --- |
 | **TaskRudder** | Lập kế hoạch, theo dõi tiến độ, phối hợp bàn giao giữa con người và AI, kiểm tra chất lượng và soạn báo cáo Jira hoặc Confluence. | [Bắt đầu nhanh](skills/taskrudder/references/quickstart.md) · [Hướng dẫn kỹ năng](skills/taskrudder/SKILL.md) |
 | **Ads Audit** | Rà soát bộ công cụ quảng cáo, sự đồng ý của người dùng, vị trí hiển thị, trải nghiệm, doanh thu và bằng chứng chính sách. Hỗ trợ lập phương án và kiểm tra lại. | [Hướng dẫn sử dụng](skills/ads-audit/README.md) · [Hướng dẫn kỹ năng](skills/ads-audit/SKILL.md) |
+| **Frontend** | Xem trước và cài bộ skill frontend cho dự án web và mobile. | [Hướng dẫn cài](docs/frontend/README.md) · [Hướng dẫn kỹ năng](skills/frontend/SKILL.md) |
 
 ### Bộ skill frontend
 
@@ -144,6 +145,7 @@ Cài Node.js có `npx`, rồi chạy các lệnh sau trong thư mục dự án.
 ```sh
 npx skills add thongdn-it/skills --skill taskrudder -a codex
 npx skills add thongdn-it/skills --skill ads-audit -a codex
+npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
 Thêm `--global` để cài cho người dùng và dùng trong mọi dự án.

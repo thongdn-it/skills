@@ -1,4 +1,11 @@
-# Thong Dang Skills identity — selected direction
+# Thong Dang Skills identity
+
+## Project icon
+
+[Project icon](project-icon.png) and [dark-background variant](project-icon-dark.png)
+show stacked skill documents with a code symbol and blue folded corner. These
+AI-generated PNGs are used in the root README. The wordmarks and earlier marks
+remain available for existing materials.
 
 Owner direction: minimal, geometric, monochrome. The primary mark and
 composition 01 are the recommended starting point. Compositions 02 and 03
