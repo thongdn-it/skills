@@ -37,6 +37,7 @@ with project links if you want to share skills across projects. The installer
 stores them in `~/.agents/skills` and links each skill under the project’s
 `.agents/skills`. Removing a global skill breaks its links. These links
 contain machine-specific paths, so avoid committing them to the project.
+Windows may require Developer Mode or elevated privileges to create symlinks.
 
 The [Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B) offers a separate
 selection of 11 license-reviewed skills. See [pack details](skills-sh-pack.md).
@@ -145,6 +146,7 @@ gốc vào dự án đã chọn. Thêm `--global` để cài hướng dẫn cho 
 Bạn có thể yêu cầu agent cài global và liên kết vào dự án. Bộ cài lưu skill
 trong `~/.agents/skills` và tạo liên kết trong `.agents/skills` của dự án.
 Xóa skill global sẽ làm hỏng liên kết. Tránh commit liên kết chứa đường dẫn máy cá nhân.
+Windows có thể cần Developer Mode hoặc quyền quản trị để tạo liên kết.
 
 [Pack React + Next.js trên Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) gồm
 11 skill. Xem [chi tiết pack](skills-sh-pack.md).

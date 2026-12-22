@@ -50,3 +50,19 @@ Antigravity reported verification of candidate
 
 These are local and independent test results. GitHub CI and human acceptance
 remain pending. No release or deployment was performed.
+
+## Global link follow-up
+
+Antigravity verified candidate `d4bcf3dda8f7dd3e2537caf14574c87078c62e52`.
+Its isolated live install, reuse, conflict and rollback checks passed, along
+with 47 selected Python tests, six frontend CLI tests, lint and validators.
+It identified a path alias issue in the home/project comparison and missing
+destination details in legacy text previews. The follow-up resolves both paths,
+shows the destination in legacy previews, and adds regression tests. Windows
+symlink requirements are documented.
+
+The follow-up passed 592 Python tests, 13 subtests, six frontend CLI tests,
+catalog and policy validation, TaskRudder discovery, public file checks and Ruff.
+The local Codex host also discovered a linked project skill. GitHub CI remains
+pending. Skills CLI does not provide custom post-install messages, so the guide
+includes a shell command with an explicit reminder.

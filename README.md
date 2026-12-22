@@ -139,7 +139,7 @@ npx skills add thongdn-it/skills --skill frontend -a codex
 
 Agent hỗ trợ chọn framework, nhóm tùy chọn và cách cài local hoặc global có
 liên kết vào dự án. Agent xem trước kế hoạch rồi tải skill
-từ repo gốc khi bạn duyệt. Mặc định là React và Next.js. Xem
+từ repo gốc khi bạn duyệt. Mặc định là React và Next.js. Hướng dẫn cài có lệnh in nhắc nhở trong terminal. Xem
 [hướng dẫn cài](docs/frontend/README.md) và [pack Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B).
 
 ### Cài đặt

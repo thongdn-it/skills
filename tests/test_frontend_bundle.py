@@ -120,3 +120,29 @@ def test_global_link_preview_does_not_write(tmp_path):
     assert info["global_skills"] == str(home / ".agents/skills")
     assert not (home / ".agents").exists()
     assert not (project / ".agents").exists()
+
+
+def test_global_link_rejects_home_alias(tmp_path):
+    import pytest
+
+    from tools import install_frontend_skills as installer
+
+    home = tmp_path / "home"
+    home.mkdir()
+    alias = tmp_path / "alias"
+    alias.symlink_to(home, target_is_directory=True)
+    with pytest.raises(ValueError, match="must be different"):
+        installer.install_global_link([], home, alias)
+    assert not (home / ".agents").exists()
+
+
+def test_legacy_global_link_preview_shows_destination(tmp_path):
+    result = subprocess.run(
+        [
+            sys.executable, str(BUNDLE / "install_frontend_skills.py"),
+            "--profile", "core", "--global-link", "--dry-run", "--project", str(tmp_path),
+        ],
+        capture_output=True, text=True, check=True,
+    )
+    assert "Installation: global-link" in result.stdout
+    assert "Global skills:" in result.stdout

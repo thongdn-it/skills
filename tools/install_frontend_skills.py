@@ -329,7 +329,8 @@ def install_global_link(
     commands: list[tuple[list[str], list[str]]], project: Path, home: Path | None = None
 ) -> None:
     """Install pinned skills in the user scope and link each into the project."""
-    home = home or Path.home()
+    home = (home or Path.home()).resolve()
+    project = project.resolve()
     local = _validate_destination(project)
     global_dir = _validate_destination(home)
     if local == global_dir:
@@ -531,6 +532,10 @@ def main() -> int:
                         )
                     )
                 else:
+                    print(f"Installation: {destination['mode']}")
+                    print(f"Project skills: {destination['project_skills']}")
+                    if args.global_link:
+                        print(f"Global skills: {destination['global_skills']}")
                     for command, _ in commands:
                         print(shlex.join(command))
             else:
