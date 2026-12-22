@@ -16,9 +16,9 @@ frontend engineering. Each skill includes instructions and supporting resources.
 
 | Skill | Purpose | Guide |
 | --- | --- | --- |
-| **TaskRudder** | Plan work, track delivery, coordinate human and AI handoffs, check quality and draft Jira or Confluence reports. | [Quickstart](skills/taskrudder/references/quickstart.md) · [Skill instructions](skills/taskrudder/SKILL.md) |
+| **TaskRudder** | Plan work, track delivery, coordinate human and AI handoffs, check quality and draft Jira or Confluence reports. | [Installation](skills/taskrudder/README.md) · [Quickstart](skills/taskrudder/references/quickstart.md) · [Skill instructions](skills/taskrudder/SKILL.md) |
 | **Ads Audit** | Review advertising SDKs, consent, placements, user experience, revenue and policy evidence. Plan changes and re-audit them. | [Usage guide](skills/ads-audit/README.md) · [Skill instructions](skills/ads-audit/SKILL.md) |
-| **Frontend** | Preview and install curated frontend skills for web and mobile projects. | [Installer guide](docs/frontend/README.md) · [Skill instructions](skills/frontend/SKILL.md) |
+| **Frontend** | Preview and install curated frontend skills for web and mobile projects. | [Installation](skills/frontend/README.md) · [Installer guide](docs/frontend/README.md) · [Skill instructions](skills/frontend/SKILL.md) |
 
 [Brand assets](resources/brand/README.md) include the logo, skill icons and social previews.
 
@@ -51,15 +51,25 @@ npx skills add thongdn-it/skills --skill ads-audit -a codex
 npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
-Add `--global` to install for your user across projects.
+To install all three in one command
+
+```sh
+npx skills add thongdn-it/skills --skill taskrudder ads-audit frontend -a codex
+```
+
+Add `--global` to install for your user across projects. The `frontend` skill
+is the installer guide. Installing it alone does not download the upstream
+frontend skills. Use the [frontend installer](docs/frontend/README.md) or
+[Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B) for those skills.
 
 Replace `codex` with `claude-code`, `gemini-cli` or `antigravity` for the
 corresponding host. Reload the host if needed. See the
 [installation guide](docs/install-and-troubleshoot.md) and
 [host compatibility matrix](docs/host-matrix.md) for tested capabilities.
 
-To pin a release, use `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0` or
-`https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` as the source.
+To pin a release, use `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`,
+`https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` or
+`https://github.com/thongdn-it/skills/tree/frontend-v0.1.0` as the source.
 
 ### Usage
 
@@ -148,14 +158,24 @@ npx skills add thongdn-it/skills --skill ads-audit -a codex
 npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
-Thêm `--global` để cài cho người dùng và dùng trong mọi dự án.
+Cài cả ba bằng một lệnh
+
+```sh
+npx skills add thongdn-it/skills --skill taskrudder ads-audit frontend -a codex
+```
+
+Thêm `--global` để cài cho người dùng và dùng trong mọi dự án. Skill
+`frontend` là hướng dẫn dùng installer. Cài riêng skill này chưa tải các
+skill frontend từ nguồn bên thứ ba. Dùng [frontend installer](docs/frontend/README.md)
+hoặc [pack Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) để tải chúng.
 
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` theo ứng dụng
 đang dùng. Tải lại ứng dụng nếu cần. Xem [hướng dẫn cài đặt](docs/install-and-troubleshoot.md)
 và [bảng tương thích](docs/host-matrix.md) để biết phạm vi đã kiểm thử.
 
-Để cố định phiên bản, dùng `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0` hoặc
-`https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` làm nguồn cài đặt.
+Để cố định phiên bản, dùng `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`,
+`https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` hoặc
+`https://github.com/thongdn-it/skills/tree/frontend-v0.1.0` làm nguồn cài đặt.
 
 ### Sử dụng
 
