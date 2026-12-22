@@ -24,22 +24,18 @@ frontend engineering. Each skill includes instructions and supporting resources.
 
 ### Frontend skill bundle
 
-Install the `frontend` guide from GitHub with
-`npx skills add thongdn-it/skills --skill frontend -a codex`.
-The guide helps you preview and install upstream skills. The CLI requires
-Node.js, Python 3.11+ and network access for installation.
-For a ready-to-install selection, see the [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B).
-
-Install curated upstream skills for web and mobile engineering with the
-[frontend catalog and installer](docs/frontend/README.md). Use `frontend-skills`
-via `npm run` (defaults to `react` + `nextjs` with auto-included SEO for web
-projects and i18next detection) or keep the legacy `--profile` mode.
+Install the `frontend` coordinator, then ask your agent to install the bundle.
 
 ```sh
-npm run frontend-skills -- install --dry-run --project /path/to/app
-npm run frontend-skills -- install --framework vue --cloud cloudflare --agent codex --project /path/to/app
-python3 tools/install_frontend_skills.py --profile core --agent codex --project /path/to/app
+npx skills add thongdn-it/skills --skill frontend -a codex
 ```
+
+The agent helps choose frameworks and optional groups, offers project or global
+installation with project links, previews the plan and
+downloads skills directly from their original repositories after approval.
+React and Next.js are the defaults. For a terminal reminder after installation,
+see the [installer guide](docs/frontend/README.md)
+and the [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B).
 
 ### Installation
 
@@ -57,10 +53,8 @@ To install all three in one command
 npx skills add thongdn-it/skills --skill taskrudder ads-audit frontend -a codex
 ```
 
-Add `--global` to install for your user across projects. The `frontend` skill
-is the installer guide. Installing it alone does not download the upstream
-frontend skills. Use the [frontend installer](docs/frontend/README.md) or
-[Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B) for those skills.
+Add `--global` to install for your user across projects. The `frontend` selection
+installs the coordinator. Ask the agent to install the upstream bundle in your project.
 
 Replace `codex` with `claude-code`, `gemini-cli` or `antigravity` for the
 corresponding host. Reload the host if needed. See the
@@ -69,7 +63,7 @@ corresponding host. Reload the host if needed. See the
 
 To pin a release, use `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`,
 `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` or
-`https://github.com/thongdn-it/skills/tree/frontend-v0.1.0` as the source.
+`https://github.com/thongdn-it/skills/tree/frontend-v0.2.0` as the source.
 
 ### Usage
 
@@ -137,16 +131,16 @@ phát triển frontend. Mỗi kỹ năng gồm hướng dẫn và tài nguyên �
 
 ### Bộ skill frontend
 
-Cài hướng dẫn `frontend` từ GitHub bằng
-`npx skills add thongdn-it/skills --skill frontend -a codex`.
-Hướng dẫn hỗ trợ xem trước và cài skill từ nguồn gốc. CLI cần Node.js,
-Python 3.11+ và kết nối mạng khi cài.
-Xem [pack React + Next.js trên Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) để cài bộ chọn sẵn.
+Cài hướng dẫn `frontend`, sau đó yêu cầu agent cài bộ skill.
 
-Cài bộ skill có sẵn từ nhiều nguồn uy tín cho web và mobile qua
-[Danh mục và hướng dẫn cài](docs/frontend/README.md). Dùng lệnh
-`npm run frontend-skills -- install` (mặc định `react` + `nextjs`, tự kèm SEO
-cho web và tự phát hiện `i18next`) hoặc giữ chế độ cũ `--profile`.
+```sh
+npx skills add thongdn-it/skills --skill frontend -a codex
+```
+
+Agent hỗ trợ chọn framework, nhóm tùy chọn và cách cài local hoặc global có
+liên kết vào dự án. Agent xem trước kế hoạch rồi tải skill
+từ repo gốc khi bạn duyệt. Mặc định là React và Next.js. Hướng dẫn cài có lệnh in nhắc nhở trong terminal. Xem
+[hướng dẫn cài](docs/frontend/README.md) và [pack Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B).
 
 ### Cài đặt
 
@@ -164,10 +158,7 @@ Cài cả ba bằng một lệnh
 npx skills add thongdn-it/skills --skill taskrudder ads-audit frontend -a codex
 ```
 
-Thêm `--global` để cài cho người dùng và dùng trong mọi dự án. Skill
-`frontend` là hướng dẫn dùng installer. Cài riêng skill này chưa tải các
-skill frontend từ nguồn bên thứ ba. Dùng [frontend installer](docs/frontend/README.md)
-hoặc [pack Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) để tải chúng.
+Thêm `--global` để cài cho người dùng và dùng trong mọi dự án. Chọn `frontend` để cài hướng dẫn, sau đó yêu cầu agent cài bộ skill vào dự án.
 
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` theo ứng dụng
 đang dùng. Tải lại ứng dụng nếu cần. Xem [hướng dẫn cài đặt](docs/install-and-troubleshoot.md)
@@ -175,7 +166,7 @@ và [bảng tương thích](docs/host-matrix.md) để biết phạm vi đã ki�
 
 Để cố định phiên bản, dùng `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`,
 `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` hoặc
-`https://github.com/thongdn-it/skills/tree/frontend-v0.1.0` làm nguồn cài đặt.
+`https://github.com/thongdn-it/skills/tree/frontend-v0.2.0` làm nguồn cài đặt.
 
 ### Sử dụng
 

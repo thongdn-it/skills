@@ -10,24 +10,37 @@ A ready-to-install [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfd
 
 ## Install (Node CLI & Python)
 
-Requirements are Python 3.11+, Node.js with `npm`/`npx`, and internet access.
-To install the `frontend` guide into your project, run
+Install the coordinator from your project directory with Node.js and npx
 
 ```sh
 npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
-This installs the guide. To preview the upstream React + Next.js skills without
-cloning this repository, run the published installer from your project
+You can also run `npx skills add thongdn-it/skills` and select `frontend` in
+the menu. Ask your agent to install the frontend bundle. It will help select
+frameworks and optional groups, preview the sources and warnings, then install
+after your approval. Python 3.11+ and network access are required.
+
+The Skills CLI does not support custom post-install messages. Its skill
+description points to the agent step. To print the instruction in your terminal
+after a successful CLI command, use
 
 ```sh
-npm exec --yes --package=github:thongdn-it/skills#frontend-v0.1.0 -- \
-  frontend-skills install --dry-run --json --project .
+npx skills add thongdn-it/skills && echo "Ask your agent to install the frontend bundle."
 ```
 
-Review the plan and warnings, then remove `--dry-run --json` to install.
-The [Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B) is another option
-for its 11 license-reviewed skills.
+The Skills CLI installs the coordinator only when you select `frontend`. The agent uses its bundled
+installer to download the selected skills from upstream repositories.
+Add `--global` to install the coordinator for your user. Bundle skills go into
+the selected project by default. Ask the agent to use global installation
+with project links if you want to share skills across projects. The installer
+stores them in `~/.agents/skills` and links each skill under the project’s
+`.agents/skills`. Removing a global skill breaks its links. These links
+contain machine-specific paths, so avoid committing them to the project.
+Windows may require Developer Mode or elevated privileges to create symlinks.
+
+The [Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B) offers a separate
+selection of 11 license-reviewed skills. See [pack details](skills-sh-pack.md).
 
 From this repository, run `frontend-skills install` via `npm run`:
 
@@ -56,6 +69,7 @@ python3 tools/install_frontend_skills.py --profile all --dry-run
 | `--dry-run` | Print planned commands without modifying the project. |
 | `--json` | Output the dry-run plan as JSON. |
 | `--project <path>` | Target project directory (defaults to current directory). |
+| `--global-link` | Install skills in the user scope and link them into the project. Reuse matching skills installed by this tool. |
 | `--agent <name>` | Repeatable: `codex`, `antigravity` (default: `codex`). Deduplicated. |
 | `--framework <name>` | Repeatable: `react`, `nextjs`, `vue`, `angular`, `svelte`, `react-native`, `expo`. Omitting `--framework` defaults to `react` + `nextjs`; specifying any replaces the default. `expo` automatically includes `react-native` (reverse does not). |
 | `--cloud <name>` | Repeatable: `vercel`, `cloudflare`, `aws`, `azure`. |
@@ -114,24 +128,28 @@ skill giữ nguyên từ nguồn gốc và không chạy script khi sao chép.
 
 ## Cài đặt
 
-Để cài hướng dẫn `frontend` vào dự án, chạy
+Cài hướng dẫn trong thư mục dự án
 
 ```sh
 npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
-Lệnh này cài hướng dẫn. Để xem trước bộ skill React + Next.js từ nguồn gốc
-mà không cần clone repo, chạy trong dự án
+Hoặc chạy `npx skills add thongdn-it/skills` rồi chọn `frontend` trong menu.
+Yêu cầu agent cài bộ frontend. Agent hỗ trợ chọn framework và nhóm tùy chọn,
+xem trước nguồn và cảnh báo rồi cài khi bạn duyệt. Cần Python 3.11+ và mạng.
 
-```sh
-npm exec --yes --package=github:thongdn-it/skills#frontend-v0.1.0 -- \
-  frontend-skills install --dry-run --json --project .
-```
+Skills CLI chưa hỗ trợ thông báo tùy chỉnh sau khi cài. Có thể thêm
+`&& echo "Hãy yêu cầu agent cài bộ frontend."` vào cuối lệnh để in hướng dẫn.
 
-Đọc kế hoạch và cảnh báo rồi bỏ `--dry-run --json` để cài.
+Khi chọn `frontend`, Skills CLI cài hướng dẫn. Agent dùng bộ cài đi kèm để tải skill từ repo
+gốc vào dự án đã chọn. Thêm `--global` để cài hướng dẫn cho người dùng.
+Bạn có thể yêu cầu agent cài global và liên kết vào dự án. Bộ cài lưu skill
+trong `~/.agents/skills` và tạo liên kết trong `.agents/skills` của dự án.
+Xóa skill global sẽ làm hỏng liên kết. Tránh commit liên kết chứa đường dẫn máy cá nhân.
+Windows có thể cần Developer Mode hoặc quyền quản trị để tạo liên kết.
 
-[Pack React + Next.js trên Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) gồm 11 skill. Xem
-[chi tiết pack](skills-sh-pack.md) về các skill được cài trực tiếp từ nguồn.
+[Pack React + Next.js trên Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B) gồm
+11 skill. Xem [chi tiết pack](skills-sh-pack.md).
 
 Các lệnh dưới đây chạy từ bản checkout của repo.
 
