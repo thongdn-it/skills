@@ -24,6 +24,11 @@ Python tools for use within a project.
 
 ### Frontend skill bundle
 
+Install the `frontend` guide from GitHub with
+`npx skills add thongdn-it/skills --skill frontend -a codex`.
+The guide helps you preview and install upstream skills. The CLI requires
+Node.js, Python 3.11+ and network access for installation.
+
 Install curated upstream skills for web and mobile engineering with the
 [frontend catalog and installer](docs/frontend/README.md). Use `frontend-skills`
 via `npm exec` (defaults to `react` + `nextjs` with auto-included SEO for web
@@ -119,6 +124,11 @@ Python tùy chọn để sử dụng trong dự án.
 | **Ads Audit** | Rà soát bộ công cụ quảng cáo, sự đồng ý của người dùng, vị trí hiển thị, trải nghiệm, doanh thu và bằng chứng chính sách. Hỗ trợ lập phương án và kiểm tra lại. | [Hướng dẫn sử dụng](skills/ads-audit/README.md) · [Hướng dẫn kỹ năng](skills/ads-audit/SKILL.md) |
 
 ### Bộ skill frontend
+
+Cài hướng dẫn `frontend` từ GitHub bằng
+`npx skills add thongdn-it/skills --skill frontend -a codex`.
+Hướng dẫn hỗ trợ xem trước và cài skill từ nguồn gốc. CLI cần Node.js,
+Python 3.11+ và kết nối mạng khi cài.
 
 Cài bộ skill có sẵn từ nhiều nguồn uy tín cho web và mobile qua
 [Danh mục và hướng dẫn cài](docs/frontend/README.md). Dùng lệnh

@@ -1,6 +1,6 @@
 # Skills.sh Pack Guide: React + Next.js (No Ads, No Cloud)
 
-Status: **Preparation guide only** — **no pack has been created, uploaded, or published.**  
+Status: **Preparation guide only** — **no pack has been created, uploaded, or published.**
 Target scope: Default `react` + `nextjs` web bundle, explicitly **excluding**
 `ads-audit` (`--ads`) and all cloud skills (`--cloud vercel|cloudflare|aws|azure`).
 

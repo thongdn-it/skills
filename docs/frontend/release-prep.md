@@ -1,7 +1,7 @@
 # Frontend Skills Release Preparation — License & Warning Audit
 
-Status: **Local release preparation (unreleased)** — DEV-569  
-Base commit: `d6e182cc00fd89956c1581d974c0896c75b9032e`  
+Status: **Local release preparation (unreleased)** — DEV-569
+Base commit: `d6e182cc00fd89956c1581d974c0896c75b9032e`
 Historical tag preserved: `v0.1.0`
 
 ## Scope
