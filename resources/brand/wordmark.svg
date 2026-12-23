@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="96" viewBox="0 0 500 96" role="img" aria-labelledby="title">
-  <title id="title">Thong Dang Skills</title>
+  <title id="title">TD Skills</title>
   <path fill="#141414" transform="translate(12 16) scale(2)" d="M2 5h18v5H7v9H2zm10 8h18v14H12v-5h13v-4H12z"/>
-  <text x="96" y="63" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700">Thong Dang Skills</text>
+  <text x="96" y="63" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700">TD Skills</text>
 </svg>

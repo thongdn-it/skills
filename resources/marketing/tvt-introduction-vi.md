@@ -8,7 +8,7 @@ TaskRudder là một Agent Skill hỗ trợ lập kế hoạch, bàn giao giữa
 
 TaskRudder có thể hỗ trợ làm việc với Jira và Confluence khi host cung cấp connector và quyền phù hợp. Các thao tác ghi cần được cho phép theo phạm vi công việc. Quyết định nghiệm thu vẫn thuộc về con người.
 
-TaskRudder nằm trong [Thong Dang Skills](https://github.com/thongdn-it/skills). Bộ này còn có Ads Audit để rà mã tích hợp quảng cáo, ghi nhận tín hiệu và xác định những kiểm tra cần bằng chứng từ môi trường chạy.
+TaskRudder nằm trong [TD Skills](https://github.com/thongdn-it/skills). Bộ này còn có Ads Audit để rà mã tích hợp quảng cáo, ghi nhận tín hiệu và xác định những kiểm tra cần bằng chứng từ môi trường chạy.
 
 ## Cài đặt trong Codex
 

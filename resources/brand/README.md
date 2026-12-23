@@ -1,4 +1,4 @@
-# Thong Dang Skills identity
+# TD Skills identity
 
 ## Project icon
 
