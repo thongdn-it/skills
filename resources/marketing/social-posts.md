@@ -5,7 +5,7 @@ before publishing. The installation examples refer to the released tags.
 
 ## Facebook — English
 
-I maintain Thong Dang Skills, a collection of skills for AI agents.
+I maintain TD Skills, a collection of skills for AI agents.
 
 TaskRudder helps structure plans, handoffs and reports around evidence. Ads
 Audit helps review advertising integrations and identify checks that need
@@ -18,7 +18,7 @@ https://buymeacoffee.com/thongdn.it
 
 ### Vietnamese alternative
 
-Mình chia sẻ Thong Dang Skills, bộ kỹ năng có thể cài riêng cho AI agent.
+Mình chia sẻ TD Skills, bộ kỹ năng có thể cài riêng cho AI agent.
 TaskRudder hỗ trợ lập kế hoạch, bàn giao và báo cáo theo bằng chứng. Ads Audit
 giúp rà mã tích hợp quảng cáo và ghi rõ những điểm cần xác minh.
 
@@ -29,7 +29,7 @@ https://buymeacoffee.com/thongdn.it
 
 ## LinkedIn — English
 
-I maintain Thong Dang Skills, a collection of independently installable agent
+I maintain TD Skills, a collection of independently installable agent
 skills. TaskRudder supports planning and evidence-based handoffs. Ads Audit
 helps review advertising integrations and identify checks that need runtime
 evidence.
@@ -60,7 +60,7 @@ https://github.com/thongdn-it/skills#installation
 
 **Title:** Reviewing agent work with reusable skills
 
-Thong Dang Skills includes TaskRudder for planning and reporting and Ads Audit
+TD Skills includes TaskRudder for planning and reporting and Ads Audit
 for reviewing advertising integrations. Here is a read-only example using
 synthetic data in a Codex project.
 

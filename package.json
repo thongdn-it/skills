@@ -1,5 +1,5 @@
 {
-  "name": "thong-dang-skills-review-tests",
+  "name": "td-skills-review-tests",
   "private": true,
   "bin": {
     "frontend-skills": "./bin/frontend-skills.mjs"

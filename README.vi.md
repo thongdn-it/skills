@@ -1,4 +1,4 @@
-# Thong Dang Skills
+# TD Skills
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="resources/brand/project-icon-dark.png">

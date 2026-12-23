@@ -1,6 +1,6 @@
 # TaskRudder 0.2.0
 
-TaskRudder remains an independent portable skill in the Thong Dang Skills
+TaskRudder remains an independent portable skill in the TD Skills
 monorepo. This release adds shared catalog validation, independent packaging,
 updated installation guidance and clearer dependency checks.
 
