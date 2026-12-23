@@ -5,41 +5,58 @@
   <img src="resources/brand/project-icon.png" alt="Skills project icon" width="96" height="96">
 </picture>
 
-[English](#english) · [Tiếng Việt](#tiếng-việt) · [GitHub Sponsors](https://github.com/sponsors/thongdn-it) · [Buy Me a Coffee](https://buymeacoffee.com/thongdn.it)
+English · [Tiếng Việt](README.vi.md) · [Examples](EXAMPLES.md) · [GitHub Sponsors](https://github.com/sponsors/thongdn-it) · [Buy Me a Coffee](https://buymeacoffee.com/thongdn.it)
 
-## English
+A small set of ready-to-use skills for AI coding assistants (Codex, Claude Code, Gemini CLI, Antigravity). Install once, then ask your assistant to plan tasks, check ads before release, or set up frontend best practices.
 
-A collection of portable Agent Skills for project delivery, advertising review and
-frontend engineering. Each skill includes instructions and supporting resources.
+## Quickstart (3 steps)
 
-### Available skills
+### 1. Install
 
-| Skill | Purpose | Guide |
-| --- | --- | --- |
-| **TaskRudder** | Plan work, track delivery, coordinate human and AI handoffs, check quality and draft Jira or Confluence reports. | [Installation](skills/taskrudder/README.md) · [Quickstart](skills/taskrudder/references/quickstart.md) · [Skill instructions](skills/taskrudder/SKILL.md) |
-| **Ads Audit** | Review advertising SDKs, consent, placements, user experience, revenue and policy evidence. Plan changes and re-audit them. | [Usage guide](skills/ads-audit/README.md) · [Skill instructions](skills/ads-audit/SKILL.md) |
-| **Frontend** | Preview and install curated frontend skills for web and mobile projects. | [Installation](skills/frontend/README.md) · [Installer guide](docs/frontend/README.md) · [Skill instructions](skills/frontend/SKILL.md) |
-
-[Brand assets](resources/brand/README.md) include the logo, skill icons and social previews.
-
-### Frontend skill bundle
-
-Install the `frontend` coordinator, then ask your agent to install the bundle.
+Make sure you have [Node.js](https://nodejs.org/) installed, then run this in your project folder:
 
 ```sh
-npx skills add thongdn-it/skills --skill frontend -a codex
+npx skills add thongdn-it/skills
 ```
 
-The agent helps choose frameworks and optional groups, offers project or global
-installation with project links, previews the plan and
-downloads skills directly from their original repositories after approval.
-React and Next.js are the defaults. For a terminal reminder after installation,
-see the [installer guide](docs/frontend/README.md)
-and the [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B).
+A menu will pop up so you can pick the skills you want and the AI tool you use.
 
-### Installation
+### 2. Open your AI tool
 
-Install Node.js with `npx`, then run these commands from your project directory.
+Open your AI assistant inside the project folder. If it was already open, start a new chat or reload so it picks up the new skills.
+
+### 3. Paste a prompt
+
+Try one of these right away:
+
+```text
+Use taskrudder to draft a sprint update from these notes and list what is blocked.
+```
+
+```text
+Use ads-audit to run a quick-audit on this project. Read only — list files and line numbers, do not edit code.
+```
+
+```text
+Install the frontend bundle for this project.
+```
+
+More ready-to-copy prompts: [EXAMPLES.md](EXAMPLES.md).
+
+## What's included
+
+| Skill | What it helps you do | Docs & Prompts |
+| --- | --- | --- |
+| **TaskRudder** | Plan sprints, track progress, coordinate handoffs between people and AI, and draft Jira/Confluence updates. | [README](skills/taskrudder/README.md) · [Examples](skills/taskrudder/EXAMPLES.md) · [SKILL.md](skills/taskrudder/SKILL.md) |
+| **Ads Audit** | Check ad SDKs, user consent, ad placements, UX, and policy risks before you ship. Read-only by default. | [README](skills/ads-audit/README.md) · [Examples](skills/ads-audit/EXAMPLES.md) · [SKILL.md](skills/ads-audit/SKILL.md) |
+| **Frontend** | Pick your web/mobile framework (React, Next.js, Vue, React Native, Expo...) and pull curated frontend skills from their original repos. | [README](skills/frontend/README.md) · [Examples](skills/frontend/EXAMPLES.md) · [SKILL.md](skills/frontend/SKILL.md) |
+
+Note for **Frontend**: installing `frontend` adds the setup guide first. Once installed, just ask your assistant *"Install the frontend bundle for this project"* and it will preview and download the upstream skills after you approve. You can also check the [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B).
+
+<details>
+<summary>Advanced installation (single skill, global install, pinned versions, troubleshooting)</summary>
+
+Install a specific skill for a specific host (`codex`, `claude-code`, `gemini-cli`, or `antigravity`):
 
 ```sh
 npx skills add thongdn-it/skills --skill taskrudder -a codex
@@ -47,54 +64,37 @@ npx skills add thongdn-it/skills --skill ads-audit -a codex
 npx skills add thongdn-it/skills --skill frontend -a codex
 ```
 
-To install all three in one command
+Install all three at once, or add `--global` to use them across all your projects:
 
 ```sh
-npx skills add thongdn-it/skills --skill taskrudder ads-audit frontend -a codex
+npx skills add thongdn-it/skills --skill taskrudder ads-audit frontend -a codex --global
 ```
 
-Add `--global` to install for your user across projects. The `frontend` selection
-installs the coordinator. Ask the agent to install the upstream bundle in your project.
+Pin a specific release tag:
 
-Replace `codex` with `claude-code`, `gemini-cli` or `antigravity` for the
-corresponding host. Reload the host if needed. See the
-[installation guide](docs/install-and-troubleshoot.md) and
-[host compatibility matrix](docs/host-matrix.md) for tested capabilities.
+- TaskRudder 0.2.0: `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`
+- Ads Audit 1.0.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0`
+- Ads Audit 1.1.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0`
+- Frontend 0.2.0: `https://github.com/thongdn-it/skills/tree/frontend-v0.2.0`
 
-To pin a release, use `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`,
-`https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` or
-`https://github.com/thongdn-it/skills/tree/frontend-v0.2.0` as the source.
+For host-specific setup and troubleshooting, see [install-and-troubleshoot.md](docs/install-and-troubleshoot.md) and [host-matrix.md](docs/host-matrix.md). For Frontend installer details, see [docs/frontend/README.md](docs/frontend/README.md).
 
-### Usage
+</details>
 
-Example prompts in Codex:
+<details>
+<summary>Repository structure & contributor checks</summary>
 
 ```text
-$taskrudder Draft a sprint report from the data I provide. Identify blockers and next actions.
-$ads-audit Run quick-audit on this project. Read only and cite files, lines and unverified findings.
-```
-
-TaskRudder requires an authorized host connector for Jira or Confluence actions.
-Ads Audit offers eight modes: `quick-audit`, `full-audit`, `pre-release`,
-`ux-review`, `placement-plan`, `revenue-review`, `re-audit` and
-`policy-update`. Approve finding IDs, paths and the branch before code changes.
-Static findings need appropriate runtime and legal review.
-
-### Repository structure
-
-```text
-skills/       Installable skills, scripts, references and assets
-docs/         Installation, development and release documentation
-resources/    Research prototypes, policy drafts, brand assets and marketing drafts
+skills/       Installable skills, scripts, references and examples
+docs/         Installation, development and release docs
+resources/    Brand assets, policy drafts and research prototypes
 release/      Release notes and templates
-templates/    Starters for new skills
-tools/        Repository validation and packaging tools
+templates/    Starter templates for new skills
+tools/        Catalog validation and packaging scripts
 tests/        Automated tests and synthetic fixtures
 ```
 
-### Development
-
-Repository checks require Python 3.11 or newer.
+Repository checks require Python 3.11+:
 
 ```sh
 python3 -m venv .venv
@@ -102,110 +102,17 @@ python3 -m venv .venv
 python -m pip install -e '.[dev]'
 python tools/validate_skills.py
 python tools/validate_policy_rules.py
+python tools/check_public_files.py
 python -m pytest
 ruff check .
 ```
 
-See [verification](docs/how-to-verify.md), [contributing](CONTRIBUTING.md) and
-[security](SECURITY.md). Licensed under [MIT](LICENSE).
+See [how-to-verify.md](docs/how-to-verify.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [Brand assets](resources/brand/README.md).
 
-### Support
+</details>
 
-Support development via [GitHub Sponsors](https://github.com/sponsors/thongdn-it)
-or [Buy Me a Coffee](https://buymeacoffee.com/thongdn.it). Explore more open-source
-projects on [GitHub](https://github.com/thongdn-it), including
-[Isolate Flutter](https://github.com/thongdn-it/isolate_flutter).
+## Support & License
 
-## Tiếng Việt
+MIT License — see [LICENSE](LICENSE).
 
-Bộ kỹ năng cho tác nhân AI hỗ trợ quản lý công việc, đánh giá quảng cáo và
-phát triển frontend. Mỗi kỹ năng gồm hướng dẫn và tài nguyên đi kèm.
-
-### Kỹ năng hiện có
-
-| Kỹ năng | Công dụng | Hướng dẫn |
-| --- | --- | --- |
-| **TaskRudder** | Lập kế hoạch, theo dõi tiến độ, phối hợp bàn giao giữa con người và AI, kiểm tra chất lượng và soạn báo cáo Jira hoặc Confluence. | [Bắt đầu nhanh](skills/taskrudder/references/quickstart.md) · [Hướng dẫn kỹ năng](skills/taskrudder/SKILL.md) |
-| **Ads Audit** | Rà soát bộ công cụ quảng cáo, sự đồng ý của người dùng, vị trí hiển thị, trải nghiệm, doanh thu và bằng chứng chính sách. Hỗ trợ lập phương án và kiểm tra lại. | [Hướng dẫn sử dụng](skills/ads-audit/README.md) · [Hướng dẫn kỹ năng](skills/ads-audit/SKILL.md) |
-| **Frontend** | Xem trước và cài bộ skill frontend cho dự án web và mobile. | [Hướng dẫn cài](docs/frontend/README.md) · [Hướng dẫn kỹ năng](skills/frontend/SKILL.md) |
-
-### Bộ skill frontend
-
-Cài hướng dẫn `frontend`, sau đó yêu cầu agent cài bộ skill.
-
-```sh
-npx skills add thongdn-it/skills --skill frontend -a codex
-```
-
-Agent hỗ trợ chọn framework, nhóm tùy chọn và cách cài local hoặc global có
-liên kết vào dự án. Agent xem trước kế hoạch rồi tải skill
-từ repo gốc khi bạn duyệt. Mặc định là React và Next.js. Hướng dẫn cài có lệnh in nhắc nhở trong terminal. Xem
-[hướng dẫn cài](docs/frontend/README.md) và [pack Skills.sh](https://skills.sh/p/oI1LkAfdPkFZCs4B).
-
-### Cài đặt
-
-Cài Node.js có `npx`, rồi chạy các lệnh sau trong thư mục dự án.
-
-```sh
-npx skills add thongdn-it/skills --skill taskrudder -a codex
-npx skills add thongdn-it/skills --skill ads-audit -a codex
-npx skills add thongdn-it/skills --skill frontend -a codex
-```
-
-Cài cả ba bằng một lệnh
-
-```sh
-npx skills add thongdn-it/skills --skill taskrudder ads-audit frontend -a codex
-```
-
-Thêm `--global` để cài cho người dùng và dùng trong mọi dự án. Chọn `frontend` để cài hướng dẫn, sau đó yêu cầu agent cài bộ skill vào dự án.
-
-Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` theo ứng dụng
-đang dùng. Tải lại ứng dụng nếu cần. Xem [hướng dẫn cài đặt](docs/install-and-troubleshoot.md)
-và [bảng tương thích](docs/host-matrix.md) để biết phạm vi đã kiểm thử.
-
-Để cố định phiên bản, dùng `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`,
-`https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0` hoặc
-`https://github.com/thongdn-it/skills/tree/frontend-v0.2.0` làm nguồn cài đặt.
-
-### Sử dụng
-
-Ví dụ yêu cầu trong Codex:
-
-```text
-$taskrudder Soạn báo cáo chu kỳ làm việc từ dữ liệu tôi cung cấp. Nêu việc bị chặn và bước tiếp theo.
-$ads-audit Rà soát nhanh dự án này. Chỉ đọc và nêu tệp, dòng cùng các điểm chưa xác minh.
-```
-
-TaskRudder cần ứng dụng cung cấp kết nối được cấp quyền để thao tác với Jira
-hoặc Confluence. Ads Audit có tám chế độ mang mã `quick-audit`, `full-audit`,
-`pre-release`, `ux-review`, `placement-plan`, `revenue-review`, `re-audit` và
-`policy-update`. Duyệt mã phát hiện, đường dẫn và nhánh trước khi sửa. Kết quả
-quét tĩnh cần được bổ sung bằng kiểm thử thực tế và đánh giá pháp lý phù hợp.
-
-### Cấu trúc thư mục
-
-```text
-skills/       Kỹ năng có thể cài đặt, mã lệnh, tài liệu và tài nguyên
-docs/         Tài liệu cài đặt, phát triển và phát hành
-resources/    Nguyên mẫu nghiên cứu, bản nháp chính sách, thiết kế và bài giới thiệu
-release/      Ghi chú và mẫu phát hành
-templates/    Mẫu tạo kỹ năng mới
-tools/        Công cụ xác thực và đóng gói
-tests/        Kiểm thử tự động và dữ liệu giả lập
-```
-
-### Phát triển
-
-Các kiểm tra của kho mã cần Python 3.11 trở lên. Chạy các lệnh ở phần Development
-bằng tiếng Anh từ thư mục gốc.
-
-Xem [hướng dẫn kiểm tra](docs/how-to-verify.md), [hướng dẫn đóng góp](CONTRIBUTING.md)
-và [chính sách bảo mật](SECURITY.md). Giấy phép [MIT](LICENSE).
-
-### Ủng hộ
-
-Ủng hộ qua [GitHub Sponsors](https://github.com/sponsors/thongdn-it) hoặc
-[Buy Me a Coffee](https://buymeacoffee.com/thongdn.it). Xem thêm các dự án mã nguồn
-mở trên [GitHub](https://github.com/thongdn-it), gồm
-[Isolate Flutter](https://github.com/thongdn-it/isolate_flutter).
+If these skills save you time, you can support the project via [GitHub Sponsors](https://github.com/sponsors/thongdn-it) or [Buy Me a Coffee](https://buymeacoffee.com/thongdn.it). More open-source work on [GitHub](https://github.com/thongdn-it), including [Isolate Flutter](https://github.com/thongdn-it/isolate_flutter).
