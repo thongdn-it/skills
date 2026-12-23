@@ -1,12 +1,25 @@
-# Install and troubleshoot TaskRudder
+# Install and troubleshoot Skills
 
-This guide covers installing TaskRudder and Ads Audit.
+This guide covers installing TaskRudder, Ads Audit, and Frontend.
 The repository was renamed to `thongdn-it/skills`. The old name redirects to
-the new repository. The default branch still contains the released TaskRudder. Installing a skill does not grant tracker permissions or validate output.
+the new repository. Installing a skill does not grant tracker permissions or validate output.
 Review the source and the skills CLI before running commands; the CLI is a separate
 third-party package and needs Node.js, npm and network access.
 
-## Install in a project
+## Quick interactive install
+
+From your project root, run:
+
+```sh
+npx skills add thongdn-it/skills
+```
+
+Pick the skill(s) you want (`taskrudder`, `ads-audit`, `frontend`) and your AI host.
+For `frontend`, this installs the coordinator first; after installation, ask your
+agent to install the frontend bundle for your project. See
+[frontend/README.md](frontend/README.md) for bundle options.
+
+## Install in a project (explicit flags)
 
 From the project root, select a host. These examples use the CLI version checked
 below, select project scope explicitly and ignore its YAML configuration. Omit
@@ -29,12 +42,18 @@ for actual host-version evidence and untested cases. Refer to the
 [CLI documentation](https://github.com/vercel-labs/skills/blob/main/README.md) for
 current syntax, installation scope, lock files and configuration.
 
+To pin released tags instead of the default branch:
+- TaskRudder 0.2.0: `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`
+- Ads Audit 1.0.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0`
+- Ads Audit 1.1.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0`
+- Frontend 0.2.0: `https://github.com/thongdn-it/skills/tree/frontend-v0.2.0`
+
 To try a local Ads Audit checkout, pass the absolute path to `skills/ads-audit`
 as the CLI source and select `--skill ads-audit`. Its scanner requires Python
 3.11+ and the standard library; the optional report renderer needs
 `scripts/requirements.txt`. From the installed skill directory run
 `python3 scripts/audit.py quick-audit --project PROJECT`. Redact paths before
-sharing output. The released source is `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0`.
+sharing output.
 
 ## Optional Python tools
 

@@ -1,34 +1,61 @@
 # Frontend Skills
 
-## English
+English · [Tiếng Việt](README.vi.md) · [Examples](EXAMPLES.md) · [SKILL.md](SKILL.md)
 
-Install the coordinator from your project directory
+A setup guide that helps your AI assistant pick the right web or mobile frontend skills (React, Next.js, Vue, Angular, Svelte, React Native, Expo) and download them cleanly from their original repositories after you approve.
+
+## Quickstart (2 steps)
+
+### 1. Install the setup guide
+
+Run this in your project folder (requires [Node.js](https://nodejs.org/)):
+
+```sh
+npx skills add thongdn-it/skills
+```
+
+Pick `frontend` from the list and select your AI tool.
+
+### 2. Ask your AI assistant to install the bundle
+
+Open your AI tool and send:
+
+```text
+Install the frontend bundle for this project.
+```
+
+Your assistant will ask which framework and optional groups you want (React + Next.js are the defaults), show you the exact list and source repos first, and download them only after you say yes.
+
+More ready-to-use prompts: [EXAMPLES.md](EXAMPLES.md).
+
+## Good to know
+
+- **Two-step flow:** Step 1 installs the `frontend` guide; Step 2 lets your assistant download the actual framework skills from their upstream repos.
+- **No surprises:** Existing skills in your project are never overwritten, and nothing is downloaded until you approve the preview.
+- **Requirements:** Python 3.11+, Node.js with `npx`, and network access for the bundle download.
+
+<details>
+<summary>Advanced installation, global links & full installer guide</summary>
+
+### Direct & global install
+
+Install the `frontend` guide directly, or add `--global` to make it available across projects:
 
 ```sh
 npx skills add thongdn-it/skills --skill frontend -a codex
+npx skills add thongdn-it/skills --skill frontend -a codex --global
 ```
 
-Or run `npx skills add thongdn-it/skills` and select `frontend` in the menu.
-Then ask your agent to install the frontend bundle. The agent helps choose
-frameworks and optional groups, previews the plan, and downloads selected
-skills from their original repositories after approval.
+Pin version 0.2.0:
 
-React and Next.js are the defaults. Python 3.11+, Node.js with npx and network
-access are required for the bundle installer. Add `--global` to the first
-command to install the coordinator for your user. Bundle skills are installed
-in the selected project by default. Ask the agent for global installation
-with project links to share skills across projects. The installer stores
-skills in `~/.agents/skills` and links them under the project’s `.agents/skills`.
+```sh
+npx skills add https://github.com/thongdn-it/skills/tree/frontend-v0.2.0 --skill frontend -a codex
+```
 
-## Tiếng Việt
+### Share downloaded skills across projects
 
-Chạy lệnh trên trong dự án hoặc dùng menu để chọn `frontend`. Sau đó yêu cầu
-agent cài bộ frontend. Agent hỗ trợ chọn framework và nhóm tùy chọn, xem trước
-kế hoạch rồi tải skill từ repo gốc khi bạn duyệt.
+By default, bundle skills are installed inside the current project. You can ask your assistant for **global installation with project links** — it stores skills in `~/.agents/skills` and links them into your project's `.agents/skills`.
 
-Mặc định là React và Next.js. Bộ cài cần Python 3.11+, Node.js có npx và
-kết nối mạng. Thêm `--global` vào lệnh đầu để cài hướng dẫn cho mọi dự án.
-Mặc định bộ skill được cài vào dự án. Bạn có thể yêu cầu agent cài global
-rồi liên kết vào dự án để dùng chung giữa các dự án.
+See the [full frontend installer guide](https://github.com/thongdn-it/skills/blob/master/docs/frontend/README.md) and the [React + Next.js Skills.sh pack](https://skills.sh/p/oI1LkAfdPkFZCs4B).
 
-Xem [hướng dẫn đầy đủ](https://github.com/thongdn-it/skills/blob/master/docs/frontend/README.md).
+</details>
