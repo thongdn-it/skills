@@ -6,8 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_ads_host_guidance_covers_discovery_and_activation():
-    guide = (ROOT / "skills/ads-audit/README.md").read_text(encoding="utf-8")
-    english, vietnamese = guide.split("## Hướng dẫn tiếng Việt", maxsplit=1)
+    english = (ROOT / "skills/ads-audit/README.md").read_text(encoding="utf-8")
+    vietnamese = (ROOT / "skills/ads-audit/README.vi.md").read_text(encoding="utf-8")
     for section in (english, vietnamese):
         for instruction in (
             "$ads-audit",
