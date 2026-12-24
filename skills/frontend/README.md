@@ -31,6 +31,8 @@ More ready-to-use prompts: [EXAMPLES.md](EXAMPLES.md).
 ## Good to know
 
 - **Two-step flow:** Step 1 installs the `frontend` guide; Step 2 lets your assistant download the actual framework skills from their upstream repos.
+- **Optional audit, ASO & animation groups:** Add web quality (`--web-audit`), AI SEO + Schema (`--ai-seo`), mobile ASO (`--aso`), Motion (`--motion` for React/Next.js), or GSAP (`--gsap`, `--gsap-timeline`, `--gsap-scroll`, `--gsap-perf`) only when needed.
+- **Registry & audit routing:** Install [`td-skills`](https://github.com/thongdn-it/skills/blob/master/skills/td-skills/README.md) to list catalog entries, check local/global install status, and route audit requests.
 - **No surprises:** Existing skills in your project are never overwritten, and nothing is downloaded until you approve the preview.
 - **Requirements:** Python 3.11+, Node.js with `npx`, and network access for the bundle download.
 

@@ -130,3 +130,57 @@ def test_router_ambiguous_specific_and_mobile_aso(tmp_path: Path):
     assert aso_ios["needs_clarification"] is False
     assert aso_ios["stores"] == ["ios"]
     assert any("asc --read-only" in p for p in aso_ios["prerequisites"])
+
+
+def test_td_skills_standalone_archive_rehearsal(tmp_path: Path):
+    import shutil
+    import subprocess
+
+    standalone = tmp_path / "td-skills"
+    shutil.copytree(ROOT / "skills/td-skills", standalone)
+    project = tmp_path / "sample-app"
+    home = tmp_path / "sample-home"
+    project.mkdir()
+    home.mkdir()
+    (project / "package.json").write_text(
+        json.dumps({"dependencies": {"react": "19.0.0", "next": "15.0.0"}}),
+        encoding="utf-8",
+    )
+
+    listed = subprocess.run(
+        [
+            sys.executable,
+            str(standalone / "scripts/td_skills.py"),
+            "list",
+            "--project",
+            str(project),
+            "--home",
+            str(home),
+            "--json",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    list_data = json.loads(listed.stdout)
+    assert any(s["name"] == "web-quality-audit" for s in list_data["skills"])
+    assert all(s["status"] == "not installed" for s in list_data["skills"])
+
+    routed = subprocess.run(
+        [
+            sys.executable,
+            str(standalone / "scripts/td_skills.py"),
+            "route",
+            "--project",
+            str(project),
+            "--query",
+            "check performance của website này",
+            "--json",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    route_data = json.loads(routed.stdout)
+    assert route_data["needs_clarification"] is True
+    assert route_data["intent"] == "audit-ambiguous"

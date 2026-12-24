@@ -56,6 +56,26 @@ Dùng frontend cài bộ [React + Next.js] theo chế độ global và liên k�
 
 ---
 
+## 6. Thêm nhóm Audit Web, AI SEO, ASO hoặc Motion/GSAP
+
+**Khi nào dùng:** Bạn cần audit chất lượng web/Lighthouse, tối ưu AI search/Schema, ASO cho app, hoặc animation Motion/GSAP.
+
+```text
+Dùng frontend xem trước kế hoạch cài [React + Next.js] kèm --web-audit --ai-seo --motion --gsap --gsap-scroll (hoặc [Expo] kèm --aso). Cho mình xem nguồn, yêu cầu API/MCP và cảnh báo trước khi tải.
+```
+
+---
+
+## 7. Liệt kê skill & định tuyến audit với `td-skills`
+
+```text
+$td-skills danh sách các skill frontend
+$td-skills check performance của website này
+$td-skills audit app này
+```
+
+---
+
 ## Mẹo dùng hiệu quả
 
 - Nhắc thêm tên **ứng dụng AI** bạn đang dùng (`Codex`, `Claude Code`, `Gemini CLI` hoặc `Antigravity`) nếu cần cài đúng thư mục đích.
