@@ -239,6 +239,31 @@
       "skills": {
         "ads-audit": ["ads"]
       }
+    },
+    {
+      "repository": "freshtechbro/claudedesignskills",
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "path": ".claude/skills",
+      "license": "MIT",
+      "notes": "Contains optional scripts/animation_generator.py and variant_builder.py; installer copies files only and never executes upstream scripts. Prefer transform/opacity and MotionConfig reducedMotion='user'.",
+      "skills": {
+        "motion-framer": ["motion-react"]
+      }
+    },
+    {
+      "repository": "greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "path": "skills",
+      "license": "MIT",
+      "notes": "Respect prefers-reduced-motion via gsap.matchMedia(), prefer transform/opacity, and clean up tweens/ScrollTriggers on framework unmount.",
+      "skills": {
+        "gsap-core": ["gsap"],
+        "gsap-react": ["gsap-react"],
+        "gsap-frameworks": ["gsap-frameworks"],
+        "gsap-timeline": ["gsap-timeline"],
+        "gsap-scrolltrigger": ["gsap-scroll"],
+        "gsap-performance": ["gsap-perf"]
+      }
     }
   ]
 }

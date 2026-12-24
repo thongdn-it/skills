@@ -32,6 +32,13 @@ OPTIONAL_TAGS = (
     "web-audit",
     "ai-seo",
     "aso",
+    "motion-react",
+    "gsap",
+    "gsap-react",
+    "gsap-frameworks",
+    "gsap-timeline",
+    "gsap-scroll",
+    "gsap-perf",
     "analytics",
     "monitoring",
     "figma",
@@ -217,6 +224,11 @@ def resolve_selection(
     web_audit: bool = False,
     ai_seo: bool = False,
     aso: bool = False,
+    motion: bool = False,
+    gsap: bool = False,
+    gsap_timeline: bool = False,
+    gsap_scroll: bool = False,
+    gsap_perf: bool = False,
     analytics: bool = False,
     monitoring: bool = False,
     figma: bool = False,
@@ -257,6 +269,29 @@ def resolve_selection(
         tags.append("i18n-i18next")
 
     tags.extend(selected_frameworks)
+    has_react = any(fw in ("react", "nextjs") for fw in selected_frameworks)
+    has_other_web = any(fw in ("vue", "svelte", "angular") for fw in selected_frameworks)
+    if motion:
+        if has_react:
+            tags.append("motion-react")
+        else:
+            extra_warnings.append("motion skipped (requires react or nextjs)")
+    if platform in ("web", "mixed"):
+        if gsap:
+            tags.append("gsap")
+            if has_react:
+                tags.append("gsap-react")
+            if has_other_web:
+                tags.append("gsap-frameworks")
+        if gsap_timeline:
+            tags.append("gsap-timeline")
+        if gsap_scroll:
+            tags.append("gsap-scroll")
+        if gsap_perf:
+            tags.append("gsap-perf")
+    elif any((gsap, gsap_timeline, gsap_scroll, gsap_perf)):
+        extra_warnings.append("gsap skipped for pure native platform")
+
     if aso:
         tags.append("aso")
         extra_warnings.append(
@@ -291,6 +326,11 @@ def resolve_selection(
             "web_audit": web_audit,
             "ai_seo": ai_seo,
             "aso": aso,
+            "motion": motion,
+            "gsap": gsap,
+            "gsap_timeline": gsap_timeline,
+            "gsap_scroll": gsap_scroll,
+            "gsap_perf": gsap_perf,
             "analytics": analytics,
             "monitoring": monitoring,
             "figma": figma,
@@ -470,6 +510,11 @@ def _has_bundle_flags(args: argparse.Namespace) -> bool:
             args.web_audit,
             args.ai_seo,
             args.aso,
+            args.motion,
+            args.gsap,
+            args.gsap_timeline,
+            args.gsap_scroll,
+            args.gsap_perf,
             args.analytics,
             args.monitoring,
             args.figma,
@@ -494,6 +539,11 @@ def main() -> int:
     parser.add_argument("--web-audit", action="store_true")
     parser.add_argument("--ai-seo", action="store_true")
     parser.add_argument("--aso", action="store_true")
+    parser.add_argument("--motion", action="store_true")
+    parser.add_argument("--gsap", action="store_true")
+    parser.add_argument("--gsap-timeline", action="store_true")
+    parser.add_argument("--gsap-scroll", action="store_true")
+    parser.add_argument("--gsap-perf", action="store_true")
     parser.add_argument("--analytics", action="store_true")
     parser.add_argument("--monitoring", action="store_true")
     parser.add_argument("--figma", action="store_true")
@@ -525,6 +575,11 @@ def main() -> int:
                 web_audit=args.web_audit,
                 ai_seo=args.ai_seo,
                 aso=args.aso,
+                motion=args.motion,
+                gsap=args.gsap,
+                gsap_timeline=args.gsap_timeline,
+                gsap_scroll=args.gsap_scroll,
+                gsap_perf=args.gsap_perf,
                 analytics=args.analytics,
                 monitoring=args.monitoring,
                 figma=args.figma,
