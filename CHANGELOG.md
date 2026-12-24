@@ -1,5 +1,23 @@
 # Changelog
 
+## Frontend 0.3.0
+
+- Add optional web quality, AI SEO/schema, and mobile ASO audit skills.
+- Add Motion and GSAP skills with framework and use-case-specific selection.
+- Add the TD Skills registry and audit router with verified installation status.
+- Expand bilingual guidance and CLI/package verification.
+
+See [Frontend changelog](skills/frontend/CHANGELOG.md) and
+[release notes](release/frontend-v0.3.0-notes.md).
+
+## TD Skills 0.1.0
+
+- Publish the initial skill registry and audit router for frontend skills.
+- Report verified installation status and route audit/animation requests.
+
+See [TD Skills changelog](skills/td-skills/CHANGELOG.md) and
+[release notes](release/td-skills-v0.1.0-notes.md).
+
 ## Frontend 0.2.0
 
 - Install selected upstream skills through the frontend coordinator.
