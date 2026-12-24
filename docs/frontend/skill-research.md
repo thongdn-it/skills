@@ -1,7 +1,7 @@
 # Frontend Skills.sh Research & Selection Matrix (DEV-590)
 
-**Access / verification date:** 2026-12-24  
-**Target catalog:** [`catalog/frontend-sources.json`](../../catalog/frontend-sources.json)  
+**Access / verification date:** 2026-12-24
+**Target catalog:** [`catalog/frontend-sources.json`](../../catalog/frontend-sources.json)
 **Installer:** [`tools/install_frontend_skills.py`](../../tools/install_frontend_skills.py) (`skills@1.11.0`)
 
 ## Scope & Verification Method
