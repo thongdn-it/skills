@@ -34,7 +34,7 @@ def test_wordmarks_and_transparent_exports():
     for name in ("wordmark", "wordmark-dark"):
         root = ET.parse(ASSETS / f"{name}.svg").getroot()
         assert root.attrib["viewBox"] == "0 0 500 96"
-        assert root.find(SVG + "text").text == "Thong Dang Skills"
+        assert root.find(SVG + "text").text == "TD Skills"
         data = (ASSETS / f"{name}.png").read_bytes()
         assert struct.unpack(">II", data[16:24]) == (500, 96)
     for name in (
