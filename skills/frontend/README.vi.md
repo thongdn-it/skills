@@ -31,6 +31,8 @@ Xem thêm nhiều câu mẫu theo từng framework tại [EXAMPLES.vi.md](EXAMPL
 ## Điểm cần biết trước khi dùng
 
 - **Quy trình 2 bước:** Lệnh đầu tiên mới cài phần hướng dẫn `frontend`; bước thứ hai mới tải các skill thực tế từ repo gốc.
+- **Nhóm audit, ASO & animation tùy chọn:** Chọn thêm kiểm tra chất lượng web (`--web-audit`), AI SEO + Schema (`--ai-seo`), ASO (`--aso`), Motion (`--motion` cho React/Next.js), hoặc GSAP (`--gsap`, `--gsap-timeline`, `--gsap-scroll`, `--gsap-perf`) khi cần.
+- **Liệt kê & định tuyến audit:** Cài [`td-skills`](https://github.com/thongdn-it/skills/blob/master/skills/td-skills/README.vi.md) để xem danh mục, kiểm tra trạng thái cài đặt thực tế và định tuyến yêu cầu audit.
 - **An toàn, không tự ý ghi đè:** Bộ cài không ghi đè skill đang có sẵn và luôn cho bạn xem trước kế hoạch trước khi tải.
 - **Yêu cầu môi trường:** Máy cần Python 3.11+, Node.js có `npx` và kết nối mạng khi tải bộ skill.
 

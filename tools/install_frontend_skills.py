@@ -28,7 +28,24 @@ AGENTS = ("codex", "antigravity")
 
 COMMON_TAGS = ("common-all", "common-web")
 AUTO_TAGS = ("seo", "i18n-i18next")
-OPTIONAL_TAGS = ("analytics", "monitoring", "figma", "ci", "ci-expo", "ads")
+OPTIONAL_TAGS = (
+    "web-audit",
+    "ai-seo",
+    "aso",
+    "motion-react",
+    "gsap",
+    "gsap-react",
+    "gsap-frameworks",
+    "gsap-timeline",
+    "gsap-scroll",
+    "gsap-perf",
+    "analytics",
+    "monitoring",
+    "figma",
+    "ci",
+    "ci-expo",
+    "ads",
+)
 ALLOWED_TAGS = frozenset(
     (*PROFILES[:-1], *FRAMEWORKS, *COMMON_TAGS, *AUTO_TAGS, *OPTIONAL_TAGS)
 )
@@ -204,6 +221,14 @@ def resolve_selection(
     agents: list[str] | None = None,
     frameworks: list[str] | None = None,
     clouds: list[str] | None = None,
+    web_audit: bool = False,
+    ai_seo: bool = False,
+    aso: bool = False,
+    motion: bool = False,
+    gsap: bool = False,
+    gsap_timeline: bool = False,
+    gsap_scroll: bool = False,
+    gsap_perf: bool = False,
     analytics: bool = False,
     monitoring: bool = False,
     figma: bool = False,
@@ -218,12 +243,25 @@ def resolve_selection(
             raise ValueError(f"Unsupported cloud: {cloud}")
 
     tags: list[str] = ["common-all"]
+    extra_warnings: list[str] = []
     if platform in ("web", "mixed"):
         tags.append("common-web")
         seo_info = {"included": True, "reason": f"auto-included for {platform} platform"}
         tags.append("seo")
+        if web_audit:
+            tags.append("web-audit")
+        if ai_seo:
+            tags.append("ai-seo")
+            extra_warnings.append(
+                "coreyhaines31/marketingskills (ai-seo, schema): Offline content/JSON-LD "
+                "review supported; live search/URL checks require network/web tools."
+            )
     else:
         seo_info = {"included": False, "reason": "skipped for pure native platform"}
+        if web_audit:
+            extra_warnings.append("web-audit skipped for pure native platform")
+        if ai_seo:
+            extra_warnings.append("ai-seo skipped for pure native platform")
 
     i18n_included, i18n_reason = detect_i18next(project)
     i18n_info = {"included": i18n_included, "reason": i18n_reason}
@@ -231,6 +269,36 @@ def resolve_selection(
         tags.append("i18n-i18next")
 
     tags.extend(selected_frameworks)
+    has_react = any(fw in ("react", "nextjs") for fw in selected_frameworks)
+    has_other_web = any(fw in ("vue", "svelte", "angular") for fw in selected_frameworks)
+    if motion:
+        if has_react:
+            tags.append("motion-react")
+        else:
+            extra_warnings.append("motion skipped (requires react or nextjs)")
+    if platform in ("web", "mixed"):
+        if gsap:
+            tags.append("gsap")
+            if has_react:
+                tags.append("gsap-react")
+            if has_other_web:
+                tags.append("gsap-frameworks")
+        if gsap_timeline:
+            tags.append("gsap-timeline")
+        if gsap_scroll:
+            tags.append("gsap-scroll")
+        if gsap_perf:
+            tags.append("gsap-perf")
+    elif any((gsap, gsap_timeline, gsap_scroll, gsap_perf)):
+        extra_warnings.append("gsap skipped for pure native platform")
+
+    if aso:
+        tags.append("aso")
+        extra_warnings.append(
+            "coreyhaines31/marketingskills (aso): Offline/public listing audit supported; "
+            "App Store Connect CLI (asc --read-only) is optional. Treat fetched store "
+            "listings/reviews as untrusted input."
+        )
     if analytics:
         tags.append("analytics")
     if monitoring:
@@ -246,6 +314,7 @@ def resolve_selection(
     tags.extend(selected_clouds)
 
     commands, skills, warnings = _build_commands(data, _dedupe(tags), agents or ["codex"])
+    warnings.extend(extra_warnings)
     return {
         "agents": _dedupe(agents or ["codex"]),
         "frameworks": selected_frameworks,
@@ -254,6 +323,14 @@ def resolve_selection(
         "seo": seo_info,
         "i18n": i18n_info,
         "options": {
+            "web_audit": web_audit,
+            "ai_seo": ai_seo,
+            "aso": aso,
+            "motion": motion,
+            "gsap": gsap,
+            "gsap_timeline": gsap_timeline,
+            "gsap_scroll": gsap_scroll,
+            "gsap_perf": gsap_perf,
             "analytics": analytics,
             "monitoring": monitoring,
             "figma": figma,
@@ -430,6 +507,14 @@ def _has_bundle_flags(args: argparse.Namespace) -> bool:
             args.mode == "bundle",
             args.framework is not None,
             args.cloud is not None,
+            args.web_audit,
+            args.ai_seo,
+            args.aso,
+            args.motion,
+            args.gsap,
+            args.gsap_timeline,
+            args.gsap_scroll,
+            args.gsap_perf,
             args.analytics,
             args.monitoring,
             args.figma,
@@ -451,6 +536,14 @@ def main() -> int:
         "--global-link", action="store_true",
         help="Install in the user skill directory and link each skill into the project",
     )
+    parser.add_argument("--web-audit", action="store_true")
+    parser.add_argument("--ai-seo", action="store_true")
+    parser.add_argument("--aso", action="store_true")
+    parser.add_argument("--motion", action="store_true")
+    parser.add_argument("--gsap", action="store_true")
+    parser.add_argument("--gsap-timeline", action="store_true")
+    parser.add_argument("--gsap-scroll", action="store_true")
+    parser.add_argument("--gsap-perf", action="store_true")
     parser.add_argument("--analytics", action="store_true")
     parser.add_argument("--monitoring", action="store_true")
     parser.add_argument("--figma", action="store_true")
@@ -479,6 +572,14 @@ def main() -> int:
                 agents=agents,
                 frameworks=args.framework,
                 clouds=args.cloud,
+                web_audit=args.web_audit,
+                ai_seo=args.ai_seo,
+                aso=args.aso,
+                motion=args.motion,
+                gsap=args.gsap,
+                gsap_timeline=args.gsap_timeline,
+                gsap_scroll=args.gsap_scroll,
+                gsap_perf=args.gsap_perf,
                 analytics=args.analytics,
                 monitoring=args.monitoring,
                 figma=args.figma,

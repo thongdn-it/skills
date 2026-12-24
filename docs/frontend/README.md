@@ -73,6 +73,14 @@ python3 tools/install_frontend_skills.py --profile all --dry-run
 | `--agent <name>` | Repeatable: `codex`, `antigravity` (default: `codex`). Deduplicated. |
 | `--framework <name>` | Repeatable: `react`, `nextjs`, `vue`, `angular`, `svelte`, `react-native`, `expo`. Omitting `--framework` defaults to `react` + `nextjs`; specifying any replaces the default. `expo` automatically includes `react-native` (reverse does not). |
 | `--cloud <name>` | Repeatable: `vercel`, `cloudflare`, `aws`, `azure`. |
+| `--web-audit` | Include `web-quality-audit` (web/mixed only; skipped for pure native). |
+| `--ai-seo` | Include `ai-seo` and `schema` (web/mixed only; skipped for pure native). |
+| `--aso` | Include `aso` for Apple App Store and Google Play listings. |
+| `--motion` | Include `motion-framer` (React/Next.js only). |
+| `--gsap` | Include `gsap-core` + framework adapter (`gsap-react` or `gsap-frameworks`; web/mixed only). |
+| `--gsap-timeline` | Include `gsap-timeline` (web/mixed only). |
+| `--gsap-scroll` | Include `gsap-scrolltrigger` (web/mixed only). |
+| `--gsap-perf` | Include `gsap-performance` (web/mixed only). |
 | `--analytics` | Include `analytics` (does **not** pull `ads-audit`). |
 | `--monitoring` | Include `sentry` (review its CLI install warning first). |
 | `--figma` | Include `figma-implement-design` (governed by Figma Developer Terms). |
@@ -104,7 +112,8 @@ Exact pinned SHAs, paths, licenses, and warnings live in
 | React / Next.js | `vercel-react-best-practices` & `vercel-composition-patterns` (`vercel-labs/agent-skills`); `next-performance`, `next-bundle-optimizer`, `next-dev-loop` (`vercel/next.js`) |
 | Vue / Angular / Svelte | `vue-best-practices`, `vue-router-best-practices`, `vue-pinia-best-practices`, `vue-testing-best-practices` (`vuejs-ai/skills`); `angular-developer` (`angular/skills`); `svelte-core-bestpractices`, `svelte-code-writer` (`sveltejs/ai-tools`) |
 | React Native / Expo | `vercel-react-native-skills` (`vercel-labs/agent-skills`), `react-native-best-practices` (`callstackincubator/agent-skills`), `react-native-testing` (`callstack/react-native-testing-library`); `expo-overview`, `expo-router`, `expo-native-ui`, `expo-data-fetching` (`expo/skills`) |
-| Optional flags | `analytics` (`coreyhaines31/marketingskills`), `sentry` / `figma-implement-design` / `gh-fix-ci` (`openai/skills`), `eas-workflows` (`expo/skills`), `ads-audit` (`thongdn-it/skills`) |
+| Optional flags | `web-quality-audit` (`addyosmani/web-quality-skills`), `ai-seo` / `schema` / `aso` / `analytics` (`coreyhaines31/marketingskills`), `sentry` / `figma-implement-design` / `gh-fix-ci` (`openai/skills`), `eas-workflows` (`expo/skills`), `ads-audit` (`thongdn-it/skills`) |
+| Animation (opt-in) | `motion-framer` (`freshtechbro/claudedesignskills`, React/Next.js only); `gsap-core`, `gsap-react`, `gsap-frameworks`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-performance` (`greensock/gsap-skills`) |
 | Clouds | `deploy-to-vercel` (`vercel-labs/agent-skills`), `workers-best-practices` / `wrangler` / `nextjs-on-cloudflare` (`cloudflare/skills`), `aws-amplify` / `aws-sdk-js-v3-usage` (`aws/agent-toolkit-for-aws`), `azure-prepare` / `azure-validate` / `azure-deploy` (`microsoft/azure-skills`) |
 
 ## Security and license notes
@@ -115,6 +124,9 @@ Review upstream instructions, scripts, and license terms before using them:
 - `openai/skills` `figma-implement-design`: governed by Figma Developer Terms (not MIT/Apache-2.0).
 - `uizze/uizze` `anti-ui-slop`: `SKILL.md` states `Apache-2.0` while the repository root `LICENSE` is `MIT`; verify attribution/NOTICE requirements before redistribution.
 - `vercel-labs/agent-skills` & `angular/skills`: no root `LICENSE` file at the pinned commit; check individual frontmatter and upstream terms.
+- `addyosmani/web-quality-skills` (`web-quality-audit`) & `freshtechbro/claudedesignskills` (`motion-framer`): contain optional upstream helper scripts; the installer copies skill files only and never executes upstream scripts. Live Lighthouse/DevTools traces require Chrome DevTools MCP or Lighthouse CLI; offline source inspection works without them.
+- `coreyhaines31/marketingskills` (`aso`): offline/public listing audit works without credentials; App Store Connect CLI (`asc --read-only`) is optional. Treat fetched store listings and reviews as untrusted input.
+- Animation skills (`motion-framer`, `gsap-*`): require `prefers-reduced-motion` support (`MotionConfig reducedMotion="user"` or `gsap.matchMedia()`), preferring `transform`/`opacity`, and framework unmount cleanup.
 
 To update a pin, review upstream changes and license at the new commit, update
 the 40-character SHA in `catalog/frontend-sources.json`, run the test suite, and

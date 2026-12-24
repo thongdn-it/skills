@@ -56,6 +56,26 @@ Use frontend to install the [React + Next.js] bundle globally and link it into t
 
 ---
 
+## 6. Adding Web Audit, AI SEO, ASO, or Motion/GSAP groups
+
+**When to use:** You want Lighthouse/Web Quality, AI Search + Schema, App Store/Google Play ASO, or Motion/GSAP animation skills.
+
+```text
+Use frontend to preview installing [React + Next.js] with --web-audit --ai-seo --motion --gsap --gsap-scroll (or [Expo] with --aso). Show me sources, API prerequisites, and warnings before downloading.
+```
+
+---
+
+## 7. Listing skills and routing audits with `td-skills`
+
+```text
+$td-skills list frontend skills
+$td-skills check performance of this website
+$td-skills audit this app
+```
+
+---
+
 ## Tips for better results
 
 - Mention your **AI tool** (`Codex`, `Claude Code`, `Gemini CLI`, or `Antigravity`) if it isn't obvious from context.

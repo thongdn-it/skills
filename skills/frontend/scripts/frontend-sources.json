@@ -83,6 +83,16 @@
       }
     },
     {
+      "repository": "addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "path": "skills",
+      "license": "MIT",
+      "notes": "Offline source inspection supported; live traces/Lighthouse require Chrome DevTools MCP or Lighthouse CLI. Contains optional scripts/analyze.sh; installer copies files only and never runs upstream scripts.",
+      "skills": {
+        "web-quality-audit": ["web-audit"]
+      }
+    },
+    {
       "repository": "github/awesome-copilot",
       "commit": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
       "path": "skills",
@@ -173,6 +183,9 @@
       "license": "MIT",
       "skills": {
         "seo-audit": ["seo"],
+        "ai-seo": ["ai-seo"],
+        "schema": ["ai-seo"],
+        "aso": ["aso"],
         "analytics": ["analytics"]
       }
     },
@@ -225,6 +238,31 @@
       "license": "MIT",
       "skills": {
         "ads-audit": ["ads"]
+      }
+    },
+    {
+      "repository": "freshtechbro/claudedesignskills",
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "path": ".claude/skills",
+      "license": "MIT",
+      "notes": "Contains optional scripts/animation_generator.py and variant_builder.py; installer copies files only and never executes upstream scripts. Prefer transform/opacity and MotionConfig reducedMotion='user'.",
+      "skills": {
+        "motion-framer": ["motion-react"]
+      }
+    },
+    {
+      "repository": "greensock/gsap-skills",
+      "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+      "path": "skills",
+      "license": "MIT",
+      "notes": "Respect prefers-reduced-motion via gsap.matchMedia(), prefer transform/opacity, and clean up tweens/ScrollTriggers on framework unmount.",
+      "skills": {
+        "gsap-core": ["gsap"],
+        "gsap-react": ["gsap-react"],
+        "gsap-frameworks": ["gsap-frameworks"],
+        "gsap-timeline": ["gsap-timeline"],
+        "gsap-scrolltrigger": ["gsap-scroll"],
+        "gsap-performance": ["gsap-perf"]
       }
     }
   ]
