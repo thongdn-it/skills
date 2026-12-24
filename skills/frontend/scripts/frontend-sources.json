@@ -83,6 +83,16 @@
       }
     },
     {
+      "repository": "addyosmani/web-quality-skills",
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "path": "skills",
+      "license": "MIT",
+      "notes": "Offline source inspection supported; live traces/Lighthouse require Chrome DevTools MCP or Lighthouse CLI. Contains optional scripts/analyze.sh; installer copies files only and never runs upstream scripts.",
+      "skills": {
+        "web-quality-audit": ["web-audit"]
+      }
+    },
+    {
       "repository": "github/awesome-copilot",
       "commit": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
       "path": "skills",
@@ -173,6 +183,9 @@
       "license": "MIT",
       "skills": {
         "seo-audit": ["seo"],
+        "ai-seo": ["ai-seo"],
+        "schema": ["ai-seo"],
+        "aso": ["aso"],
         "analytics": ["analytics"]
       }
     },

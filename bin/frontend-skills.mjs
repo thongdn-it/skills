@@ -19,6 +19,9 @@ Options:
                            (default when omitted: react + nextjs; expo includes react-native)
   --cloud <name>           Repeatable: vercel, cloudflare, aws, azure
   --profile <name>         Legacy profile mode: core, vercel, cloudflare, aws, azure, all
+  --web-audit              Include web-quality-audit skill (web/mixed only)
+  --ai-seo                 Include ai-seo and schema skills (web/mixed only)
+  --aso                    Include App Store / Google Play aso skill
   --analytics              Include analytics skill (does not include ads)
   --monitoring             Include Sentry monitoring skill
   --figma                  Include Figma implement-design skill

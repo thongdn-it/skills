@@ -293,3 +293,58 @@ def test_missing_staged_skill_is_rejected(tmp_path: Path, monkeypatch):
 def test_duplicate_names_in_install_plan_are_rejected(tmp_path: Path):
     with pytest.raises(ValueError, match="Duplicate skill names"):
         install([(["npx"], ["dup"]), (["npx"], ["dup"])], tmp_path)
+
+
+def test_audit_and_aso_groups_by_platform(tmp_path: Path):
+    catalog = load_catalog()
+
+    # Web project can opt into web-audit and ai-seo without pulling aso
+    web_res = resolve_selection(
+        catalog,
+        project=tmp_path,
+        frameworks=["nextjs"],
+        web_audit=True,
+        ai_seo=True,
+    )
+    assert "web-quality-audit" in web_res["skills"]
+    assert "ai-seo" in web_res["skills"]
+    assert "schema" in web_res["skills"]
+    assert "aso" not in web_res["skills"]
+    assert any("Chrome DevTools MCP" in w for w in web_res["warnings"])
+
+    # Pure native project can opt into aso without pulling web-only audit skills
+    native_res = resolve_selection(
+        catalog,
+        project=tmp_path,
+        frameworks=["expo"],
+        web_audit=True,
+        ai_seo=True,
+        aso=True,
+    )
+    assert native_res["platform"] == "native"
+    assert "aso" in native_res["skills"]
+    for web_only in (
+        "web-quality-audit",
+        "ai-seo",
+        "schema",
+        "seo-audit",
+        "playwright-cli",
+        "web-perf",
+    ):
+        assert web_only not in native_res["skills"]
+    assert any("web-audit skipped" in w for w in native_res["warnings"])
+    assert any("ai-seo skipped" in w for w in native_res["warnings"])
+    assert any("asc --read-only" in w for w in native_res["warnings"])
+
+    # Mixed project supports web-audit, ai-seo, and aso together
+    mixed_res = resolve_selection(
+        catalog,
+        project=tmp_path,
+        frameworks=["vue", "expo"],
+        web_audit=True,
+        ai_seo=True,
+        aso=True,
+    )
+    assert mixed_res["platform"] == "mixed"
+    for skill in ("web-quality-audit", "ai-seo", "schema", "aso"):
+        assert skill in mixed_res["skills"]
