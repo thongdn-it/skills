@@ -16,3 +16,7 @@
 
 Never store passwords, OTP, tax or bank data. Leave identity verification and
 payment changes to the account owner.
+
+The optional `scripts/dashboard_policy.py` models authorization and timeout
+readback for synthetic checks. Its inputs must come from verified account
+access and explicit approval. It cannot grant access or execute writes.
