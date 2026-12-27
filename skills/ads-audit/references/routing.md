@@ -24,3 +24,6 @@ each platform separately and record shared assumptions.
 
 For placement planning, use [placement strategy](strategy.md) to collect
 context and propose a strategy for owner confirmation.
+
+For Google services, read [Google guides](networks/google.md). Verify the
+official sources again when preparing an account or review.
