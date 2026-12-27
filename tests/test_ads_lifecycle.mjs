@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createPlacement } from '../skills/ads-audit/assets/templates/lifecycle.mjs';
+
+test('denial, cooldown and disposal', async () => {
+  let enabled = false, time = 0, disposed = 0;
+  const p = createPlacement({ allowed: () => enabled, now: () => time, cooldownMs: 100,
+    adapter: { load: async () => ({}), show: async () => {}, dispose: () => disposed++ } });
+  assert.equal(await p.show({}), 'skipped');
+  enabled = true;
+  assert.equal(await p.show({}), 'shown');
+  assert.equal(await p.show({}), 'skipped');
+  time = 100;
+  assert.equal(await p.show({}), 'shown');
+  assert.equal(disposed, 2);
+});
+
+test('invalidate pending load', async () => {
+  let finish, shown = false;
+  const p = createPlacement({ allowed: () => true,
+    adapter: { load: () => new Promise(r => finish = r),
+      show: async () => { shown = true; }, dispose: () => {} } });
+  const pending = p.show({});
+  p.invalidate();
+  finish({});
+  assert.equal(await pending, 'skipped');
+  assert.equal(shown, false);
+});
