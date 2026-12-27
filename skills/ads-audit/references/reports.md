@@ -17,3 +17,10 @@ python3 scripts/render_report.py assets/report-example.json --format json
 The renderer validates structure, not truth or legal compliance. It does not
 redact content. Review and remove personal data, ad identifiers, credentials,
 private paths and financial details before sharing.
+
+## Comparing audits
+
+Use `scripts/compare_audits.py` with matching scope, currency and period
+length. Supply owner-approved thresholds for adverse changes in each UX metric.
+Record missing data as unknown. Investigate breaches and propose adjustment
+or rollback, with an A/B hypothesis and stop criteria. Confirm live changes.

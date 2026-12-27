@@ -4,6 +4,20 @@ English · [Tiếng Việt](README.vi.md) · [Examples](EXAMPLES.md) · [SKILL.m
 
 An Agent Skill that reviews your app or website's ad setup before you ship. It scans for ad SDKs, consent flows, ad placements, UX friction, revenue clues, and policy risks — without changing any code unless you explicitly tell it what to fix.
 
+## Invoke a mode
+
+In Codex, type `$ads-audit` to select the skill, then add a mode and request.
+
+```text
+$ads-audit full-audit Review ads in this project.
+$ads-audit placement-plan Suggest placements for onboarding.
+$ads-audit revenue-review Analyze the revenue data I provided.
+```
+
+Modes share one skill and do not appear as separate picker entries. To offer
+entries like Taste Skill, package each workflow as a separate skill with its
+own `SKILL.md` and name. This release provides one skill with eight modes.
+
 ## Quickstart (2 steps)
 
 ### 1. Install
@@ -53,10 +67,10 @@ npx skills add thongdn-it/skills --skill ads-audit -a codex
 npx skills add thongdn-it/skills --skill ads-audit -a codex --global
 ```
 
-Pin version 1.1.0:
+Pin version 1.2.0:
 
 ```sh
-npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0 --skill ads-audit -a codex
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.2.0 --skill ads-audit -a codex
 ```
 
 Replace `codex` with `claude-code`, `gemini-cli`, or `antigravity`. Use `--skill taskrudder ads-audit` to install both.
@@ -97,3 +111,12 @@ python scripts/render_report.py assets/report-example.json --format markdown
 Redact private paths and IDs before sharing scan output. See [workflow](references/workflow.md), [modes](references/modes.md), and [policy review](references/policy.md).
 
 </details>
+
+## Monetization planning and implementation
+
+Read `references/routing.md` to select a workflow. Confirm strategy and scope
+before requested code or dashboard changes. See `references/network-selection.md`,
+`references/approval-readiness.md` and `references/templates.md` for setup.
+Forecasts require explicit assumptions. Compare revenue with UX thresholds
+and propose rollback on a breach. Test templates with the project's SDK
+and devices before enabling live ads.

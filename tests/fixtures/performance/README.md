@@ -29,3 +29,19 @@ run does not support a meaningful performance comparison or establish thresholds
 Startup, crash and ANR are not measured. Actual LCP/CLS/INP, native startup,
 crash/ANR and accessible task behavior require comparable real builds, devices,
 controlled network conditions, multiple samples and appropriate instrumentation.
+
+## Reserved slot comparison
+
+Run `CHROME_EXECUTABLE="/path/to/chrome" node tests/ads_viewport_performance.cjs`
+from the repository root with `playwright-core` installed. This serves a
+synthetic page using the Web slot template and compares delayed insertion
+with space reserved in the initial HTML. It records five runs per mode at
+375 × 812 and 1280 × 800. CLS uses the maximum layout-shift session window
+with the 1-second gap and 5-second duration limits. The LCP value is the
+latest candidate observed at the sampling cutoff. No user interaction occurs.
+
+The local Chrome 159 run recorded median CLS of 0.0211 and 0.0098 for
+unreserved mobile and desktop respectively, and 0 for both reserved cases.
+Median observed LCP was 28 ms in all four groups. These results describe
+the local synthetic fixture only. Measure the actual application under
+representative conditions before drawing production conclusions.

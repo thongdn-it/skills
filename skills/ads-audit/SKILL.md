@@ -1,6 +1,6 @@
 ---
 name: ads-audit
-description: Audit advertising SDKs, user consent, ad placements, UX, revenue evidence, and policy risks across web and mobile apps. Use for read-only reviews, release checks, placement plans, and scoped re-audits.
+description: Audit advertising SDKs, user consent, ad placements, UX, revenue evidence, and policy risks across web and mobile apps. Use for read-only reviews, release checks, placement plans, scoped re-audits, and requested monetization implementation.
 license: MIT
 compatibility: Python 3.11+ for the optional local scanner; optional renderer uses scripts/requirements.txt.
 ---
@@ -20,6 +20,13 @@ python3 scripts/audit.py quick-audit --project /path/to/project
 ```
 
 4. Inspect cited files and lines in context. Static hints are leads, not proof. Record skipped files and warnings, and ask for authorized runtime evidence when source code alone cannot confirm behavior. Never load project code or live ads to collect hints.
+
+## Select the workflow
+
+Use [routing](references/routing.md) to select the mode and load only the
+references needed. Audit requests remain read-only. For implementation requests,
+establish the approved scope and action permissions before editing or accessing
+a dashboard. Ask when the requested action is ambiguous.
 
 ## Output and safety rules
 

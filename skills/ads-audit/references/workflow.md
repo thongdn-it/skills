@@ -43,3 +43,10 @@
 Scanner output may contain sensitive relative paths. Redact before sharing.
 It skips dependencies, hidden directories, large files and symlinks; custom
 wrappers, generated code and runtime settings may be missed.
+
+## Routing and authorization
+
+Use [routing](routing.md) to select the requested workflow. Audit modes inspect
+authorized sources without changing project files or dashboard settings.
+Implementation requires explicit scope and branch approval. Record the
+approved actions and stop when a proposed change exceeds that scope.

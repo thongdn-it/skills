@@ -115,3 +115,16 @@ $ads-audit Chạy policy-update cho [AdMob / AdSense / Google Play / App Store],
 
 - Luôn nói rõ **thị trường phát hành** (ví dụ: EU/EEA cần xin consent chặt hơn) và **đối tượng người dùng** (app cho trẻ em có quy định SDK rất nghiêm).
 - Lần đầu cứ để AI **chỉ đọc mã**, xem xong mã lỗi rồi mới duyệt từng file cho AI sửa.
+
+## Lập kế hoạch và đánh giá doanh thu
+
+Với ứng dụng ôn thi, bảo vệ câu hỏi có thời gian và đề xuất vị trí ở màn hình
+kết quả. Xác nhận chiến lược trước khi tích hợp. Đọc
+references/approval-readiness.md trước khi gửi xét duyệt. Với lịch nhắc việc,
+tắt quảng cáo khi mở ứng dụng từ thông báo.
+
+Chạy forecast_revenue.py với ba kịch bản gồm daily_opportunities, fill_rate,
+display_rate, ecpm, currency, source và confidence. Với 10.000 lượt hiển thị
+và eCPM 2 USD, đặt hai tỷ lệ bằng 1 để dự báo 20 USD. Khi so sánh theo nhóm,
+cung cấp option, market, platform, network, format và scenarios. Đối chiếu
+chỉ số UX với ngưỡng đã duyệt và điều tra trước khi đổi production.

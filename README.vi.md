@@ -74,7 +74,7 @@ Cố định phiên bản phát hành:
 
 - TaskRudder 0.2.0: `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`
 - Ads Audit 1.0.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0`
-- Ads Audit 1.1.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0`
+- Ads Audit 1.2.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.2.0`
 - Frontend 0.2.0: `https://github.com/thongdn-it/skills/tree/frontend-v0.2.0`
 
 Xem thêm hướng dẫn theo từng ứng dụng và cách xử lý lỗi tại [install-and-troubleshoot.md](docs/install-and-troubleshoot.md), [host-matrix.md](docs/host-matrix.md) và [hướng dẫn Frontend](docs/frontend/README.md).

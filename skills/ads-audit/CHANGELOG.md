@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0
+
+- Add workflow routing, placement strategy and approval readiness guidance.
+- Add network guides, partner registry and dashboard authorization guidance.
+- Add platform templates and revenue reconciliation, forecasting and comparison tools.
+- Add scoped dashboard policy checks, partner link validation and report schema
+  validation for revenue analysis.
+- Guard web slot cleanup and React Native placement loading, showing and
+  invalidation. The React Native hook now returns `{ ready, show, invalidate }`;
+  see the platform template guide for migration details.
+- Add mobile SDK smoke fixtures and synthetic browser performance comparisons.
+
 ## 1.1.0
 
 - Reject malformed or duplicate scope entries before applying reviewed patches.
