@@ -142,3 +142,16 @@ class AdsAuditSkillTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AdsRoutingTests(unittest.TestCase):
+    def test_all_existing_modes_have_documented_routes(self):
+        references = ROOT / "skills/ads-audit/references"
+        routing = (references / "routing.md").read_text()
+        for mode in (
+            "quick-audit", "full-audit", "pre-release", "revenue-review",
+            "ux-review", "placement-plan", "re-audit", "policy-update",
+        ):
+            self.assertIn(mode, routing)
+        self.assertIn("Read-only requests never", routing)
+        self.assertIn("routing.md", (references.parent / "SKILL.md").read_text())
