@@ -29,3 +29,5 @@ For Google services, read [Google guides](networks/google.md). Verify the
 official sources again when preparing an account or review.
 
 For alternative web networks, read [web network guides](networks/web.md).
+
+For mobile mediation and demand partners, read [mobile guides](networks/mobile.md).
