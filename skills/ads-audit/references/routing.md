@@ -43,3 +43,5 @@ For referral links, read [partner registry](partners.md).
 For implementation, read [advertising lifecycle](lifecycle.md).
 
 For platform examples, read [templates](templates.md).
+
+For dashboard changes, follow [dashboard operations](dashboard-operations.md).
