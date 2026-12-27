@@ -34,3 +34,15 @@ same container. Call cleanup immediately on consent withdrawal. The mobile
 [placement policy](../assets/templates/react-native/placementPolicy.js) illustrates
 foreground, notification, exam and reward gates. Persist reward receipts
 transactionally in the backend; the in-memory example is not durable.
+
+## Platform verification
+
+The repository includes synthetic fixtures in tests/fixtures/next and
+tests/fixtures/flutter. For Next, copy the fixture into a temporary project,
+copy the React and Web templates into its templates directory, run npm ci and
+npm run build, then start Next locally and verify the test ad mounts without
+browser errors. For Flutter, create a temporary Flutter project, copy
+ad_slot.dart into lib and the fixture into test. Change the fixture import to
+package:<project_name>/ad_slot.dart, then run flutter analyze and flutter test.
+These checks use fake adapters. Test real SDK integration and device behavior
+with the project's approved test ad configuration before release.
