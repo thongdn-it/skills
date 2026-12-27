@@ -2,7 +2,7 @@
 import argparse
 import json
 
-from analysis_inputs import number, read_json, required_text
+from analysis_inputs import currency_code, number, read_json, required_text
 
 
 def forecast(scenarios):
@@ -18,7 +18,7 @@ def forecast(scenarios):
         if not set((*fields, "currency", "source", "confidence")).issubset(inputs):
             raise ValueError("missing forecast assumptions")
         opportunities, fill, display, ecpm = (number(inputs[k]) for k in fields)
-        code = required_text(inputs["currency"])
+        code = currency_code(inputs["currency"])
         if len(code) != 3 or not code.isupper() or (currency and code != currency):
             raise ValueError("inconsistent currency")
         currency = code

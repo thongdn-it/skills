@@ -72,14 +72,13 @@ def markdown(report: dict) -> str:
         "",
         safe_text(report["summary"]),
         "",
-        "## Findings",
-        "",
     ]
     if report.get("analysis"):
         lines += ["## Analysis", ""]
         for label, value in report["analysis"].items():
             lines += [f"- {safe_text(label)}: {safe_text(value)}"]
         lines.append("")
+    lines += ["## Findings", ""]
     if not report["findings"]:
         lines += ["No findings recorded. This is not proof of compliance.", ""]
     for f in report["findings"]:

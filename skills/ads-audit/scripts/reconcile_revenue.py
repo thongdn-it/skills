@@ -4,7 +4,7 @@ import json
 from collections import defaultdict
 from decimal import Decimal
 
-from analysis_inputs import number, read_json, required_text
+from analysis_inputs import currency_code, number, read_json, required_text
 from revenue_metrics import normalize_period
 
 
@@ -20,6 +20,7 @@ def reconcile(rows):
             raise ValueError("missing report fields")
         fields = ("network", "platform", "market", "period", "currency", "state", "source")
         key = tuple(required_text(row[field]) for field in fields)
+        currency_code(key[4])
         key = (*key[:3], normalize_period(key[3]), *key[4:])
         if row["source"] != "network_report":
             ignored += 1

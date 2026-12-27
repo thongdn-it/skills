@@ -26,3 +26,29 @@ test('invalidate pending load', async () => {
   assert.equal(await pending, 'skipped');
   assert.equal(shown, false);
 });
+
+test('no fill and errors do not leave placement busy', async () => {
+  let attempt = 0;
+  const p = createPlacement({ allowed: () => true,
+    adapter: { load: async () => {
+      if (++attempt === 1) return null;
+      if (attempt === 2) throw new Error('offline');
+      return {};
+    }, show: async () => { throw new Error('show failed'); }, dispose() {} } });
+  assert.equal(await p.show({}), 'no-fill');
+  assert.equal(await p.show({}), 'error');
+  assert.equal(await p.show({}), 'error');
+  assert.equal(await p.show({}), 'error');
+});
+
+test('consent withdrawn while loading prevents display', async () => {
+  let allowed = true, finish, shown = false;
+  const p = createPlacement({ allowed: () => allowed,
+    adapter: { load: () => new Promise(r => finish = r),
+      show: async () => { shown = true; }, dispose() {} } });
+  const pending = p.show({});
+  allowed = false;
+  finish({});
+  assert.equal(await pending, 'skipped');
+  assert.equal(shown, false);
+});

@@ -35,3 +35,10 @@ def required_text(value):
     if not isinstance(value, str) or not value.strip():
         raise ValueError("expected nonempty text")
     return value
+
+
+def currency_code(value):
+    value = required_text(value)
+    if len(value) != 3 or not value.isascii() or not value.isalpha() or not value.isupper():
+        raise ValueError("invalid currency code")
+    return value
