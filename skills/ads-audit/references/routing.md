@@ -37,3 +37,5 @@ For choosing networks, read [network selection](network-selection.md).
 For dashboard actions, read [dashboard permissions](dashboard-permissions.md).
 
 For review preparation or rejection, read [approval readiness](approval-readiness.md).
+
+For referral links, read [partner registry](partners.md).
