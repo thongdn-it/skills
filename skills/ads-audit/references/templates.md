@@ -14,3 +14,11 @@ in a client component. Keep callbacks stable, include the route key and change
 the allowed callback when consent or eligibility changes. The effect cleans
 up on unmount and route changes. Render on the client only; do not access
 browser globals during server rendering. Verify hydration and navigation.
+
+[React Native and Expo](../assets/templates/react-native/useAdPlacement.js)
+provides a loading hook for an app-owned SDK adapter. Supply stable callbacks
+and update eligibility on consent and foreground changes. The adapter must
+check consent again before showing, apply frequency caps and release resources.
+Use a native development build when the SDK requires native modules. Test on
+iOS and Android with test ads. Grant a voluntary reward only on the SDK reward
+callback and deduplicate it in the app.
