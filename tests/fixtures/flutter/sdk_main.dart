@@ -33,10 +33,12 @@ Future<bool> consent() async {
   final ready = Completer<bool>();
   ConsentInformation.instance.requestConsentInfoUpdate(ConsentRequestParameters(), () async {
     try {
-      await ConsentForm.loadAndShowConsentFormIfRequired((error) {});
-      ready.complete(await ConsentInformation.instance.canRequestAds());
-    } catch (_) { ready.complete(false); }
-  }, (error) { ready.complete(false); });
+      FormError? formError;
+      await ConsentForm.loadAndShowConsentFormIfRequired((error) { formError = error; });
+      final allowed = formError == null && await ConsentInformation.instance.canRequestAds();
+      if (!ready.isCompleted) ready.complete(allowed);
+    } catch (_) { if (!ready.isCompleted) ready.complete(false); }
+  }, (error) { if (!ready.isCompleted) ready.complete(false); });
   return ready.future;
 }
 
