@@ -26,3 +26,15 @@ def test_missing_and_invalid_metrics():
     assert module.compare(before, {**before, "metrics": {}}, rules)["incomplete"]
     with pytest.raises(ValueError):
         module.compare(before, {**before, "metrics": {"completion": True}}, rules)
+
+
+@pytest.mark.parametrize(("field", "value"), [
+    ("scope", ""), ("scope", None), ("currency", ""), ("currency", "usd"),
+    ("period_days", -5), ("period_days", 0), ("period_days", True), ("period_days", 1.0),
+])
+def test_invalid_comparison_metadata(field, value):
+    audit = dict(scope="exam", currency="USD", period_days=1, metrics={})
+    with pytest.raises(ValueError):
+        module.compare({**audit, field: value}, audit, {})
+    with pytest.raises(ValueError):
+        module.compare(audit, {**audit, field: value}, {})

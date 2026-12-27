@@ -171,8 +171,6 @@ def main() -> int:
     return 0
 
 
-if __name__ == "__main__":
-    raise SystemExit(main())
 
 
 def normalize_period(value):
@@ -190,3 +188,7 @@ def normalize_period(value):
         return parsed.astimezone(UTC).isoformat()
     except ValueError as exc:
         raise ValueError("invalid report period") from exc
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

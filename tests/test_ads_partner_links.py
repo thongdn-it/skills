@@ -28,3 +28,8 @@ def test_referral_domain_expiry_revocation():
         assert select({**row, **changes}) == row["official_url"]
     with pytest.raises(ValueError):
         select({**row, "official_url": "http://example.com/"})
+    for field in ("verified", "expires"):
+        assert select({**row, field: 20260101}) == row["official_url"]
+    for invalid in (None, 1, {}, {"name": "Example"}, {"official_url": "https://example.com/"}):
+        with pytest.raises(ValueError):
+            select(invalid)

@@ -43,3 +43,21 @@ test('replacing a slot aborts its pending load', async () => {
   cleanup();
   delete globalThis.document;
 });
+
+test('throwing release still removes the slot and clears its registration', async () => {
+  let removed = 0;
+  globalThis.document = { createElement: () => ({
+    style: {}, setAttribute() {}, remove() { removed++; }
+  }) };
+  const container = { append() {} };
+  const cleanup = mountSlot(container, { allowed: () => true,
+    load: async () => () => { throw Error('release failed'); } });
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.throws(cleanup, /release failed/);
+  assert.equal(removed, 1);
+  const next = mountSlot(container, { allowed: () => true, load: async () => ({}) });
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(removed, 2);
+  next();
+  delete globalThis.document;
+});

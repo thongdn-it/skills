@@ -23,3 +23,6 @@ def test_reconcile_revisions_and_states():
                       {"currency": "USD", "state": "paid", "amount": "8"}]
     with pytest.raises(ValueError):
         module.reconcile([row, {**row, "amount": "11"}])
+    normalized = module.reconcile([row, {**row, "network": " test ", "revision": 2,
+                                         "amount": "12"}])
+    assert normalized["totals"] == [{"currency": "USD", "state": "estimated", "amount": "12"}]

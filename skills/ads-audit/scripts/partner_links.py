@@ -22,6 +22,8 @@ def select_links(registry, trusted, today=None):
         raise ValueError("invalid partners")
     result = {}
     for row in registry["partners"]:
+        if not isinstance(row, dict) or not {"name", "official_url"}.issubset(row):
+            raise ValueError("invalid partner entry")
         name = required_text(row["name"])
         if name in result or name not in trusted:
             raise ValueError("unknown or duplicate partner")
@@ -36,7 +38,7 @@ def select_links(registry, trusted, today=None):
                          and date.fromisoformat(row["verified"]) <= today
                          < date.fromisoformat(row["expires"])
                          and not row.get("revoked"))
-            except ValueError:
+            except (ValueError, TypeError):
                 valid = False
         result[name] = referral if valid else official
     return result

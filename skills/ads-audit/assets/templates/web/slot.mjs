@@ -15,20 +15,20 @@ export function mountSlot(container, { load, allowed, reserveHeight = 250 }) {
     if (!active) return;
     active = false;
     controller.abort();
-    release();
-    slot.remove();
-    if (mounted.get(container) === cleanup) mounted.delete(container);
+    try { release(); } finally {
+      slot.remove();
+      if (mounted.get(container) === cleanup) mounted.delete(container);
+    }
   };
   mounted.set(container, cleanup);
   Promise.resolve().then(() => {
     if (!active || !allowed()) { cleanup(); return; }
     return load(slot, controller.signal);
   }).then(dispose => {
-    if (typeof dispose === 'function') {
-      if (active && allowed()) release = dispose;
-      else dispose();
-    }
-    if (!allowed() || !dispose) cleanup();
+    const ok = active && allowed();
+    if (typeof dispose !== 'function') { cleanup(); return; }
+    if (ok) release = dispose;
+    else { try { dispose(); } finally { cleanup(); } }
   }).catch(cleanup);
   return cleanup;
 }

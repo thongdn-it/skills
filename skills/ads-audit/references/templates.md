@@ -19,6 +19,12 @@ browser globals during server rendering. Verify hydration and navigation.
 provides a loading hook for an app-owned SDK adapter. Supply stable callbacks
 and update eligibility on consent and foreground changes. The adapter must
 check consent again before showing, apply frequency caps and release resources.
+The hook returns `{ ready, show, invalidate }`. Call
+`show(context, canShow, onError)` to consume the preloaded instance without
+loading it again. Call `invalidate()` when eligibility changes. For non-hook
+use, retain a `createAdPlacement` controller per placement and pass it to
+`showPlacement`. This replaces the earlier boolean hook return value and
+the standalone adapter-based show call.
 Use a native development build when the SDK requires native modules. Test on
 iOS and Android with test ads. Grant a voluntary reward only on the SDK reward
 callback and deduplicate it in the app.

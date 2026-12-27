@@ -19,15 +19,14 @@ def forecast(scenarios):
             raise ValueError("missing forecast assumptions")
         opportunities, fill, display, ecpm = (number(inputs[k]) for k in fields)
         code = currency_code(inputs["currency"])
-        if len(code) != 3 or not code.isupper() or (currency and code != currency):
+        if currency and code != currency:
             raise ValueError("inconsistent currency")
         currency = code
         source = required_text(inputs["source"])
         confidence = required_text(inputs["confidence"])
         if confidence not in ("low", "medium", "high"):
             raise ValueError("invalid confidence")
-        if (not all(x.is_finite() for x in (opportunities, fill, display, ecpm))
-                or opportunities < 0 or ecpm < 0 or not 0 <= fill <= 1
+        if (opportunities < 0 or ecpm < 0 or not 0 <= fill <= 1
                 or not 0 <= display <= 1):
             raise ValueError("invalid forecast assumptions")
         daily = opportunities * fill * display * ecpm / 1000

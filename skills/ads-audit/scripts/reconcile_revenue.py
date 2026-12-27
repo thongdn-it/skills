@@ -19,13 +19,13 @@ def reconcile(rows):
                                                    "amount")).issubset(row):
             raise ValueError("missing report fields")
         fields = ("network", "platform", "market", "period", "currency", "state", "source")
-        key = tuple(required_text(row[field]) for field in fields)
+        key = tuple(required_text(row[field]).strip() for field in fields)
         currency_code(key[4])
         key = (*key[:3], normalize_period(key[3]), *key[4:])
-        if row["source"] != "network_report":
+        if key[6] != "network_report":
             ignored += 1
             continue  # SDK paid events are diagnostic, not additive.
-        if row["state"] not in ("estimated", "finalized", "paid"):
+        if key[5] not in ("estimated", "finalized", "paid"):
             raise ValueError("unknown revenue state")
         revision = row["revision"]
         if type(revision) is not int or revision < 0:

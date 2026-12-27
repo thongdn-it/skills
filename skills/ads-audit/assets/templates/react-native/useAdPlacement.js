@@ -1,46 +1,33 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { createAdPlacement } from './placementController.mjs';
 
-// Adapter is supplied by the app and owns SDK-specific callbacks.
+// Keep adapter and allowed stable. Change allowed on consent/route changes.
 export function useAdPlacement({ adapter, allowed, placement, active }) {
-  const pending = useRef(0);
+  const controller = useMemo(() => createAdPlacement({
+    adapter, placement, allowed: () => active && allowed()
+  }), [adapter, placement, allowed, active]);
   const [ready, setReady] = useState(false);
+  const mounted = useRef(false);
+  const current = useRef(controller);
+  current.current = controller;
   useEffect(() => {
-    const generation = ++pending.current;
-    let ad;
+    mounted.current = true;
     setReady(false);
-    if (active && allowed()) {
-      Promise.resolve(adapter.load(placement)).then(result => {
-        if (generation !== pending.current || !allowed()) {
-          if (result) adapter.dispose(result);
-          return;
-        }
-        ad = result;
-        setReady(Boolean(ad));
-      }).catch(() => {});
-    }
-    return () => {
-      pending.current++;
-      if (ad) adapter.dispose(ad);
-    };
-  }, [adapter, allowed, placement, active]);
-  return ready;
+    let live = true;
+    if (active) controller.preload().then(value => { if (live) setReady(value); }).catch(() => {});
+    return () => { live = false; mounted.current = false; controller.invalidate(); };
+  }, [controller, active]);
+  const show = useCallback(async (context, canShow, onError) => {
+    const result = await controller.show(context, canShow, onError);
+    if (mounted.current && current.current === controller) setReady(controller.isReady());
+    return result;
+  }, [controller]);
+  return { ready, show, invalidate: controller.invalidate };
 }
 
-// SDK-specific render and show remain in the adapter. Show full-screen formats
-// only at approved transitions; use placementPolicy before each show.
-export async function showPlacement({ adapter, placement, context, canShow, onError }) {
-  if (!canShow(context)) return 'skipped';
-  let ad;
-  try {
-    ad = await adapter.load(placement);
-    if (!ad) return 'no-fill';
-    if (!canShow(context)) return 'skipped';
-    await adapter.show(ad, context);
-    return 'shown';
-  } catch (error) {
-    onError?.(error);
-    return 'error';
-  } finally {
-    if (ad) adapter.dispose(ad);
-  }
+// For non-hook callers retain a controller and invalidate it when eligibility changes.
+export { createAdPlacement };
+
+export async function showPlacement({ controller, context, canShow, onError }) {
+  return controller.show(context, canShow, onError);
 }

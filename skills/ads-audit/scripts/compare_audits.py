@@ -2,10 +2,17 @@
 import argparse
 import json
 
-from analysis_inputs import number, read_json
+from analysis_inputs import currency_code, number, read_json, required_text
 
 
 def compare(previous, current, thresholds):
+    for audit in (previous, current):
+        if not isinstance(audit, dict):
+            raise ValueError("invalid audit")
+        required_text(audit.get("scope"))
+        currency_code(audit.get("currency"))
+        if type(audit.get("period_days")) is not int or audit["period_days"] <= 0:
+            raise ValueError("invalid period_days")
     for field in ("scope", "currency", "period_days"):
         if previous[field] != current[field]:
             raise ValueError(f"incomparable {field}")
