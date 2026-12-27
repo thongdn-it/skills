@@ -1,18 +1,178 @@
 {
   "schema_version": 1,
   "partners": [
-    {"name":"AdSense","official_url":"https://www.google.com/adsense/start/","referral_url":null,"reward":null,"markets":[],"platforms":["web"],"expires":null,"verified":null},
-    {"name":"AdMob","official_url":"https://admob.google.com/","referral_url":null,"reward":null,"markets":[],"platforms":["ios","android"],"expires":null,"verified":null},
-    {"name":"Google Ad Manager","official_url":"https://admanager.google.com/","referral_url":null,"reward":null,"markets":[],"platforms":["web","ios","android"],"expires":null,"verified":null},
-    {"name":"Adsterra","official_url":"https://adsterra.com/publishers/","referral_url":null,"reward":null,"markets":[],"platforms":["web"],"expires":null,"verified":null},
-    {"name":"Monetag","official_url":"https://monetag.com/","referral_url":null,"reward":null,"markets":[],"platforms":["web"],"expires":null,"verified":null},
-    {"name":"PropellerAds","official_url":"https://propellerads.com/","referral_url":null,"reward":null,"markets":[],"platforms":["web"],"expires":null,"verified":null},
-    {"name":"Ezoic","official_url":"https://www.ezoic.com/get-started","referral_url":null,"reward":null,"markets":[],"platforms":["web"],"expires":null,"verified":null},
-    {"name":"Media.net","official_url":"https://www.media.net/contact/","referral_url":null,"reward":null,"markets":[],"platforms":["web"],"expires":null,"verified":null},
-    {"name":"AppLovin MAX","official_url":"https://support.applovin.com/en/max/getting-started","referral_url":null,"reward":null,"markets":[],"platforms":["ios","android"],"expires":null,"verified":null},
-    {"name":"Unity LevelPlay","official_url":"https://docs.unity.com/en-us/grow/levelplay/platform/get-started","referral_url":null,"reward":null,"markets":[],"platforms":["ios","android"],"expires":null,"verified":null},
-    {"name":"Meta Audience Network","official_url":"https://audiencenetwork.atmeta.com/","referral_url":null,"reward":null,"markets":[],"platforms":["ios","android"],"expires":null,"verified":null},
-    {"name":"Mintegral","official_url":"https://www.mintegral.com/en/monetization","referral_url":null,"reward":null,"markets":[],"platforms":["ios","android"],"expires":null,"verified":null},
-    {"name":"Pangle","official_url":"https://www.pangleglobal.com/monetization","referral_url":null,"reward":null,"markets":[],"platforms":["ios","android"],"expires":null,"verified":null}
+    {
+      "name": "AdSense",
+      "official_url": "https://www.google.com/adsense/",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "web"
+      ],
+      "expires": null,
+      "verified": null
+    },
+    {
+      "name": "AdMob",
+      "official_url": "https://admob.google.com/",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "expires": null,
+      "verified": null
+    },
+    {
+      "name": "Google Ad Manager",
+      "official_url": "https://admanager.google.com/",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "web",
+        "ios",
+        "android"
+      ],
+      "expires": null,
+      "verified": null
+    },
+    {
+      "name": "Adsterra",
+      "official_url": "https://adsterra.com/publishers/",
+      "referral_url": "https://beta.publishers.adsterra.com/referral/imXMsEHCgy",
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "web"
+      ],
+      "expires": null,
+      "verified": null
+    },
+    {
+      "name": "Monetag",
+      "official_url": "https://monetag.com/",
+      "referral_url": "https://monetag.com/?ref_id=vvNR",
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "web"
+      ],
+      "expires": null,
+      "verified": null
+    },
+    {
+      "name": "PropellerAds",
+      "official_url": "https://monetag.com/",
+      "referral_url": "https://monetag.com/?ref_id=vvNR",
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "web"
+      ],
+      "expires": null,
+      "verified": null,
+      "replaced_by": "Monetag"
+    },
+    {
+      "name": "Ezoic",
+      "official_url": "https://www.ezoic.com/",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "web"
+      ],
+      "expires": null,
+      "verified": null,
+      "account_status": "Referral program link not found"
+    },
+    {
+      "name": "Media.net",
+      "official_url": "https://www.media.net/",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "web"
+      ],
+      "expires": null,
+      "verified": null,
+      "recommendation_status": "excluded",
+      "account_status": "Contact form submitted; awaiting response"
+    },
+    {
+      "name": "AppLovin MAX",
+      "official_url": "https://www.applovin.com/en/monetization",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "expires": null,
+      "verified": null,
+      "account_status": "Pending approval"
+    },
+    {
+      "name": "Unity LevelPlay",
+      "official_url": "https://unity.com/products/levelplay",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "expires": null,
+      "verified": null,
+      "account_status": "Registered; referral link not found"
+    },
+    {
+      "name": "Meta Audience Network",
+      "official_url": "https://audiencenetwork.atmeta.com/",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "expires": null,
+      "verified": null,
+      "account_status": "Registered; referral link not found"
+    },
+    {
+      "name": "Mintegral",
+      "official_url": "https://www.mintegral.com/en",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "expires": null,
+      "verified": null,
+      "account_status": "Pending approval"
+    },
+    {
+      "name": "Pangle",
+      "official_url": "https://www.pangleglobal.com/",
+      "referral_url": null,
+      "reward": null,
+      "markets": [],
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "expires": null,
+      "verified": null,
+      "account_status": "Registered; referral link not found"
+    }
   ]
 }
