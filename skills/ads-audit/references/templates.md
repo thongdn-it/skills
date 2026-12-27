@@ -22,3 +22,9 @@ check consent again before showing, apply frequency caps and release resources.
 Use a native development build when the SDK requires native modules. Test on
 iOS and Android with test ads. Grant a voluntary reward only on the SDK reward
 callback and deduplicate it in the app.
+
+[Flutter](../assets/templates/flutter/ad_slot.dart) supplies a widget with an
+app-owned adapter. Pass current eligibility through allowed and replace the
+adapter when the placement changes. The widget discards stale loads and
+releases resources. Add SDK-specific consent, foreground checks, caps and
+layout constraints. Verify with widget tests and test devices before release.
