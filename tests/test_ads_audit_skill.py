@@ -155,3 +155,11 @@ class AdsRoutingTests(unittest.TestCase):
             self.assertIn(mode, routing)
         self.assertIn("Read-only requests never", routing)
         self.assertIn("routing.md", (references.parent / "SKILL.md").read_text())
+
+    def test_strategy_covers_journeys_and_confirmation(self):
+        refs = ROOT / "skills/ads-audit/references"
+        self.assertIn("strategy.md", (refs / "routing.md").read_text())
+        strategy = (refs / "strategy.md").read_text()
+        for term in ("markets", "frequency", "rollback", "confirm", "Exam practice",
+                     "Calendar", "five-minute"):
+            self.assertIn(term, strategy)

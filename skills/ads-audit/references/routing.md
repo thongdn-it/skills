@@ -21,3 +21,6 @@ separate permissions described in the workflow. Read-only requests never
 authorize source edits or dashboard writes. Load policy references for policy
 questions and revenue tools for supplied metrics. For multiple platforms, assess
 each platform separately and record shared assumptions.
+
+For placement planning, use [placement strategy](strategy.md) to collect
+context and propose a strategy for owner confirmation.
