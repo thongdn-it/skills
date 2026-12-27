@@ -97,3 +97,12 @@ python scripts/render_report.py assets/report-example.json --format markdown
 Redact private paths and IDs before sharing scan output. See [workflow](references/workflow.md), [modes](references/modes.md), and [policy review](references/policy.md).
 
 </details>
+
+## Monetization planning and implementation
+
+Read `references/routing.md` to select a workflow. Confirm strategy and scope
+before requested code or dashboard changes. See `references/network-selection.md`,
+`references/approval-readiness.md` and `references/templates.md` for setup.
+Forecasts require explicit assumptions. Compare revenue with UX thresholds
+and propose rollback on a breach. Test templates with the project's SDK
+and devices before enabling live ads.
