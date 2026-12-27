@@ -12,3 +12,8 @@ without blocking the core task. Persist caps when required by the product.
 Remote configuration must have safe defaults and an expiry policy. Verify
 consent again before display. Test loading, denial, invalidation and cooldown
 with synthetic adapters before integrating test ads.
+
+For revenue estimates use `scripts/forecast_revenue.py` with explicit daily
+opportunities, fill rate, display rate, eCPM and currency for each scenario.
+Record sources and assumptions. The monthly and annual estimates assume 30
+and 365 days respectively at a constant daily rate.
