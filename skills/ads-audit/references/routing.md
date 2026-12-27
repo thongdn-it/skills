@@ -41,3 +41,5 @@ For review preparation or rejection, read [approval readiness](approval-readines
 For referral links, read [partner registry](partners.md).
 
 For implementation, read [advertising lifecycle](lifecycle.md).
+
+For platform examples, read [templates](templates.md).
