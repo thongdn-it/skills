@@ -23,3 +23,23 @@ test('denied slot does not load', () => {
   cleanup();
   assert.equal(loaded, false);
 });
+
+test('replacing a slot aborts its pending load', async () => {
+  let signal, finish, disposed = false, removed = 0;
+  globalThis.document = { createElement: () => ({
+    style: {}, setAttribute() {}, remove() { removed++; }
+  }) };
+  const container = { append() {} };
+  mountSlot(container, { allowed: () => true, load: (_, s) => {
+    signal = s; return new Promise(resolve => { finish = resolve; });
+  } });
+  await new Promise(resolve => setTimeout(resolve, 0));
+  const cleanup = mountSlot(container, { allowed: () => false, load: () => {} });
+  assert.equal(signal.aborted, true);
+  finish(() => { disposed = true; });
+  await new Promise(resolve => setTimeout(resolve, 0));
+  assert.equal(disposed, true);
+  assert.equal(removed, 1);
+  cleanup();
+  delete globalThis.document;
+});

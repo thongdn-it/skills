@@ -163,4 +163,3 @@ class AdsRoutingTests(unittest.TestCase):
         for term in ("markets", "frequency", "rollback", "confirm", "Exam practice",
                      "Calendar", "five-minute"):
             self.assertIn(term, strategy)
-

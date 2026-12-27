@@ -28,3 +28,9 @@ app-owned adapter. Pass current eligibility through allowed and replace the
 adapter when the placement changes. The widget discards stale loads and
 releases resources. Add SDK-specific consent, foreground checks, caps and
 layout constraints. Verify with widget tests and test devices before release.
+
+The web slot accepts an AbortSignal and replaces an existing slot in the
+same container. Call cleanup immediately on consent withdrawal. The mobile
+[placement policy](../assets/templates/react-native/placementPolicy.js) illustrates
+foreground, notification, exam and reward gates. Persist reward receipts
+transactionally in the backend; the in-memory example is not durable.

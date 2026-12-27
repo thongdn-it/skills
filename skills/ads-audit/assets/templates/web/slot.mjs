@@ -1,20 +1,34 @@
-// Mount only after the caller has checked consent and route eligibility.
+// One slot per container. The SDK callback must honor its AbortSignal.
+const mounted = new WeakMap();
+
 export function mountSlot(container, { load, allowed, reserveHeight = 250 }) {
+  mounted.get(container)?.();
   if (!allowed()) return () => {};
   const slot = document.createElement('aside');
   slot.setAttribute('aria-label', 'Advertisement');
   slot.style.minHeight = `${reserveHeight}px`;
   container.append(slot);
+  const controller = new AbortController();
   let active = true;
-  Promise.resolve().then(() => {
-    if (active && allowed()) return load(slot);
-  }).then(cleanup => {
-    if (typeof cleanup === 'function') {
-      if (active && allowed()) release = cleanup;
-      else cleanup();
-    }
-    if (!allowed()) slot.remove();
-  }).catch(() => slot.remove());
   let release = () => {};
-  return () => { active = false; release(); slot.remove(); };
+  const cleanup = () => {
+    if (!active) return;
+    active = false;
+    controller.abort();
+    release();
+    slot.remove();
+    if (mounted.get(container) === cleanup) mounted.delete(container);
+  };
+  mounted.set(container, cleanup);
+  Promise.resolve().then(() => {
+    if (!active || !allowed()) { cleanup(); return; }
+    return load(slot, controller.signal);
+  }).then(dispose => {
+    if (typeof dispose === 'function') {
+      if (active && allowed()) release = dispose;
+      else dispose();
+    }
+    if (!allowed() || !dispose) cleanup();
+  }).catch(cleanup);
+  return cleanup;
 }

@@ -2,27 +2,41 @@
 import argparse
 import json
 
+from analysis_inputs import number, read_json
+
 
 def compare(previous, current, thresholds):
     for field in ("scope", "currency", "period_days"):
         if previous[field] != current[field]:
             raise ValueError(f"incomparable {field}")
+    samples = [previous.get("sample_size"), current.get("sample_size")]
+    uncertainty = ("Sample size missing or small; interpret changes cautiously"
+                   if any(type(n) is not int or n < 100 for n in samples)
+                   else "Check experiment design and statistical uncertainty")
+    error = None
+    if previous.get("forecast") is not None and current.get("actual") is not None:
+        error = str(number(current["actual"]) - number(previous["forecast"]))
     alerts = []
     for metric, rule in thresholds.items():
         before, after = previous["metrics"].get(metric), current["metrics"].get(metric)
         if before is None or after is None:
             alerts.append({"metric": metric, "status": "unknown"})
             continue
-        limit = rule["max_change"]
+        before, after = number(before), number(after)
+        limit = number(rule["max_change"])
         direction = rule["direction"]
         if direction not in ("increase", "decrease") or limit < 0:
             raise ValueError("invalid threshold")
         adverse = after - before if direction == "increase" else before - after
         if adverse > limit:
-            alerts.append({"metric": metric, "status": "breach", "change": after - before})
-    return {"alerts": alerts, "recommendation": (
+            alerts.append({"metric": metric, "status": "breach", "change": str(after - before)})
+    return {"alerts": alerts, "uncertainty": uncertainty, "forecast_error": error,
+            "experiment_hypothesis": current.get("hypothesis"),
+            "incomplete": any(a["status"] == "unknown" for a in alerts),
+            "recommendation": (
         "Investigate and propose adjustment or rollback" if any(
-            a["status"] == "breach" for a in alerts) else "Review available evidence")}
+            a["status"] == "breach" for a in alerts) else "Collect missing metrics" if any(
+            a["status"] == "unknown" for a in alerts) else "Review available evidence")}
 
 
 if __name__ == "__main__":
@@ -30,5 +44,5 @@ if __name__ == "__main__":
     parser.add_argument("input")
     args = parser.parse_args()
     with open(args.input, encoding="utf-8") as stream:
-        data = json.load(stream)
+        data = read_json(stream)
     print(json.dumps(compare(data["previous"], data["current"], data["thresholds"]), indent=2))

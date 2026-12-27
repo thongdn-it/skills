@@ -115,3 +115,17 @@ $ads-audit Run policy-update for [AdMob / AdSense / Google Play / App Store] foc
 
 - Always mention your **target markets** (e.g. EU/EEA triggers stricter consent rules) and **audience** (kids/family apps have strict SDK rules).
 - Keep the first pass **read-only**, review the finding IDs, and only then approve specific files for editing.
+
+## Plan monetization and review results
+
+For an exam app, protect timed questions and propose a results placement.
+Confirm the strategy before integration. Use references/approval-readiness.md
+before submitting the app. For a calendar reminder, suppress app-open ads
+on notification launches.
+
+Run forecast_revenue.py with three scenarios containing daily_opportunities,
+fill_rate, display_rate, ecpm, currency, source and confidence. With 10,000
+displayed impressions and eCPM of 2 USD, set both rates to 1 for 20 USD.
+For segmented options supply option, market, platform, network, format and
+scenarios. Compare audits with owner-approved thresholds and investigate
+breaches before proposing live changes.
