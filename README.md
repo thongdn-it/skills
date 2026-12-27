@@ -74,7 +74,7 @@ Pin a specific release tag:
 
 - TaskRudder 0.2.0: `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`
 - Ads Audit 1.0.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0`
-- Ads Audit 1.1.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0`
+- Ads Audit 1.2.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.2.0`
 - Frontend 0.2.0: `https://github.com/thongdn-it/skills/tree/frontend-v0.2.0`
 
 For host-specific setup and troubleshooting, see [install-and-troubleshoot.md](docs/install-and-troubleshoot.md) and [host-matrix.md](docs/host-matrix.md). For Frontend installer details, see [docs/frontend/README.md](docs/frontend/README.md).

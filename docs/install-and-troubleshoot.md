@@ -45,7 +45,7 @@ current syntax, installation scope, lock files and configuration.
 To pin released tags instead of the default branch:
 - TaskRudder 0.2.0: `https://github.com/thongdn-it/skills/tree/taskrudder-v0.2.0`
 - Ads Audit 1.0.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.0.0`
-- Ads Audit 1.1.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0`
+- Ads Audit 1.2.0: `https://github.com/thongdn-it/skills/tree/ads-audit-v1.2.0`
 - Frontend 0.2.0: `https://github.com/thongdn-it/skills/tree/frontend-v0.2.0`
 
 To try a local Ads Audit checkout, pass the absolute path to `skills/ads-audit`
@@ -172,7 +172,7 @@ package and network access to GitHub.
 
 ```sh
 python tools/eval_skill_install.py --ref taskrudder-v0.2.0 --tag-source
-python tools/eval_skill_install.py --ref ads-audit-v1.1.0 --tag-source
+python tools/eval_skill_install.py --ref ads-audit-v1.2.0 --tag-source
 ```
 
 Both tags pointed to the same commit during this check. When future tags

@@ -26,6 +26,21 @@ $ads-audit Kiểm tra quảng cáo ở chế độ quick-audit cho dự án này
 
 Xem thêm prompt mẫu cho đủ 8 chế độ tại [EXAMPLES.vi.md](EXAMPLES.vi.md).
 
+## Gọi nhanh các chế độ
+
+Trong Codex, gõ `$ads-audit` để chọn skill, sau đó thêm chế độ và yêu cầu:
+
+```text
+$ads-audit full-audit Rà soát quảng cáo của dự án này.
+$ads-audit placement-plan Đề xuất vị trí quảng cáo cho luồng onboarding.
+$ads-audit revenue-review Phân tích bảng doanh thu tôi cung cấp.
+```
+
+Các chế độ dùng chung một skill nên không xuất hiện thành từng mục riêng trong
+menu. Muốn có từng mục như Taste Skill, cần đóng gói các quy trình thành các
+skill riêng, mỗi skill có `SKILL.md` và tên riêng. Hiện bản này cung cấp một
+skill với tám chế độ.
+
 ## Skill này kiểm tra được những gì?
 
 | Chế độ | Khi nào nên dùng? |
@@ -53,10 +68,10 @@ npx skills add thongdn-it/skills --skill ads-audit -a codex
 npx skills add thongdn-it/skills --skill ads-audit -a codex --global
 ```
 
-Cố định phiên bản 1.1.0:
+Cố định phiên bản 1.2.0:
 
 ```sh
-npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.1.0 --skill ads-audit -a codex
+npx skills add https://github.com/thongdn-it/skills/tree/ads-audit-v1.2.0 --skill ads-audit -a codex
 ```
 
 Thay `codex` bằng `claude-code`, `gemini-cli` hoặc `antigravity` tùy ứng dụng bạn dùng. Dùng `--skill taskrudder ads-audit` nếu muốn cài cả hai.
