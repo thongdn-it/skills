@@ -23,3 +23,20 @@ def test_scoped_actions_and_rollback():
     assert module.after_timeout("other", "unit") == "stop_for_review"
     assert module.rollback_plan("new", "old", False) is None
     assert module.rollback_plan("new", "old", True)["restore"] == "old"
+
+
+def test_dashboard_scope_and_all_actions():
+    scope = module.Scope("synthetic", "app", "test")
+    other = module.Scope("synthetic", "other", "test")
+    assert module.authorize("read", scope, scope)
+    assert not module.authorize("inspect", other, scope)
+    assert not module.authorize("read", module.Scope(" ", "app", "test"))
+    assert not module.authorize("create_unit", None, None)
+    for action in ("register_referral", "submit_review", "enable_live",
+                   "delete_unit", "change_live", "rollback"):
+        assert not module.authorize(action, scope, scope)
+        assert not module.authorize(action, other, scope, confirmed=True)
+        assert module.authorize(action, scope, scope, confirmed=True)
+    assert not module.authorize("unknown", scope, scope, confirmed=True)
+    assert module.after_timeout(None, None) == "stop_for_review"
+    assert module.after_timeout("unit", None) == "stop_for_review"

@@ -10,10 +10,14 @@ class Scope:
 
 
 def authorize(action, target, approved_scope=None, confirmed=False):
-    if not all((target.account, target.app, target.environment)):
+    if not isinstance(target, Scope) or not all(
+        isinstance(value, str) and value.strip()
+        for value in (target.account, target.app, target.environment)
+    ):
         return False
     if action in ("read", "inspect"):
-        return True  # Caller must already have authorized read access.
+        # Caller must already have authorized read access.
+        return approved_scope is None or target == approved_scope
     if action == "identity":
         return False
     if action == "create_unit":
@@ -26,6 +30,8 @@ def authorize(action, target, approved_scope=None, confirmed=False):
 
 def after_timeout(existing_unit, expected_unit):
     """Read back a timed-out create before deciding whether to retry."""
+    if not expected_unit:
+        return "stop_for_review"
     if existing_unit == expected_unit:
         return "verified"
     if existing_unit is None:
