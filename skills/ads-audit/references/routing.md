@@ -31,3 +31,5 @@ official sources again when preparing an account or review.
 For alternative web networks, read [web network guides](networks/web.md).
 
 For mobile mediation and demand partners, read [mobile guides](networks/mobile.md).
+
+For choosing networks, read [network selection](network-selection.md).
