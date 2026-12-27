@@ -6,6 +6,7 @@ import argparse
 import json
 import re
 import sys
+from datetime import UTC
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation, localcontext
 from pathlib import Path
 
@@ -168,6 +169,25 @@ def main() -> int:
         return 2
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0
+
+
+
+
+def normalize_period(value):
+    """Return a UTC date or timestamp for reconciliation of report revisions."""
+    from datetime import date, datetime
+
+    if not isinstance(value, str):
+        raise ValueError("period must be an ISO date or aware timestamp")
+    try:
+        if len(value) == 10:
+            return date.fromisoformat(value).isoformat()
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if parsed.tzinfo is None:
+            raise ValueError("timestamp needs a timezone")
+        return parsed.astimezone(UTC).isoformat()
+    except ValueError as exc:
+        raise ValueError("invalid report period") from exc
 
 
 if __name__ == "__main__":

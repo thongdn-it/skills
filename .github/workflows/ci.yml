@@ -13,6 +13,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:frontend
+      - run: node --test tests/test_ads_*.mjs
       - run: npx playwright-core install --with-deps chromium
       - run: npm run test:affiliate
       - run: npm run test:vietnam

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (candidate)
+
+- Add workflow routing, placement strategy and approval readiness guidance.
+- Add network guides, partner registry and dashboard authorization guidance.
+- Add platform templates and revenue reconciliation, forecasting and comparison tools.
+
 ## 1.1.0
 
 - Reject malformed or duplicate scope entries before applying reviewed patches.

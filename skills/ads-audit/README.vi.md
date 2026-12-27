@@ -97,3 +97,14 @@ python scripts/render_report.py assets/report-example.json --format markdown
 Nhớ che bớt đường dẫn và định danh riêng tư trước khi gửi báo cáo ra ngoài. Xem thêm [quy trình](references/workflow.md), [các chế độ](references/modes.md) và [rà soát chính sách](references/policy.md).
 
 </details>
+
+## Lập kế hoạch và triển khai quảng cáo
+
+Đọc `references/routing.md` để chọn quy trình. Khi triển khai theo yêu cầu,
+xác nhận chiến lược và phạm vi trước khi sửa mã hoặc thao tác dashboard.
+Tham khảo `references/network-selection.md`, `references/approval-readiness.md`
+và `references/templates.md` để chọn mạng, chuẩn bị xét duyệt và dùng mã mẫu.
+
+Dự báo dùng giả định được ghi rõ. Đối chiếu báo cáo doanh thu với chỉ số trải
+nghiệm và đề xuất hoàn tác khi vượt ngưỡng đã duyệt. Các mẫu cần kiểm thử với
+SDK và thiết bị của dự án trước khi bật quảng cáo thật.

@@ -45,7 +45,10 @@ def package(output: Path, name: str = "taskrudder") -> str:
             if path.name.startswith("."):
                 raise ValueError("private workspace directory forbidden")
             continue
-        if path.name != "LICENSE" and path.suffix not in EXTENSIONS:
+        template = rel.parts[:2] == ("assets", "templates") and path.suffix in {
+            ".mjs", ".js", ".jsx", ".dart",
+        }
+        if path.name != "LICENSE" and path.suffix not in EXTENSIONS and not template:
             raise ValueError(f"unexpected file: {rel}")
         findings = scan_file(path)
         if findings:
