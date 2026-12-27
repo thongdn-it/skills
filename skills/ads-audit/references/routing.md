@@ -21,3 +21,6 @@ separate permissions described in the workflow. Read-only requests never
 authorize source edits or dashboard writes. Load policy references for policy
 questions and revenue tools for supplied metrics. For multiple platforms, assess
 each platform separately and record shared assumptions.
+
+For dashboard actions, read [dashboard permissions](dashboard-permissions.md)
+and verify the account, environment and action-specific approval first.

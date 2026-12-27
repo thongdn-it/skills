@@ -155,3 +155,10 @@ class AdsRoutingTests(unittest.TestCase):
             self.assertIn(mode, routing)
         self.assertIn("Read-only requests never", routing)
         self.assertIn("routing.md", (references.parent / "SKILL.md").read_text())
+
+    def test_dashboard_permissions_are_linked(self):
+        refs = ROOT / "skills/ads-audit/references"
+        self.assertIn("dashboard-permissions.md", (refs / "routing.md").read_text())
+        permissions = (refs / "dashboard-permissions.md").read_text()
+        for action in ("Submit or resubmit", "Enable production", "OTP", "read back"):
+            self.assertIn(action, permissions)
